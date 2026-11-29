@@ -190011,6 +190011,447 @@
           ],
           "requiredPermissions": [],
           "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "access.restrict",
+            "access.release"
+          ],
+          "backgroundJobs": [
+            "workspace-connector.session-timer",
+            "workspace-connector.ambient-event",
+            "registration.reach"
+          ],
+          "dependencies": [],
+          "version": "1.5.0",
+          "coreApiRange": "^0.3.39",
+          "help": {
+            "featureId": "workspace-connector",
+            "titleKey": "official.integration-manager.help.feature.title",
+            "summaryKey": "official.integration-manager.help.feature.summary",
+            "order": 110,
+            "aliases": [
+              "workspace",
+              "hub"
+            ],
+            "topics": [
+              {
+                "topicId": "workspace-status",
+                "titleKey": "official.integration-manager.help.status.title",
+                "summaryKey": "official.integration-manager.help.status.summary",
+                "order": 10,
+                "commands": [
+                  "/workspace",
+                  "/workspace status"
+                ],
+                "instructionKeys": [
+                  "official.integration-manager.help.status.instruction"
+                ],
+                "exampleKeys": [
+                  "official.integration-manager.help.status.example"
+                ],
+                "keywords": [
+                  "workspace",
+                  "status",
+                  "capability"
+                ],
+                "availability": {
+                  "invocation": "group_only",
+                  "requiredAccessPlane": "group_member"
+                }
+              },
+              {
+                "topicId": "workspace-invoke",
+                "titleKey": "official.integration-manager.help.invoke.title",
+                "summaryKey": "official.integration-manager.help.invoke.summary",
+                "order": 20,
+                "commands": [
+                  "/workspace",
+                  "/register"
+                ],
+                "instructionKeys": [
+                  "official.integration-manager.help.invoke.instruction"
+                ],
+                "exampleKeys": [
+                  "official.integration-manager.help.invoke.example"
+                ],
+                "keywords": [
+                  "workspace",
+                  "capability",
+                  "register"
+                ],
+                "availability": {
+                  "invocation": "either"
+                }
+              }
+            ]
+          },
+          "services": [
+            {
+              "serviceId": "official.integration-manager.calendar-subscriptions.v1",
+              "methods": [
+                {
+                  "name": "read",
+                  "access": "read"
+                }
+              ]
+            },
+            {
+              "serviceId": "official.integration-manager.message-links.v1",
+              "methods": [
+                {
+                  "name": "resolve",
+                  "access": "read",
+                  "timeoutMs": 4000
+                }
+              ]
+            },
+            {
+              "serviceId": "official.integration-manager.capability.v1",
+              "methods": [
+                {
+                  "name": "invoke",
+                  "access": "mutation",
+                  "timeoutMs": 30000
+                }
+              ]
+            },
+            {
+              "serviceId": "official.integration-manager.projection.v1",
+              "description": "Publish an idempotent, generation-fenced projection to the configured Workspace.",
+              "methods": [
+                {
+                  "name": "replace",
+                  "access": "mutation",
+                  "timeoutMs": 30000
+                }
+              ]
+            },
+            {
+              "serviceId": "official.workspace-connector.projection.v1",
+              "description": "Publish an idempotent, generation-fenced projection to the configured Workspace.",
+              "methods": [
+                {
+                  "name": "replace",
+                  "access": "mutation",
+                  "timeoutMs": 30000
+                }
+              ]
+            },
+            {
+              "serviceId": "official.integration-manager.assistant.v1",
+              "methods": [
+                {
+                  "name": "hub",
+                  "access": "read",
+                  "assistantRead": {
+                    "name": "official.integration-manager.hub",
+                    "descriptionKey": "official.integration-manager.assistant.read.hub",
+                    "allowScopeMembers": true
+                  }
+                }
+              ]
+            }
+          ],
+          "cancellation": {
+            "workflows": [
+              {
+                "id": "workspace-remote-session",
+                "description": "An active cancellable session owned by the connected Workspace.",
+                "mode": "plugin-handler",
+                "scope": "actor-chat",
+                "commands": [
+                  "/workspace"
+                ],
+                "cancellableStates": [
+                  "active",
+                  "collecting"
+                ],
+                "terminalStates": [
+                  "completed",
+                  "cancelled",
+                  "expired",
+                  "failed"
+                ],
+                "effects": [
+                  "cancel-remote-session",
+                  "delete-staged-media"
+                ],
+                "auditAction": "workspace-connector.session.cancel"
+              }
+            ]
+          },
+          "assistant": {
+            "summary": "Application-neutral Workspace capability discovery, invocation, projection publication, outbound delivery, and bounded media handoff.",
+            "useCases": [
+              "Inspect whether the Integration Manager is configured for a managed scope.",
+              "Invoke a Workspace-published capability through its current command alias.",
+              "Publish generation-fenced projections and deliver generic Workspace replies without embedding application business rules."
+            ],
+            "prerequisites": [
+              "The deployment-scoped Workspace connection and file-backed OIDC client secret must be configured.",
+              "The plugin and each required capability must be enabled for the target managed scope."
+            ],
+            "workflows": [
+              {
+                "intent": "workspace_capability",
+                "description": "Inspect or invoke a capability declared by the authenticated Workspace catalog.",
+                "commands": [
+                  "/workspace",
+                  "/workspace status"
+                ]
+              }
+            ]
+          },
+          "operatorConsole": {
+            "configPaths": [
+              "otpCodeSeparate",
+              "otpLoginExplanation",
+              "otpRecoveryExplanation",
+              "enabled",
+              "websiteAccountAccess",
+              "deliveryChatId",
+              "otpRegistrationExplanation"
+            ],
+            "controls": [
+              {
+                "path": "otpCodeSeparate",
+                "id": "plugin.official.integration-manager.otpCodeSeparate",
+                "label": "Send sign-in codes separately",
+                "description": "Send only the code first, then quote-reply to it with the explanation. These settings apply to private sign-in, registration, and password recovery for this account. Use the Global scope when present; otherwise, enabled Integration Manager scopes must use matching settings.",
+                "section": "Sign-in codes",
+                "order": 40,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Send only the code first, then quote-reply to it with the explanation. These settings apply to private sign-in, registration, and password recovery for this account. Use the Global scope when present; otherwise, enabled Integration Manager scopes must use matching settings."
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "path": "otpLoginExplanation",
+                "id": "plugin.official.integration-manager.otpLoginExplanation",
+                "label": "Sign-in code explanation",
+                "description": "Optional explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes.",
+                "section": "Sign-in codes",
+                "order": 41,
+                "schema": {
+                  "type": "string",
+                  "max": 400
+                },
+                "ui": {
+                  "widget": "text",
+                  "multiline": true,
+                  "helpText": "Optional explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes."
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "path": "otpRecoveryExplanation",
+                "id": "plugin.official.integration-manager.otpRecoveryExplanation",
+                "label": "Password-recovery code explanation",
+                "description": "Optional recovery explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes.",
+                "section": "Sign-in codes",
+                "order": 43,
+                "schema": {
+                  "type": "string",
+                  "max": 400
+                },
+                "ui": {
+                  "widget": "text",
+                  "multiline": true,
+                  "helpText": "Optional recovery explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes."
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "id": "plugin.official.integration-manager.enabled",
+                "path": "enabled",
+                "label": "Enabled",
+                "description": "Enable the Integration Manager for this managed scope.",
+                "section": "Integration Manager",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Enable the Integration Manager for this managed scope."
+                },
+                "relatedCommandIds": [
+                  "/workspace status"
+                ],
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedActionIds": []
+              },
+              {
+                "id": "plugin.official.integration-manager.websiteAccountAccess",
+                "path": "websiteAccountAccess",
+                "label": "Website account access",
+                "description": "Allow website registration, account linking and WhatsApp verification codes for this scope.",
+                "section": "Integration Manager",
+                "order": 20,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Allow website registration, account linking and WhatsApp verification codes for this scope."
+                },
+                "relatedCommandIds": [
+                  "/register"
+                ],
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedActionIds": []
+              },
+              {
+                "id": "plugin.official.integration-manager.deliveryChatId",
+                "path": "deliveryChatId",
+                "label": "Delivery chat",
+                "description": "Exact WhatsApp chat ID for Workspace deliveries addressed to this configured scope.",
+                "section": "Integration Manager",
+                "order": 30,
+                "schema": {
+                  "type": "string",
+                  "min": 1,
+                  "max": 512
+                },
+                "ui": {
+                  "widget": "text",
+                  "helpText": "Only this exact chat receives generic Workspace deliveries for the scope."
+                },
+                "relatedCommandIds": [
+                  "/workspace status"
+                ],
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedActionIds": []
+              },
+              {
+                "path": "otpRegistrationExplanation",
+                "id": "plugin.official.integration-manager.otpRegistrationExplanation",
+                "label": "Registration code explanation",
+                "description": "Optional registration explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes.",
+                "section": "Sign-in codes",
+                "order": 42,
+                "schema": {
+                  "type": "string",
+                  "max": 400
+                },
+                "ui": {
+                  "widget": "text",
+                  "multiline": true,
+                  "helpText": "Optional registration explanation sent as a reply to the isolated code. Leave blank for the localized default. Use the Global scope when present; otherwise, keep this setting identical across enabled Integration Manager scopes."
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              }
+            ],
+            "pages": [],
+            "internalConfigPaths": []
+          },
+          "workspaceCapabilities": [
+            {
+              "capabilityId": "account.registration.v1",
+              "commands": [
+                "/register"
+              ],
+              "enabledSetting": "websiteAccountAccess"
+            },
+            {
+              "capabilityId": "account.whatsapp-link.v1",
+              "enabledSetting": "websiteAccountAccess"
+            }
+          ],
+          "integrations": [
+            {
+              "pluginId": "official.piwigo-gallery",
+              "versionRange": "^1.0.0",
+              "description": "Routes photo and video uploads to Piwigo."
+            },
+            {
+              "pluginId": "official.workspace-calendar",
+              "versionRange": "^1.0.0",
+              "description": "Publishes calendar feeds and resolves links to the calendar."
+            },
+            {
+              "pluginId": "official.chat-archive",
+              "versionRange": "^1.0.0",
+              "description": "Connects Chat Archive website access, links and notices to the Workspace."
+            },
+            {
+              "pluginId": "official.community-events",
+              "versionRange": "*",
+              "description": "Resolves browser links for published event calendars."
+            },
+            {
+              "pluginId": "official.send-group-history",
+              "versionRange": ">=0.7.0",
+              "description": "Verifies Chat Archive links included in archive deliveries."
+            },
+            {
+              "pluginId": "official.community-admin",
+              "versionRange": ">=1.3.0",
+              "description": "Reads the active suspensions and expulsions of a scope: a suspended member keeps /register in the scope, and the Workspace membership directory lists them as suspended."
+            }
+          ],
+          "memberSubscriptions": [],
+          "operationCatalogVersion": 1,
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabp-plugin-workspace-connector/releases/download/v1.5.0/official.integration-manager-1.5.0.tgz"
+          },
+          "checksumSha256": "427fcba126d19a4df2df705567e27a2e2c7d013d95314c85f4be37dec8fff613"
+        },
+        {
+          "commands": [
+            "/workspace",
+            "/workspace status",
+            "/register"
+          ],
+          "eventSubscriptions": [
+            "message",
+            "private.message",
+            "participant.change",
+            "group.scope.covered",
+            "plugin.job"
+          ],
+          "requiredPermissions": [],
+          "requiredBotCapabilities": [],
           "dangerousActions": [],
           "backgroundJobs": [
             "workspace-connector.session-timer",
@@ -346265,6 +346706,621 @@
         "Per-scope member preferences for automatic files and temporary duplicate-delivery markers."
       ],
       "versions": [
+        {
+          "commands": [],
+          "eventSubscriptions": [
+            "participant.change",
+            "delivery.authorize"
+          ],
+          "requiredPermissions": [
+            "plugin.configure",
+            "plugin.send-group-history.get",
+            "plugin.send-group-history.send"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "group.sendHistoryBundle"
+          ],
+          "backgroundJobs": [],
+          "dependencies": [],
+          "version": "0.8.4",
+          "coreApiRange": "^0.3.39",
+          "help": {
+            "featureId": "group-history",
+            "titleKey": "official.send-group-history.help.feature.title",
+            "summaryKey": "official.send-group-history.help.feature.summary",
+            "order": 110,
+            "aliases": [
+              "Histórico de boas-vindas",
+              "Send Group History",
+              "welcome history",
+              "archive delivery"
+            ],
+            "topics": [
+              {
+                "topicId": "welcome-history",
+                "titleKey": "official.send-group-history.help.delivery.title",
+                "summaryKey": "official.send-group-history.help.delivery.summary",
+                "instructionKeys": [
+                  "official.send-group-history.help.delivery.instruction"
+                ],
+                "keywords": [
+                  "history",
+                  "archive",
+                  "new member",
+                  "welcome"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "permission": "plugin.configure"
+                }
+              }
+            ]
+          },
+          "cancellation": {
+            "workflows": []
+          },
+          "integrations": [
+            {
+              "pluginId": "official.chat-archive",
+              "versionRange": "^1.0.0",
+              "description": "Adds a verified link to read the delivered chat online when browser links are enabled."
+            },
+            {
+              "pluginId": "official.integration-manager",
+              "versionRange": ">=1.2.0",
+              "description": "Verifies that an online archive link belongs to the connected Workspace."
+            }
+          ],
+          "assistant": {
+            "summary": "Automatically sends at most one up-to-100-MiB archive document per format to new members, omitting the oldest messages when needed so the newest history fits.",
+            "useCases": [
+              "Explain whether new members will receive archived group history.",
+              "Describe which participant arrival events trigger archive delivery.",
+              "Summarize archive delivery readiness and duplicate suppression."
+            ],
+            "prerequisites": [
+              "The plugin must be enabled in the target managed scope.",
+              "Archive policy should include the target managed scope before members arrive.",
+              "Chat archiving must already have captured retained messages for the group.",
+              "The runtime must provide the scoped chat archive export helper."
+            ],
+            "limitations": [
+              "The plugin does not replay or backfill archive data on join events.",
+              "Membership requests are ignored until WhatsApp reports that the user joined or was approved."
+            ]
+          },
+          "operatorConsole": {
+            "configPaths": [
+              "enabled",
+              "sendOnJoin",
+              "sendOnAdd",
+              "sendOnApproval",
+              "sendNativeHistoryBundle",
+              "ensureArchivePolicy",
+              "formats",
+              "exemptGroupChatIds",
+              "historyDays",
+              "introText",
+              "dedupeTtlSeconds",
+              "automaticHistory"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.send-group-history",
+                "path": "enabled",
+                "id": "plugin.official.send-group-history.enabled",
+                "label": "Enabled",
+                "description": "Send existing archived group history to new members.",
+                "section": "Archive Courier",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send existing archived group history to new members.",
+                  "widget": "builder",
+                  "builderId": "official.send-group-history.prepare-history.v1",
+                  "builderTemplateDialect": "conditional-values-v2",
+                  "builderTemplateMentions": {
+                    "people": true,
+                    "groups": true,
+                    "targets": [
+                      {
+                        "id": "recipient",
+                        "label": "Recipient"
+                      },
+                      {
+                        "id": "currentGroup",
+                        "label": "Source group"
+                      }
+                    ]
+                  },
+                  "templateVariables": [
+                    {
+                      "token": "groupDisplayName",
+                      "label": "Group display name",
+                      "valueType": "text"
+                    },
+                    {
+                      "token": "archiveUrl",
+                      "label": "Group chat archive URL",
+                      "valueType": "text",
+                      "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "groupDisplayName",
+                      "label": "Group display name",
+                      "valueType": "text"
+                    },
+                    {
+                      "token": "archiveUrl",
+                      "label": "Group chat archive URL",
+                      "valueType": "text",
+                      "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                    },
+                    {
+                      "token": "hasGroupDisplayName",
+                      "label": "Readable group name",
+                      "valueType": "boolean"
+                    }
+                  ],
+                  "builderEndpoints": {
+                    "state": "/api/v1/plugins/official.send-group-history/:scopeId/operations/sendGroupHistoryPreparationState",
+                    "preflight": "/api/v1/plugins/official.send-group-history/:scopeId/operations/sendGroupHistoryExportPreflight",
+                    "ensurePolicy": "/api/v1/operator-console/actions/official.send-group-history.ensureArchivePolicy",
+                    "replay": "/api/v1/operator-console/actions/chatArchive.replayNow",
+                    "send": "/api/v1/plugins/official.send-group-history/:scopeId/operations/sendArchive"
+                  }
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "sendOnJoin",
+                "id": "plugin.official.send-group-history.sendOnJoin",
+                "label": "Direct joins",
+                "description": "Send history when WhatsApp reports a direct join.",
+                "section": "Archive Courier",
+                "order": 20,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send history when WhatsApp reports a direct join.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "sendOnAdd",
+                "id": "plugin.official.send-group-history.sendOnAdd",
+                "label": "Admin-added members",
+                "description": "Send history when a member is added by an admin.",
+                "section": "Archive Courier",
+                "order": 30,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send history when a member is added by an admin.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "sendOnApproval",
+                "id": "plugin.official.send-group-history.sendOnApproval",
+                "label": "Approved requests",
+                "description": "Send history after an admin approves a membership request.",
+                "section": "Archive Courier",
+                "order": 40,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send history after an admin approves a membership request.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "sendNativeHistoryBundle",
+                "id": "plugin.official.send-group-history.sendNativeHistoryBundle",
+                "label": "WhatsApp history bundle",
+                "description": "Also ask WhatsApp Web to share its recent 100-message history bundle with the new member. The archive file is still sent.",
+                "section": "Archive Courier",
+                "order": 45,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Also ask WhatsApp Web to share its recent 100-message history bundle with the new member. The archive file is still sent.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "ensureArchivePolicy",
+                "id": "plugin.official.send-group-history.ensureArchivePolicy",
+                "label": "Ensure archive policy",
+                "description": "When preparing or enabling this plugin, include this scope in future chat archive capture when needed.",
+                "section": "Archive Courier",
+                "order": 50,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "When preparing or enabling this plugin, include this scope in future chat archive capture when needed.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "formats",
+                "id": "plugin.official.send-group-history.formats",
+                "label": "Archive formats",
+                "description": "One or more archive document formats to send to each new member.",
+                "section": "Archive Courier",
+                "order": 55,
+                "schema": {
+                  "type": "array",
+                  "min": 1,
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      {
+                        "value": "pdf",
+                        "label": "PDF"
+                      },
+                      {
+                        "value": "html",
+                        "label": "HTML"
+                      },
+                      {
+                        "value": "txt",
+                        "label": "TXT"
+                      },
+                      {
+                        "value": "json",
+                        "label": "JSON"
+                      }
+                    ]
+                  }
+                },
+                "ui": {
+                  "helpText": "One or more archive document formats to send to each new member.",
+                  "widget": "builder",
+                  "builderId": "official.send-group-history.prepare-history.v1"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "exemptGroupChatIds",
+                "id": "plugin.official.send-group-history.exemptGroupChatIds",
+                "label": "Exempt groups",
+                "description": "Managed groups in this affected scope that should not receive automatic history delivery.",
+                "section": "Archive Courier",
+                "order": 56,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "helpText": "Managed groups in this affected scope that should not receive automatic history delivery.",
+                  "widget": "builder",
+                  "builderId": "official.send-group-history.prepare-history.v1"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "historyDays",
+                "id": "plugin.official.send-group-history.historyDays",
+                "label": "History days",
+                "description": "Number of days of archived history to send. Blank sends all available history.",
+                "section": "Archive Courier",
+                "order": 57,
+                "schema": {
+                  "type": "number",
+                  "unit": "days",
+                  "min": 1,
+                  "max": 3650
+                },
+                "ui": {
+                  "helpText": "Number of days of archived history to send. Blank sends all available history.",
+                  "widget": "builder",
+                  "builderId": "official.send-group-history.prepare-history.v1"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "introText",
+                "id": "plugin.official.send-group-history.introText",
+                "label": "Archive caption",
+                "description": "Caption sent with the first successfully prepared, within-limit archive document. Leave blank to send only the documents unless an omission notice is needed.",
+                "section": "Archive Courier",
+                "order": 60,
+                "schema": {
+                  "type": "string"
+                },
+                "ui": {
+                  "helpText": "Caption sent with the first successfully prepared, within-limit archive document. Leave blank to send only the documents unless an omission notice is needed.",
+                  "widget": "builder",
+                  "builderId": "official.send-group-history.prepare-history.v1",
+                  "builderTemplateDialect": "conditional-values-v2",
+                  "builderTemplateMentions": {
+                    "people": true,
+                    "groups": true,
+                    "targets": [
+                      {
+                        "id": "recipient",
+                        "label": "Recipient"
+                      },
+                      {
+                        "id": "currentGroup",
+                        "label": "Source group"
+                      }
+                    ]
+                  },
+                  "templateDialect": "conditional-values-v2",
+                  "templateMentions": {
+                    "people": true,
+                    "groups": true,
+                    "targets": [
+                      {
+                        "id": "recipient",
+                        "label": "Recipient"
+                      },
+                      {
+                        "id": "currentGroup",
+                        "label": "Source group"
+                      }
+                    ]
+                  },
+                  "templateActivation": "when-condition-used",
+                  "templateVariables": [
+                    {
+                      "token": "groupDisplayName",
+                      "label": "Group display name",
+                      "valueType": "text"
+                    },
+                    {
+                      "token": "archiveUrl",
+                      "label": "Group chat archive URL",
+                      "valueType": "text",
+                      "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "groupDisplayName",
+                      "label": "Group display name",
+                      "valueType": "text"
+                    },
+                    {
+                      "token": "archiveUrl",
+                      "label": "Group chat archive URL",
+                      "valueType": "text",
+                      "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                    },
+                    {
+                      "token": "hasGroupDisplayName",
+                      "label": "Readable group name",
+                      "valueType": "boolean"
+                    }
+                  ],
+                  "templateEmptyResult": "suppress"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "dedupeTtlSeconds",
+                "id": "plugin.official.send-group-history.dedupeTtlSeconds",
+                "label": "Dedupe TTL",
+                "description": "Seconds to suppress duplicate delivery for the same scope, group, and user.",
+                "section": "Archive Courier",
+                "order": 70,
+                "schema": {
+                  "type": "number",
+                  "unit": "seconds",
+                  "min": 1,
+                  "max": 2592000
+                },
+                "ui": {
+                  "helpText": "Seconds to suppress duplicate delivery for the same scope, group, and user.",
+                  "widget": "duration"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              }
+            ],
+            "internalConfigPaths": [
+              {
+                "path": "automaticHistory",
+                "reason": "Members manage automatic newcomer files with /chatarchive delivery for their community."
+              }
+            ]
+          },
+          "externalActions": [
+            {
+              "actionId": "official.send-group-history.manualSend",
+              "access": "mutation",
+              "scope": "account",
+              "timeoutMs": 120000
+            }
+          ],
+          "configuration": {
+            "scopeEnabledOperationId": "official.send-group-history.scopeEnabled",
+            "permissionDeclarations": []
+          },
+          "consoleOperations": [
+            {
+              "operationId": "official.send-group-history.sendGroupHistoryPreparationState",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Inspect archive delivery readiness"
+            },
+            {
+              "operationId": "official.send-group-history.sendGroupHistoryExportPreflight",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Check archive document sizes and coverage"
+            },
+            {
+              "operationId": "official.send-group-history.ensureSendGroupHistoryPolicy",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Enable archive capture for this scope"
+            },
+            {
+              "operationId": "official.send-group-history.sendArchive",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Deliver the selected group archive to an eligible private recipient"
+            },
+            {
+              "operationId": "official.send-group-history.scopeEnabled",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Prepare archive capture when enabling the plugin"
+            }
+          ],
+          "memberSubscriptions": [
+            {
+              "id": "history",
+              "kind": "internal",
+              "scope": "community",
+              "serviceId": "official.send-group-history.subscriptions.v1",
+              "labelKey": "official.send-group-history.subscription.title",
+              "booleanSetting": "automaticHistory",
+              "choices": [
+                {
+                  "id": "off",
+                  "labelKey": "official.send-group-history.subscription.off"
+                },
+                {
+                  "id": "on",
+                  "labelKey": "official.send-group-history.subscription.on"
+                }
+              ]
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.send-group-history.subscriptions.v1",
+              "methods": [
+                {
+                  "name": "read",
+                  "access": "read"
+                },
+                {
+                  "name": "set",
+                  "access": "mutation"
+                }
+              ]
+            }
+          ],
+          "operationPermissions": [
+            {
+              "id": "official.send-group-history.get",
+              "action": "plugin.send-group-history.get",
+              "title": "Get my own readable archive",
+              "description": "Allows private delivery of PDF, HTML, or a Chatarchive link when the requester may read the archive.",
+              "defaultAccess": "resource-visibility"
+            },
+            {
+              "id": "official.send-group-history.send",
+              "action": "plugin.send-group-history.send",
+              "title": "Send another person a group archive",
+              "description": "Default access is for the bound bot owner, active subowners, and people with a bot-administrator access record. The recipient must also be eligible to read the archive.",
+              "defaultAccess": "bot-admin"
+            }
+          ],
+          "operationCatalogVersion": 1,
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabp-plugin-send-group-history/releases/download/v0.8.4/official.send-group-history-0.8.4.tgz"
+          },
+          "checksumSha256": "74130434359cc2599889c3c97163a2bdaee7f396cb310369a5b16143b15befb8"
+        },
         {
           "commands": [],
           "eventSubscriptions": [
