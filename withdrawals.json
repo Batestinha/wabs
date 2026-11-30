@@ -20,6 +20,16 @@
       "withdrawnAt": "2026-11-22T02:14:58Z",
       "approvedBy": "Batestinha",
       "approval": "https://github.com/Batestinha/wabs/pull/16"
+    },
+    {
+      "pluginId": "official.poll-assistant",
+      "version": "0.9.0",
+      "checksumSha256": "7e953e235473b02ff78e8968caa84e04a938b4e4be2586efd10eae97f14240ef",
+      "replacementVersion": "0.9.1",
+      "reason": "Its operator-console metadata keeps the config path automationWorkingHours.windows without a console control (the new working-hours panel replaced the control, and panels do not count as coverage). WABP parses the whole index strictly, so this entry made every plugin install and update fail, and the archive itself could never be installed. It was never installed anywhere.",
+      "withdrawnAt": "2026-11-30T02:27:00Z",
+      "approvedBy": "Batestinha",
+      "approval": "https://github.com/Batestinha/wabs/pull/55"
     }
   ]
 }
