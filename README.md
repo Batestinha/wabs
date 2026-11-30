@@ -33,7 +33,7 @@ npm run build
 npm run check
 ```
 
-5. Open a pull request.
+5. Open a pull request. CI also parses the built `index.json` with WABP's own registry schema (`scripts/check-with-wabp.ts`): WABP refuses the whole index over one invalid version, so every install and update would fail.
 
 See [docs/submitting-plugins.md](docs/submitting-plugins.md) for review requirements.
 

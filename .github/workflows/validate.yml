@@ -23,6 +23,20 @@ jobs:
           node-version: 24.15.0
       - run: npm ci --ignore-scripts
       - run: npm test
+      - run: npm run build
+      # WABP parses the whole index strictly; one version it refuses breaks every install and update.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: Batestinha/wabp
+          ref: main
+          path: wabp
+          persist-credentials: false
+      - name: Parse the index with WABP's registry schema
+        working-directory: wabp
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          cp ../scripts/check-with-wabp.ts ./check-with-wabp.ts
+          npx tsx check-with-wabp.ts ../index.json
       - name: Withdrawals need an approval label
         if: github.event_name == 'pull_request'
         env:
