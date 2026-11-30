@@ -217884,7 +217884,7 @@
           ],
           "dependencies": [],
           "memberSubscriptions": [],
-          "version": "0.4.0",
+          "version": "0.4.1",
           "coreApiRange": "^0.3.41",
           "help": {
             "featureId": "onboarding",
@@ -218458,11 +218458,12 @@
               "defaultAccess": "explicit"
             }
           ],
+          "services": [],
           "source": {
             "kind": "archive",
-            "uri": "https://github.com/Batestinha/wabp-plugin-onboarding/releases/download/v0.4.0/official.onboarding-0.4.0.tgz"
+            "uri": "https://github.com/Batestinha/wabp-plugin-onboarding/releases/download/v0.4.1/official.onboarding-0.4.1.tgz"
           },
-          "checksumSha256": "78d33e9315b949b3560decfe708ea25088ccc04f51230c89d7dbaa5ce854a914"
+          "checksumSha256": "b67f348d9379a9fb5227b3e13090d7f993baff0dd83133804c34771739ffcab4"
         },
         {
           "commands": [
