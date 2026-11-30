@@ -9354,6 +9354,611 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-onboarding/releases/download/v0.4.2/official.onboarding-0.4.2.tgz"
       },
       "checksumSha256": "2b44dc947ecd573a768ae20ce2c3d71c51559f4bc1eab55790f7e7ec81ddda12"
+    },
+    {
+      "memberSubscriptions": [],
+      "version": "0.4.3",
+      "coreApiRange": "^0.3.41",
+      "commands": [
+        "/onboarding preview",
+        "/onboarding status",
+        "/onboarding resend",
+        "/onboarding catch-up"
+      ],
+      "help": {
+        "featureId": "onboarding",
+        "titleKey": "official.onboarding.help.feature.title",
+        "summaryKey": "official.onboarding.help.feature.summary",
+        "order": 15,
+        "aliases": [
+          "Welcome and rules",
+          "Boas-vindas e regras",
+          "Onboarding",
+          "welcome",
+          "boas-vindas",
+          "onboarding"
+        ],
+        "topics": [
+          {
+            "topicId": "manage-onboarding",
+            "titleKey": "official.onboarding.help.manage.title",
+            "summaryKey": "official.onboarding.help.manage.summary",
+            "order": 20,
+            "commands": [
+              "/onboarding preview",
+              "/onboarding status",
+              "/onboarding resend",
+              "/onboarding catch-up"
+            ],
+            "instructionKeys": [
+              "official.onboarding.help.manage.instruction"
+            ],
+            "exampleKeys": [
+              "official.onboarding.help.manage.example"
+            ],
+            "keywords": [
+              "welcome",
+              "newcomer",
+              "onboarding"
+            ],
+            "availability": {
+              "invocation": "either",
+              "permission": "plugin.onboarding.manage"
+            }
+          }
+        ]
+      },
+      "eventSubscriptions": [
+        "participant.change",
+        "plugin.job"
+      ],
+      "requiredPermissions": [
+        "plugin.onboarding.manage"
+      ],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [],
+      "backgroundJobs": [
+        "catch-up.batch",
+        "updates.batch",
+        "scope.configuration.changed",
+        "scope.help.changed"
+      ],
+      "databases": [
+        {
+          "name": "onboarding",
+          "engine": "sqlite",
+          "scope": "account",
+          "migrations": "migrations/onboarding"
+        }
+      ],
+      "dataVersion": "2",
+      "cancellation": {
+        "workflows": []
+      },
+      "dependencies": [],
+      "integrations": [
+        {
+          "pluginId": "official.community-admin",
+          "versionRange": ">=1.1.0",
+          "description": "Communicates the published group rules in welcomes and update drafts, and its standings keep suspended and expelled members out of the counts."
+        }
+      ],
+      "assistant": {
+        "summary": "Welcomes people once, on their first arrival in a scope (a community or standalone groups): a private welcome with the rules, a guide built from /help, and an optional account invitation. The one-time late welcome and published updates are posted once in the announcement group.",
+        "useCases": [
+          "Welcome newcomers privately, once per scope, never again when they join another group of it.",
+          "Post published updates once in the announcement group.",
+          "Include the group rules published by Group Administration Assistant in welcomes.",
+          "Preview the welcome or send it again to someone.",
+          "Once, post a late welcome in the announcement group for everyone who was here before onboarding started."
+        ],
+        "prerequisites": [
+          "enabled=true in the target scope.",
+          "Groups in ASSIST or MANAGE mode, so the bot may send messages.",
+          "WABP core API 0.3.41 or later: the console panel uses the host’s generic console-view renderer."
+        ],
+        "limitations": [
+          "Current members are recorded when it starts and are never welcomed.",
+          "People added back by the bot (for example after a suspension) get nothing.",
+          "Group history is sent separately, per group, by Archive Courier."
+        ],
+        "workflows": [
+          {
+            "intent": "onboarding_manage",
+            "description": "Preview, count or resend the welcome.",
+            "commands": [
+              "/onboarding preview",
+              "/onboarding status",
+              "/onboarding resend"
+            ]
+          },
+          {
+            "intent": "onboarding_catch_up",
+            "description": "Post the late welcome once in the announcement group for people who were already here.",
+            "commands": [
+              "/onboarding catch-up"
+            ]
+          }
+        ]
+      },
+      "externalActions": [
+        {
+          "actionId": "official.onboarding.editionState",
+          "access": "read",
+          "description": "Preview the current edition and where it will be posted",
+          "scope": "scope",
+          "timeoutMs": 60000
+        },
+        {
+          "actionId": "official.onboarding.editEdition",
+          "access": "mutation",
+          "description": "Save, dismiss or publish the reviewed edition in the announcement group",
+          "scope": "scope",
+          "timeoutMs": 60000
+        },
+        {
+          "actionId": "official.onboarding.membersState",
+          "access": "read",
+          "description": "Show onboarding status, the late welcome and the members of a scope",
+          "scope": "scope",
+          "timeoutMs": 120000
+        },
+        {
+          "actionId": "official.onboarding.editMembers",
+          "access": "mutation",
+          "description": "Post the late welcome in the announcement group, or resend the welcome to one member",
+          "scope": "scope",
+          "timeoutMs": 120000
+        },
+        {
+          "actionId": "official.onboarding.consoleView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Show the Members and updates panel: who had the welcome, the late welcome and the next edition"
+        }
+      ],
+      "consoleOperations": [
+        {
+          "operationId": "official.onboarding.editionState",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Preview the current edition and where it will be posted"
+        },
+        {
+          "operationId": "official.onboarding.editEdition",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Save, dismiss or publish the reviewed edition in the announcement group"
+        },
+        {
+          "operationId": "official.onboarding.membersState",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show onboarding status, the late welcome and the members of a scope"
+        },
+        {
+          "operationId": "official.onboarding.editMembers",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Post the late welcome in the announcement group, or resend the welcome to one member"
+        },
+        {
+          "operationId": "official.onboarding.consoleView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show the Members and updates panel: who had the welcome, the late welcome and the next edition"
+        }
+      ],
+      "operatorConsole": {
+        "configPaths": [
+          "enabled",
+          "exemptGroupChatIds",
+          "welcome.text",
+          "guide.enabled",
+          "guide.maxEntries",
+          "guide.includeFamilies",
+          "guide.excludeFamilies",
+          "invitation.enabled",
+          "invitation.text",
+          "invitation.skipLinked",
+          "announcements.groupWid",
+          "catchUp.intro",
+          "catchUp.batchSize",
+          "catchUp.intervalMinutes",
+          "catchUp.sendFrom",
+          "catchUp.sendUntil",
+          "welcomeBack.enabled",
+          "welcomeBack.text",
+          "welcomeBack.minAbsenceDays"
+        ],
+        "controls": [
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.enabled",
+            "path": "enabled",
+            "label": "Enable onboarding and updates",
+            "description": "Welcome newcomers and manage update editions in this scope.",
+            "section": "Updates",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Welcome newcomers and manage update editions in this scope."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.welcome.text",
+            "path": "welcome.text",
+            "label": "Welcome",
+            "description": "The first private message a newcomer receives. Leave empty to use the default welcome.",
+            "section": "Welcome",
+            "order": 20,
+            "schema": {
+              "type": "string",
+              "max": 2000
+            },
+            "ui": {
+              "widget": "text",
+              "label": "Welcome",
+              "multiline": true,
+              "helpText": "The first private message a newcomer receives. Leave empty to use the default welcome.",
+              "templateDialect": "token-substitution-v1",
+              "templateVariables": [
+                {
+                  "token": "name",
+                  "label": "Member name",
+                  "sampleValue": "Ana"
+                },
+                {
+                  "token": "scope",
+                  "label": "Community or group name",
+                  "sampleValue": "Walking Club"
+                }
+              ]
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.exemptGroupChatIds",
+            "path": "exemptGroupChatIds",
+            "label": "Exempt groups",
+            "description": "Joining one of these groups does not trigger a welcome.",
+            "section": "Welcome",
+            "order": 30,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Group",
+              "helpText": "Joining one of these groups does not trigger a welcome."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.guide.enabled",
+            "path": "guide.enabled",
+            "label": "Getting-started guide",
+            "description": "Send newcomers a short guide to the commands they can use here.",
+            "section": "Guide and invitation",
+            "order": 40,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Send newcomers a short guide to the commands they can use here."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.guide.maxEntries",
+            "path": "guide.maxEntries",
+            "label": "Maximum guide entries",
+            "description": "Maximum number of commands to include in the guide.",
+            "section": "Guide and invitation",
+            "order": 50,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 50
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Maximum number of commands to include in the guide."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.guide.includeFamilies",
+            "path": "guide.includeFamilies",
+            "label": "Include command families",
+            "description": "Leave empty to include all available families.",
+            "section": "Guide and invitation",
+            "order": 60,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Command family",
+              "helpText": "Leave empty to include all available families.",
+              "dynamicOptions": {
+                "source": "command-families",
+                "filter": {
+                  "newcomerGuideEligible": true
+                }
+              }
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.guide.excludeFamilies",
+            "path": "guide.excludeFamilies",
+            "label": "Exclude command families",
+            "description": "Omit these families from the guide.",
+            "section": "Guide and invitation",
+            "order": 70,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Command family",
+              "helpText": "Omit these families from the guide.",
+              "dynamicOptions": {
+                "source": "command-families",
+                "filter": {
+                  "newcomerGuideEligible": true
+                }
+              }
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.invitation.enabled",
+            "path": "invitation.enabled",
+            "label": "Account invitation",
+            "description": "Send newcomers the account invitation below.",
+            "section": "Guide and invitation",
+            "order": 80,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Send newcomers the account invitation below."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.invitation.text",
+            "path": "invitation.text",
+            "label": "Invitation text",
+            "description": "Tell newcomers how and where to create an account. Leave empty to skip the invitation.",
+            "section": "Guide and invitation",
+            "order": 90,
+            "schema": {
+              "type": "string",
+              "max": 2000
+            },
+            "ui": {
+              "widget": "text",
+              "label": "Invitation text",
+              "multiline": true,
+              "helpText": "Tell newcomers how and where to create an account. Leave empty to skip the invitation.",
+              "templateDialect": "token-substitution-v1",
+              "templateVariables": [
+                {
+                  "token": "name",
+                  "label": "Member name",
+                  "sampleValue": "Ana"
+                },
+                {
+                  "token": "scope",
+                  "label": "Community or group name",
+                  "sampleValue": "Walking Club"
+                }
+              ]
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.invitation.skipLinked",
+            "path": "invitation.skipLinked",
+            "label": "Skip linked accounts",
+            "description": "Skip the invitation when the person already has a linked account.",
+            "section": "Guide and invitation",
+            "order": 100,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Skip the invitation when the person already has a linked account."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.welcomeBack.enabled",
+            "path": "welcomeBack.enabled",
+            "label": "Welcome returning members",
+            "description": "Welcome people back after they have left every group here and returned.",
+            "section": "Returning members",
+            "order": 110,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Welcome people back after they have left every group here and returned."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.welcomeBack.text",
+            "path": "welcomeBack.text",
+            "label": "Welcome back text",
+            "description": "Leave empty to use the default welcome back.",
+            "section": "Returning members",
+            "order": 120,
+            "schema": {
+              "type": "string",
+              "max": 1000
+            },
+            "ui": {
+              "widget": "text",
+              "label": "Welcome back text",
+              "multiline": true,
+              "helpText": "Leave empty to use the default welcome back.",
+              "templateDialect": "token-substitution-v1",
+              "templateVariables": [
+                {
+                  "token": "name",
+                  "label": "Member name",
+                  "sampleValue": "Ana"
+                },
+                {
+                  "token": "scope",
+                  "label": "Community or group name",
+                  "sampleValue": "Walking Club"
+                }
+              ]
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.welcomeBack.minAbsenceDays",
+            "path": "welcomeBack.minAbsenceDays",
+            "label": "Minimum absence",
+            "description": "Days away before a returning member receives this message.",
+            "section": "Returning members",
+            "order": 130,
+            "schema": {
+              "type": "number",
+              "min": 0,
+              "max": 3650,
+              "unit": "days"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Days away before a returning member receives this message."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.announcements.groupWid",
+            "path": "announcements.groupWid",
+            "label": "Announcement group",
+            "description": "The one-time late welcome and every published update are posted here, once, instead of being sent privately. Leave empty to use the community's announcements group.",
+            "section": "Late welcome and updates",
+            "order": 140,
+            "schema": {
+              "type": "string",
+              "max": 200
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Group",
+              "helpText": "The one-time late welcome and every published update are posted here, once, instead of being sent privately. Leave empty to use the community's announcements group."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.catchUp.intro",
+            "path": "catchUp.intro",
+            "label": "Late welcome opening",
+            "description": "Opening of the late welcome posted once in the announcement group, for everyone who was here before onboarding started. Leave empty to use the default opening.",
+            "section": "Late welcome and updates",
+            "order": 150,
+            "schema": {
+              "type": "string",
+              "max": 2000
+            },
+            "ui": {
+              "widget": "text",
+              "label": "Late welcome opening",
+              "multiline": true,
+              "helpText": "Opening of the late welcome posted once in the announcement group, for everyone who was here before onboarding started. Leave empty to use the default opening.",
+              "templateDialect": "token-substitution-v1",
+              "templateVariables": [
+                {
+                  "token": "scope",
+                  "label": "Community or group name",
+                  "sampleValue": "Walking Club"
+                }
+              ]
+            }
+          }
+        ],
+        "panels": [
+          {
+            "id": "membersAndUpdates",
+            "label": "Members and updates",
+            "section": "Updates",
+            "order": 11,
+            "description": "Who had the welcome, the one-time late welcome and the next update, each posted once in the announcement group.",
+            "helpText": "Post the late welcome or publish an update in the announcement group, or resend the welcome to one member.",
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "consoleView",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/consoleView",
+              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+              "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition"
+            },
+            "relatedCommandIds": []
+          }
+        ],
+        "internalConfigPaths": [
+          {
+            "path": "catchUp.batchSize",
+            "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+          },
+          {
+            "path": "catchUp.intervalMinutes",
+            "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+          },
+          {
+            "path": "catchUp.sendFrom",
+            "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+          },
+          {
+            "path": "catchUp.sendUntil",
+            "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+          }
+        ]
+      },
+      "operationCatalogVersion": 1,
+      "operationPermissions": [
+        {
+          "id": "official.onboarding.manage",
+          "action": "plugin.onboarding.manage",
+          "title": "Manage onboarding",
+          "description": "Preview, inspect and deliver onboarding messages.",
+          "titleKey": "official.onboarding.help.feature.title",
+          "descriptionKey": "official.onboarding.help.feature.summary",
+          "defaultAccess": "explicit"
+        }
+      ],
+      "services": [],
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-onboarding/releases/download/v0.4.3/official.onboarding-0.4.3.tgz"
+      },
+      "checksumSha256": "0ac6996eac1a44ab90922fdf6cb3c0d28721a1123f97bfd93608a13a1785c40c"
     }
   ]
 }
