@@ -30,6 +30,16 @@
       "withdrawnAt": "2026-11-30T02:27:00Z",
       "approvedBy": "Batestinha",
       "approval": "https://github.com/Batestinha/wabs/pull/55"
+    },
+    {
+      "pluginId": "official.onboarding",
+      "version": "0.4.0",
+      "checksumSha256": "78d33e9315b949b3560decfe708ea25088ccc04f51230c89d7dbaa5ce854a914",
+      "replacementVersion": "0.4.1",
+      "reason": "WABP refuses it at install: \"Runtime plugin manifest memberSubscriptions does not match package manifest.\" Its runtime manifest leaves memberSubscriptions undefined while its wa-plugin.json declares [], and the host compares them exactly, so the archive can never be installed. The plugin-update attempt on 11-30 at 13:51Z was refused and nothing was installed.",
+      "withdrawnAt": "2026-11-30T14:15:00Z",
+      "approvedBy": "e3 (lane coordinator, user's 11-22 withdrawal procedure)",
+      "approval": "https://github.com/Batestinha/wabs/pull/64"
     }
   ]
 }
