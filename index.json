@@ -245318,6 +245318,2336 @@
           ],
           "dependencies": [],
           "memberSubscriptions": [],
+          "version": "0.7.0",
+          "coreApiRange": "^0.3.45",
+          "help": {
+            "featureId": "onboarding",
+            "titleKey": "official.onboarding.help.feature.title",
+            "summaryKey": "official.onboarding.help.feature.summary",
+            "order": 15,
+            "aliases": [
+              "Welcome and rules",
+              "Boas-vindas e regras",
+              "Onboarding",
+              "welcome",
+              "boas-vindas",
+              "onboarding"
+            ],
+            "topics": [
+              {
+                "topicId": "scope-updates",
+                "titleKey": "official.onboarding.help.updates.title",
+                "summaryKey": "official.onboarding.help.cmd.updates",
+                "order": 15,
+                "commands": [
+                  "/updates"
+                ],
+                "instructionKeys": [
+                  "official.onboarding.help.updates.instruction"
+                ],
+                "exampleKeys": [
+                  "official.onboarding.help.updates.example"
+                ],
+                "keywords": [
+                  "updates",
+                  "novidades",
+                  "atualizações"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "requiresCurrentManagedGroupMembership": true,
+                  "currentManagedGroupMembershipMode": "effective_scope"
+                }
+              },
+              {
+                "topicId": "manage-onboarding",
+                "titleKey": "official.onboarding.help.manage.title",
+                "summaryKey": "official.onboarding.help.manage.summary",
+                "order": 20,
+                "commands": [
+                  "/onboarding preview",
+                  "/onboarding status",
+                  "/onboarding resend",
+                  "/onboarding catch-up"
+                ],
+                "instructionKeys": [
+                  "official.onboarding.help.manage.instruction"
+                ],
+                "exampleKeys": [
+                  "official.onboarding.help.manage.example"
+                ],
+                "keywords": [
+                  "welcome",
+                  "newcomer",
+                  "onboarding"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "permission": "plugin.onboarding.manage"
+                }
+              }
+            ]
+          },
+          "databases": [
+            {
+              "name": "onboarding",
+              "engine": "sqlite",
+              "scope": "account",
+              "migrations": "migrations/onboarding"
+            }
+          ],
+          "dataVersion": "2",
+          "cancellation": {
+            "workflows": []
+          },
+          "integrations": [
+            {
+              "pluginId": "official.community-admin",
+              "versionRange": ">=1.1.0",
+              "description": "Communicates the published group rules in welcomes and update drafts, its standings keep suspended and expelled members out of the counts, and its community subgroups service creates a community’s updates group."
+            }
+          ],
+          "assistant": {
+            "summary": "Welcomes people once, on their first arrival in a scope (a community or standalone groups): a private welcome with the rules, a guide built from /help, and an optional account invitation. The one-time late welcome is posted once in the announcement group. Published updates are posted once in a community’s updates group, which members join with /updates, or else in the announcement group.",
+            "useCases": [
+              "Welcome newcomers privately, once per scope, never again when they join another group of it.",
+              "Post published updates once in the community’s updates group (admin-only; joining it is subscribing, leaving it is unsubscribing), or in the announcement group.",
+              "Give members the link to the updates group with /updates.",
+              "In a community with the welcome gate on: hold newcomers until they join the welcome group, post their welcome there, then let them in.",
+              "Include the group rules published by Group Administration Assistant in welcomes.",
+              "Preview the welcome or send it again to someone.",
+              "Once, post a late welcome in the announcement group for everyone who was here before onboarding started."
+            ],
+            "prerequisites": [
+              "enabled=true in the target scope.",
+              "Groups in ASSIST or MANAGE mode, so the bot may send messages.",
+              "WABP core API 0.3.41 or later: the console panel uses the host’s generic console-view renderer."
+            ],
+            "limitations": [
+              "Current members are recorded when it starts and are never welcomed.",
+              "People added back by the bot (for example after a suspension) get nothing.",
+              "Group history is sent separately, per group, by Archive Courier.",
+              "The updates group is created from the console, in community scopes, through Group Administration Assistant; nobody is added to it."
+            ],
+            "workflows": [
+              {
+                "intent": "onboarding_manage",
+                "description": "Preview, count or resend the welcome.",
+                "commands": [
+                  "/onboarding preview",
+                  "/onboarding status",
+                  "/onboarding resend"
+                ]
+              },
+              {
+                "intent": "onboarding_catch_up",
+                "description": "Post the late welcome once in the announcement group for people who were already here.",
+                "commands": [
+                  "/onboarding catch-up"
+                ]
+              },
+              {
+                "intent": "onboarding_updates",
+                "description": "Get the link to the group where news about the bot (new features, commands, rule changes) is posted.",
+                "commands": [
+                  "/updates"
+                ]
+              }
+            ]
+          },
+          "externalActions": [
+            {
+              "actionId": "official.onboarding.editionState",
+              "access": "read",
+              "description": "Preview the current edition and where it will be posted",
+              "scope": "scope",
+              "timeoutMs": 60000
+            },
+            {
+              "actionId": "official.onboarding.editEdition",
+              "access": "mutation",
+              "description": "Save, dismiss or publish the reviewed edition in the updates or announcement group",
+              "scope": "scope",
+              "timeoutMs": 60000
+            },
+            {
+              "actionId": "official.onboarding.membersState",
+              "access": "read",
+              "description": "Show onboarding status, the late welcome and the members of a scope",
+              "scope": "scope",
+              "timeoutMs": 120000
+            },
+            {
+              "actionId": "official.onboarding.editMembers",
+              "access": "mutation",
+              "description": "Post the late welcome in the announcement group, or resend the welcome to one member",
+              "scope": "scope",
+              "timeoutMs": 120000
+            },
+            {
+              "actionId": "official.onboarding.consoleView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show everything onboarding has for this scope: members, the late welcome, the bot news and the welcome gate"
+            },
+            {
+              "actionId": "official.onboarding.overviewView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show the onboarding overview: counts, and where the late welcome, the bot news and the welcome gate stand"
+            },
+            {
+              "actionId": "official.onboarding.membersView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show who had the welcome, with a resend for each member"
+            },
+            {
+              "actionId": "official.onboarding.lateWelcomeView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show the one-time late welcome: who never had the welcome, and the exact post"
+            },
+            {
+              "actionId": "official.onboarding.gateView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show the welcome gate: its welcome group and who is waiting"
+            },
+            {
+              "actionId": "official.onboarding.newsView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show the bot news: the updates group and the next edition"
+            },
+            {
+              "actionId": "official.onboarding.updatesGroup",
+              "access": "mutation",
+              "scope": "scope",
+              "timeoutMs": 300000,
+              "description": "Create or adopt, finish, rename or announce the community updates group, where editions are posted, or the welcome gate’s welcome group"
+            },
+            {
+              "actionId": "official.onboarding.gate",
+              "access": "mutation",
+              "scope": "scope",
+              "timeoutMs": 120000,
+              "description": "Apply the welcome gate’s join approval again, or let a waiting newcomer in or refuse them"
+            }
+          ],
+          "consoleOperations": [
+            {
+              "operationId": "official.onboarding.editionState",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Preview the current edition and where it will be posted"
+            },
+            {
+              "operationId": "official.onboarding.editEdition",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Save, dismiss or publish the reviewed edition in the updates or announcement group"
+            },
+            {
+              "operationId": "official.onboarding.membersState",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show onboarding status, the late welcome and the members of a scope"
+            },
+            {
+              "operationId": "official.onboarding.editMembers",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Post the late welcome in the announcement group, or resend the welcome to one member"
+            },
+            {
+              "operationId": "official.onboarding.consoleView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show everything onboarding has for this scope: members, the late welcome, the bot news and the welcome gate"
+            },
+            {
+              "operationId": "official.onboarding.overviewView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the onboarding overview: counts, and where the late welcome, the bot news and the welcome gate stand"
+            },
+            {
+              "operationId": "official.onboarding.membersView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show who had the welcome, with a resend for each member"
+            },
+            {
+              "operationId": "official.onboarding.lateWelcomeView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the one-time late welcome: who never had the welcome, and the exact post"
+            },
+            {
+              "operationId": "official.onboarding.gateView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the welcome gate: its welcome group and who is waiting"
+            },
+            {
+              "operationId": "official.onboarding.newsView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the bot news: the updates group and the next edition"
+            },
+            {
+              "operationId": "official.onboarding.updatesGroup",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Create or adopt, finish, rename or announce the community updates group, where editions are posted, or the welcome gate’s welcome group"
+            },
+            {
+              "operationId": "official.onboarding.gate",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Apply the welcome gate’s join approval again, or let a waiting newcomer in or refuse them"
+            }
+          ],
+          "operatorConsole": {
+            "configPaths": [
+              "enabled",
+              "exemptGroupChatIds",
+              "welcome.text",
+              "guide.enabled",
+              "guide.maxEntries",
+              "guide.includeFamilies",
+              "guide.excludeFamilies",
+              "invitation.enabled",
+              "invitation.text",
+              "invitation.skipLinked",
+              "announcements.groupWid",
+              "catchUp.intro",
+              "catchUp.batchSize",
+              "catchUp.intervalMinutes",
+              "catchUp.sendFrom",
+              "catchUp.sendUntil",
+              "gate.enabled",
+              "gate.placement",
+              "gate.completion",
+              "gate.pendingDays",
+              "gate.welcomeChat",
+              "gate.welcomeIcon",
+              "updatesGroup.icon",
+              "welcomeBack.enabled",
+              "welcomeBack.text",
+              "welcomeBack.minAbsenceDays"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.enabled",
+                "path": "enabled",
+                "label": "Enable onboarding and bot news",
+                "description": "Welcome newcomers and publish news about the bot in this scope.",
+                "section": "Overview",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Welcome newcomers and publish news about the bot in this scope."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.welcome.text",
+                "path": "welcome.text",
+                "label": "Welcome",
+                "description": "The first private message a newcomer receives. Leave empty to use the default welcome.",
+                "section": "Welcome",
+                "order": 20,
+                "schema": {
+                  "type": "string",
+                  "max": 2000
+                },
+                "ui": {
+                  "widget": "text",
+                  "label": "Welcome",
+                  "multiline": true,
+                  "helpText": "The first private message a newcomer receives. Leave empty to use the default welcome.",
+                  "templateDialect": "token-substitution-v1",
+                  "templateVariables": [
+                    {
+                      "token": "name",
+                      "label": "Member name",
+                      "sampleValue": "Ana"
+                    },
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ]
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.exemptGroupChatIds",
+                "path": "exemptGroupChatIds",
+                "label": "Exempt groups",
+                "description": "Joining one of these groups does not trigger a welcome.",
+                "section": "Welcome",
+                "order": 30,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Group",
+                  "helpText": "Joining one of these groups does not trigger a welcome."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.guide.enabled",
+                "path": "guide.enabled",
+                "label": "Getting-started guide",
+                "description": "Send newcomers a short guide to the commands they can use here.",
+                "section": "Guide and invitation",
+                "order": 40,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Send newcomers a short guide to the commands they can use here."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.guide.maxEntries",
+                "path": "guide.maxEntries",
+                "label": "Maximum guide entries",
+                "description": "Maximum number of commands to include in the guide.",
+                "section": "Guide and invitation",
+                "order": 50,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 50
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Maximum number of commands to include in the guide."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.guide.includeFamilies",
+                "path": "guide.includeFamilies",
+                "label": "Include command families",
+                "description": "Leave empty to include all available families.",
+                "section": "Guide and invitation",
+                "order": 60,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Command family",
+                  "helpText": "Leave empty to include all available families.",
+                  "dynamicOptions": {
+                    "source": "command-families",
+                    "filter": {
+                      "newcomerGuideEligible": true
+                    }
+                  }
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.guide.excludeFamilies",
+                "path": "guide.excludeFamilies",
+                "label": "Exclude command families",
+                "description": "Omit these families from the guide.",
+                "section": "Guide and invitation",
+                "order": 70,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Command family",
+                  "helpText": "Omit these families from the guide.",
+                  "dynamicOptions": {
+                    "source": "command-families",
+                    "filter": {
+                      "newcomerGuideEligible": true
+                    }
+                  }
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.invitation.enabled",
+                "path": "invitation.enabled",
+                "label": "Account invitation",
+                "description": "Send newcomers the account invitation below.",
+                "section": "Guide and invitation",
+                "order": 80,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Send newcomers the account invitation below."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.invitation.text",
+                "path": "invitation.text",
+                "label": "Invitation text",
+                "description": "Tell newcomers how and where to create an account. Leave empty to skip the invitation.",
+                "section": "Guide and invitation",
+                "order": 90,
+                "schema": {
+                  "type": "string",
+                  "max": 2000
+                },
+                "ui": {
+                  "widget": "text",
+                  "label": "Invitation text",
+                  "multiline": true,
+                  "helpText": "Tell newcomers how and where to create an account. Leave empty to skip the invitation.",
+                  "templateDialect": "token-substitution-v1",
+                  "templateVariables": [
+                    {
+                      "token": "name",
+                      "label": "Member name",
+                      "sampleValue": "Ana"
+                    },
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ]
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.invitation.skipLinked",
+                "path": "invitation.skipLinked",
+                "label": "Skip linked accounts",
+                "description": "Skip the invitation when the person already has a linked account.",
+                "section": "Guide and invitation",
+                "order": 100,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Skip the invitation when the person already has a linked account."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.welcomeBack.enabled",
+                "path": "welcomeBack.enabled",
+                "label": "Welcome returning members",
+                "description": "Welcome people back after they have left every group here and returned.",
+                "section": "Returning members",
+                "order": 110,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Welcome people back after they have left every group here and returned."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.welcomeBack.text",
+                "path": "welcomeBack.text",
+                "label": "Welcome back text",
+                "description": "Leave empty to use the default welcome back.",
+                "section": "Returning members",
+                "order": 120,
+                "schema": {
+                  "type": "string",
+                  "max": 1000
+                },
+                "ui": {
+                  "widget": "text",
+                  "label": "Welcome back text",
+                  "multiline": true,
+                  "helpText": "Leave empty to use the default welcome back.",
+                  "templateDialect": "token-substitution-v1",
+                  "templateVariables": [
+                    {
+                      "token": "name",
+                      "label": "Member name",
+                      "sampleValue": "Ana"
+                    },
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ]
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.welcomeBack.minAbsenceDays",
+                "path": "welcomeBack.minAbsenceDays",
+                "label": "Minimum absence",
+                "description": "Days away before a returning member receives this message.",
+                "section": "Returning members",
+                "order": 130,
+                "schema": {
+                  "type": "number",
+                  "min": 0,
+                  "max": 3650,
+                  "unit": "days"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Days away before a returning member receives this message."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.enabled",
+                "path": "gate.enabled",
+                "label": "Welcome gate",
+                "description": "Communities only. Newcomers wait in the community’s groups until they join the welcome group, where the bot posts their welcome; then they are let in. Nothing is sent privately to someone who isn’t a contact. Turning it on resets the invite links of the community and its groups once, so links shared before stop working: share the welcome group’s link instead. Create the welcome group in the panel below first.",
+                "section": "Welcome gate",
+                "order": 140,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Communities only. Newcomers wait in the community’s groups until they join the welcome group, where the bot posts their welcome; then they are let in. Nothing is sent privately to someone who isn’t a contact. Turning it on resets the invite links of the community and its groups once, so links shared before stop working: share the welcome group’s link instead. Create the welcome group in the panel below first."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.placement",
+                "path": "gate.placement",
+                "label": "Welcome group",
+                "description": "Where the welcome group is created. Inside the community, newcomers become community members when they join it.",
+                "section": "Welcome gate",
+                "order": 150,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "inside",
+                      "label": "Inside the community"
+                    },
+                    {
+                      "value": "outside",
+                      "label": "A standalone group"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "Where the welcome group is created. Inside the community, newcomers become community members when they join it."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.pendingDays",
+                "path": "gate.pendingDays",
+                "label": "Refuse waiting newcomers after",
+                "description": "A newcomer who never joins the welcome group has their request refused after this many days.",
+                "section": "Welcome gate",
+                "order": 160,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 90,
+                  "unit": "days"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "A newcomer who never joins the welcome group has their request refused after this many days."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.welcomeChat",
+                "path": "gate.welcomeChat",
+                "label": "Who can write in the welcome group",
+                "description": "Only admins: the bot posts each newcomer’s welcome there and nobody else writes. Everyone: newcomers can also say hello and ask questions there. A change is applied to the welcome group at once.",
+                "section": "Welcome gate",
+                "order": 170,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "admins",
+                      "label": "Only admins"
+                    },
+                    {
+                      "value": "everyone",
+                      "label": "Everyone"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "Only admins: the bot posts each newcomer’s welcome there and nobody else writes. Everyone: newcomers can also say hello and ask questions there. A change is applied to the welcome group at once."
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.gate.welcomeIcon",
+                "path": "gate.welcomeIcon",
+                "label": "Welcome group picture",
+                "description": "The welcome group’s picture: a Material icon, drawn black on light grey. The waving hand and the door come first; search for any other by name. A change is applied to the group at once.",
+                "section": "Welcome gate",
+                "order": 180,
+                "schema": {
+                  "type": "string",
+                  "max": 80
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey. The waving hand and the door come first; search for any other by name. A change is applied to the group at once.",
+                  "options": [
+                    {
+                      "value": "WavingHand",
+                      "label": "Waving hand (WavingHand)"
+                    },
+                    {
+                      "value": "DoorBack",
+                      "label": "Door back (DoorBack)"
+                    },
+                    {
+                      "value": "AcUnit",
+                      "label": "Ac unit (AcUnit)"
+                    },
+                    {
+                      "value": "AccessTime",
+                      "label": "Access time (AccessTime)"
+                    },
+                    {
+                      "value": "AccessibilityNew",
+                      "label": "Accessibility new (AccessibilityNew)"
+                    },
+                    {
+                      "value": "Air",
+                      "label": "Air"
+                    },
+                    {
+                      "value": "Anchor",
+                      "label": "Anchor"
+                    },
+                    {
+                      "value": "Announcement",
+                      "label": "Announcement"
+                    },
+                    {
+                      "value": "Article",
+                      "label": "Article"
+                    },
+                    {
+                      "value": "AutoAwesome",
+                      "label": "Auto awesome (AutoAwesome)"
+                    },
+                    {
+                      "value": "Autorenew",
+                      "label": "Autorenew"
+                    },
+                    {
+                      "value": "BakeryDining",
+                      "label": "Bakery dining (BakeryDining)"
+                    },
+                    {
+                      "value": "BeachAccess",
+                      "label": "Beach access (BeachAccess)"
+                    },
+                    {
+                      "value": "Bolt",
+                      "label": "Bolt"
+                    },
+                    {
+                      "value": "Book",
+                      "label": "Book"
+                    },
+                    {
+                      "value": "Bookmark",
+                      "label": "Bookmark"
+                    },
+                    {
+                      "value": "Build",
+                      "label": "Build"
+                    },
+                    {
+                      "value": "Cabin",
+                      "label": "Cabin"
+                    },
+                    {
+                      "value": "Cake",
+                      "label": "Cake"
+                    },
+                    {
+                      "value": "CalendarMonth",
+                      "label": "Calendar month (CalendarMonth)"
+                    },
+                    {
+                      "value": "Campaign",
+                      "label": "Campaign"
+                    },
+                    {
+                      "value": "Celebration",
+                      "label": "Celebration"
+                    },
+                    {
+                      "value": "Chat",
+                      "label": "Chat"
+                    },
+                    {
+                      "value": "ChatBubble",
+                      "label": "Chat bubble (ChatBubble)"
+                    },
+                    {
+                      "value": "Cloud",
+                      "label": "Cloud"
+                    },
+                    {
+                      "value": "Coffee",
+                      "label": "Coffee"
+                    },
+                    {
+                      "value": "Collections",
+                      "label": "Collections"
+                    },
+                    {
+                      "value": "Construction",
+                      "label": "Construction"
+                    },
+                    {
+                      "value": "Cottage",
+                      "label": "Cottage"
+                    },
+                    {
+                      "value": "Description",
+                      "label": "Description"
+                    },
+                    {
+                      "value": "Diamond",
+                      "label": "Diamond"
+                    },
+                    {
+                      "value": "DirectionsRun",
+                      "label": "Directions run (DirectionsRun)"
+                    },
+                    {
+                      "value": "DirectionsWalk",
+                      "label": "Directions walk (DirectionsWalk)"
+                    },
+                    {
+                      "value": "Diversity1",
+                      "label": "Diversity1"
+                    },
+                    {
+                      "value": "Diversity2",
+                      "label": "Diversity2"
+                    },
+                    {
+                      "value": "Diversity3",
+                      "label": "Diversity3"
+                    },
+                    {
+                      "value": "DoorFront",
+                      "label": "Door front (DoorFront)"
+                    },
+                    {
+                      "value": "DoorSliding",
+                      "label": "Door sliding (DoorSliding)"
+                    },
+                    {
+                      "value": "DownhillSkiing",
+                      "label": "Downhill skiing (DownhillSkiing)"
+                    },
+                    {
+                      "value": "Email",
+                      "label": "Email"
+                    },
+                    {
+                      "value": "EmojiEmotions",
+                      "label": "Emoji emotions (EmojiEmotions)"
+                    },
+                    {
+                      "value": "EmojiEvents",
+                      "label": "Emoji events (EmojiEvents)"
+                    },
+                    {
+                      "value": "EmojiFlags",
+                      "label": "Emoji flags (EmojiFlags)"
+                    },
+                    {
+                      "value": "EmojiNature",
+                      "label": "Emoji nature (EmojiNature)"
+                    },
+                    {
+                      "value": "EmojiPeople",
+                      "label": "Emoji people (EmojiPeople)"
+                    },
+                    {
+                      "value": "Event",
+                      "label": "Event"
+                    },
+                    {
+                      "value": "EventNote",
+                      "label": "Event note (EventNote)"
+                    },
+                    {
+                      "value": "Explore",
+                      "label": "Explore"
+                    },
+                    {
+                      "value": "Extension",
+                      "label": "Extension"
+                    },
+                    {
+                      "value": "Face",
+                      "label": "Face"
+                    },
+                    {
+                      "value": "Favorite",
+                      "label": "Favorite"
+                    },
+                    {
+                      "value": "Feed",
+                      "label": "Feed"
+                    },
+                    {
+                      "value": "Flag",
+                      "label": "Flag"
+                    },
+                    {
+                      "value": "Forest",
+                      "label": "Forest"
+                    },
+                    {
+                      "value": "Forum",
+                      "label": "Forum"
+                    },
+                    {
+                      "value": "Gavel",
+                      "label": "Gavel"
+                    },
+                    {
+                      "value": "Grass",
+                      "label": "Grass"
+                    },
+                    {
+                      "value": "Group",
+                      "label": "Group"
+                    },
+                    {
+                      "value": "GroupAdd",
+                      "label": "Group add (GroupAdd)"
+                    },
+                    {
+                      "value": "Groups",
+                      "label": "Groups"
+                    },
+                    {
+                      "value": "Handshake",
+                      "label": "Handshake"
+                    },
+                    {
+                      "value": "Handyman",
+                      "label": "Handyman"
+                    },
+                    {
+                      "value": "Headphones",
+                      "label": "Headphones"
+                    },
+                    {
+                      "value": "Help",
+                      "label": "Help"
+                    },
+                    {
+                      "value": "HelpCenter",
+                      "label": "Help center (HelpCenter)"
+                    },
+                    {
+                      "value": "Hiking",
+                      "label": "Hiking"
+                    },
+                    {
+                      "value": "History",
+                      "label": "History"
+                    },
+                    {
+                      "value": "Home",
+                      "label": "Home"
+                    },
+                    {
+                      "value": "House",
+                      "label": "House"
+                    },
+                    {
+                      "value": "Icecream",
+                      "label": "Icecream"
+                    },
+                    {
+                      "value": "Image",
+                      "label": "Image"
+                    },
+                    {
+                      "value": "Inbox",
+                      "label": "Inbox"
+                    },
+                    {
+                      "value": "Info",
+                      "label": "Info"
+                    },
+                    {
+                      "value": "Kayaking",
+                      "label": "Kayaking"
+                    },
+                    {
+                      "value": "Key",
+                      "label": "Key"
+                    },
+                    {
+                      "value": "Kitesurfing",
+                      "label": "Kitesurfing"
+                    },
+                    {
+                      "value": "Label",
+                      "label": "Label"
+                    },
+                    {
+                      "value": "Landscape",
+                      "label": "Landscape"
+                    },
+                    {
+                      "value": "Language",
+                      "label": "Language"
+                    },
+                    {
+                      "value": "LibraryBooks",
+                      "label": "Library books (LibraryBooks)"
+                    },
+                    {
+                      "value": "LightMode",
+                      "label": "Light mode (LightMode)"
+                    },
+                    {
+                      "value": "Lightbulb",
+                      "label": "Lightbulb"
+                    },
+                    {
+                      "value": "Liquor",
+                      "label": "Liquor"
+                    },
+                    {
+                      "value": "LocalCafe",
+                      "label": "Local cafe (LocalCafe)"
+                    },
+                    {
+                      "value": "LocalFireDepartment",
+                      "label": "Local fire department (LocalFireDepartment)"
+                    },
+                    {
+                      "value": "LocalFlorist",
+                      "label": "Local florist (LocalFlorist)"
+                    },
+                    {
+                      "value": "LocalPizza",
+                      "label": "Local pizza (LocalPizza)"
+                    },
+                    {
+                      "value": "Lock",
+                      "label": "Lock"
+                    },
+                    {
+                      "value": "LockOpen",
+                      "label": "Lock open (LockOpen)"
+                    },
+                    {
+                      "value": "Mail",
+                      "label": "Mail"
+                    },
+                    {
+                      "value": "Map",
+                      "label": "Map"
+                    },
+                    {
+                      "value": "MarkunreadMailbox",
+                      "label": "Markunread mailbox (MarkunreadMailbox)"
+                    },
+                    {
+                      "value": "MeetingRoom",
+                      "label": "Meeting room (MeetingRoom)"
+                    },
+                    {
+                      "value": "MenuBook",
+                      "label": "Menu book (MenuBook)"
+                    },
+                    {
+                      "value": "Message",
+                      "label": "Message"
+                    },
+                    {
+                      "value": "Mic",
+                      "label": "Mic"
+                    },
+                    {
+                      "value": "MilitaryTech",
+                      "label": "Military tech (MilitaryTech)"
+                    },
+                    {
+                      "value": "Mood",
+                      "label": "Mood"
+                    },
+                    {
+                      "value": "Movie",
+                      "label": "Movie"
+                    },
+                    {
+                      "value": "MusicNote",
+                      "label": "Music note (MusicNote)"
+                    },
+                    {
+                      "value": "Nature",
+                      "label": "Nature"
+                    },
+                    {
+                      "value": "NaturePeople",
+                      "label": "Nature people (NaturePeople)"
+                    },
+                    {
+                      "value": "Navigation",
+                      "label": "Navigation"
+                    },
+                    {
+                      "value": "NearMe",
+                      "label": "Near me (NearMe)"
+                    },
+                    {
+                      "value": "NewReleases",
+                      "label": "New releases (NewReleases)"
+                    },
+                    {
+                      "value": "Newspaper",
+                      "label": "Newspaper"
+                    },
+                    {
+                      "value": "Nightlife",
+                      "label": "Nightlife"
+                    },
+                    {
+                      "value": "Notifications",
+                      "label": "Notifications"
+                    },
+                    {
+                      "value": "NotificationsActive",
+                      "label": "Notifications active (NotificationsActive)"
+                    },
+                    {
+                      "value": "Paragliding",
+                      "label": "Paragliding"
+                    },
+                    {
+                      "value": "Park",
+                      "label": "Park"
+                    },
+                    {
+                      "value": "People",
+                      "label": "People"
+                    },
+                    {
+                      "value": "PeopleAlt",
+                      "label": "People alt (PeopleAlt)"
+                    },
+                    {
+                      "value": "Person",
+                      "label": "Person"
+                    },
+                    {
+                      "value": "PersonAdd",
+                      "label": "Person add (PersonAdd)"
+                    },
+                    {
+                      "value": "Pets",
+                      "label": "Pets"
+                    },
+                    {
+                      "value": "PhotoCamera",
+                      "label": "Photo camera (PhotoCamera)"
+                    },
+                    {
+                      "value": "PhotoLibrary",
+                      "label": "Photo library (PhotoLibrary)"
+                    },
+                    {
+                      "value": "Place",
+                      "label": "Place"
+                    },
+                    {
+                      "value": "Podcasts",
+                      "label": "Podcasts"
+                    },
+                    {
+                      "value": "Policy",
+                      "label": "Policy"
+                    },
+                    {
+                      "value": "Pool",
+                      "label": "Pool"
+                    },
+                    {
+                      "value": "Public",
+                      "label": "Public"
+                    },
+                    {
+                      "value": "PushPin",
+                      "label": "Push pin (PushPin)"
+                    },
+                    {
+                      "value": "QuestionAnswer",
+                      "label": "Question answer (QuestionAnswer)"
+                    },
+                    {
+                      "value": "Recycling",
+                      "label": "Recycling"
+                    },
+                    {
+                      "value": "Refresh",
+                      "label": "Refresh"
+                    },
+                    {
+                      "value": "Restaurant",
+                      "label": "Restaurant"
+                    },
+                    {
+                      "value": "Rocket",
+                      "label": "Rocket"
+                    },
+                    {
+                      "value": "RocketLaunch",
+                      "label": "Rocket launch (RocketLaunch)"
+                    },
+                    {
+                      "value": "Rule",
+                      "label": "Rule"
+                    },
+                    {
+                      "value": "Sailing",
+                      "label": "Sailing"
+                    },
+                    {
+                      "value": "Schedule",
+                      "label": "Schedule"
+                    },
+                    {
+                      "value": "School",
+                      "label": "School"
+                    },
+                    {
+                      "value": "Security",
+                      "label": "Security"
+                    },
+                    {
+                      "value": "SelfImprovement",
+                      "label": "Self improvement (SelfImprovement)"
+                    },
+                    {
+                      "value": "Send",
+                      "label": "Send"
+                    },
+                    {
+                      "value": "SentimentSatisfied",
+                      "label": "Sentiment satisfied (SentimentSatisfied)"
+                    },
+                    {
+                      "value": "SentimentVerySatisfied",
+                      "label": "Sentiment very satisfied (SentimentVerySatisfied)"
+                    },
+                    {
+                      "value": "Settings",
+                      "label": "Settings"
+                    },
+                    {
+                      "value": "Shield",
+                      "label": "Shield"
+                    },
+                    {
+                      "value": "Sledding",
+                      "label": "Sledding"
+                    },
+                    {
+                      "value": "Snowboarding",
+                      "label": "Snowboarding"
+                    },
+                    {
+                      "value": "Spa",
+                      "label": "Spa"
+                    },
+                    {
+                      "value": "Sports",
+                      "label": "Sports"
+                    },
+                    {
+                      "value": "SportsBar",
+                      "label": "Sports bar (SportsBar)"
+                    },
+                    {
+                      "value": "SportsScore",
+                      "label": "Sports score (SportsScore)"
+                    },
+                    {
+                      "value": "Star",
+                      "label": "Star"
+                    },
+                    {
+                      "value": "Stars",
+                      "label": "Stars"
+                    },
+                    {
+                      "value": "SupportAgent",
+                      "label": "Support agent (SupportAgent)"
+                    },
+                    {
+                      "value": "Surfing",
+                      "label": "Surfing"
+                    },
+                    {
+                      "value": "Sync",
+                      "label": "Sync"
+                    },
+                    {
+                      "value": "Terrain",
+                      "label": "Terrain"
+                    },
+                    {
+                      "value": "ThumbUp",
+                      "label": "Thumb up (ThumbUp)"
+                    },
+                    {
+                      "value": "TipsAndUpdates",
+                      "label": "Tips and updates (TipsAndUpdates)"
+                    },
+                    {
+                      "value": "Today",
+                      "label": "Today"
+                    },
+                    {
+                      "value": "Tour",
+                      "label": "Tour"
+                    },
+                    {
+                      "value": "TravelExplore",
+                      "label": "Travel explore (TravelExplore)"
+                    },
+                    {
+                      "value": "Tune",
+                      "label": "Tune"
+                    },
+                    {
+                      "value": "Update",
+                      "label": "Update"
+                    },
+                    {
+                      "value": "Verified",
+                      "label": "Verified"
+                    },
+                    {
+                      "value": "VerifiedUser",
+                      "label": "Verified user (VerifiedUser)"
+                    },
+                    {
+                      "value": "Videocam",
+                      "label": "Videocam"
+                    },
+                    {
+                      "value": "VolunteerActivism",
+                      "label": "Volunteer activism (VolunteerActivism)"
+                    },
+                    {
+                      "value": "Water",
+                      "label": "Water"
+                    },
+                    {
+                      "value": "WaterDrop",
+                      "label": "Water drop (WaterDrop)"
+                    },
+                    {
+                      "value": "Waves",
+                      "label": "Waves"
+                    },
+                    {
+                      "value": "WbSunny",
+                      "label": "Wb sunny (WbSunny)"
+                    },
+                    {
+                      "value": "Whatshot",
+                      "label": "Whatshot"
+                    },
+                    {
+                      "value": "WorkspacePremium",
+                      "label": "Workspace premium (WorkspacePremium)"
+                    }
+                  ]
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.catchUp.intro",
+                "path": "catchUp.intro",
+                "label": "Late welcome opening",
+                "description": "Opening of the late welcome posted once in the announcement group, for everyone who was here before onboarding started. Leave empty to use the default opening.",
+                "section": "Late welcome",
+                "order": 190,
+                "schema": {
+                  "type": "string",
+                  "max": 2000
+                },
+                "ui": {
+                  "widget": "text",
+                  "label": "Late welcome opening",
+                  "multiline": true,
+                  "helpText": "Opening of the late welcome posted once in the announcement group, for everyone who was here before onboarding started. Leave empty to use the default opening.",
+                  "templateDialect": "token-substitution-v1",
+                  "templateVariables": [
+                    {
+                      "token": "scope",
+                      "label": "Community or group name",
+                      "sampleValue": "Walking Club"
+                    }
+                  ]
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.updatesGroup.icon",
+                "path": "updatesGroup.icon",
+                "label": "Updates group picture",
+                "description": "The updates group’s picture: a Material icon, drawn black on light grey. The default is the update icon it has always had; search for any other by name. A change is applied to the group at once.",
+                "section": "Bot news",
+                "order": 200,
+                "schema": {
+                  "type": "string",
+                  "max": 80
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "The updates group’s picture: a Material icon, drawn black on light grey. The default is the update icon it has always had; search for any other by name. A change is applied to the group at once.",
+                  "options": [
+                    {
+                      "value": "Update",
+                      "label": "Update"
+                    },
+                    {
+                      "value": "AcUnit",
+                      "label": "Ac unit (AcUnit)"
+                    },
+                    {
+                      "value": "AccessTime",
+                      "label": "Access time (AccessTime)"
+                    },
+                    {
+                      "value": "AccessibilityNew",
+                      "label": "Accessibility new (AccessibilityNew)"
+                    },
+                    {
+                      "value": "Air",
+                      "label": "Air"
+                    },
+                    {
+                      "value": "Anchor",
+                      "label": "Anchor"
+                    },
+                    {
+                      "value": "Announcement",
+                      "label": "Announcement"
+                    },
+                    {
+                      "value": "Article",
+                      "label": "Article"
+                    },
+                    {
+                      "value": "AutoAwesome",
+                      "label": "Auto awesome (AutoAwesome)"
+                    },
+                    {
+                      "value": "Autorenew",
+                      "label": "Autorenew"
+                    },
+                    {
+                      "value": "BakeryDining",
+                      "label": "Bakery dining (BakeryDining)"
+                    },
+                    {
+                      "value": "BeachAccess",
+                      "label": "Beach access (BeachAccess)"
+                    },
+                    {
+                      "value": "Bolt",
+                      "label": "Bolt"
+                    },
+                    {
+                      "value": "Book",
+                      "label": "Book"
+                    },
+                    {
+                      "value": "Bookmark",
+                      "label": "Bookmark"
+                    },
+                    {
+                      "value": "Build",
+                      "label": "Build"
+                    },
+                    {
+                      "value": "Cabin",
+                      "label": "Cabin"
+                    },
+                    {
+                      "value": "Cake",
+                      "label": "Cake"
+                    },
+                    {
+                      "value": "CalendarMonth",
+                      "label": "Calendar month (CalendarMonth)"
+                    },
+                    {
+                      "value": "Campaign",
+                      "label": "Campaign"
+                    },
+                    {
+                      "value": "Celebration",
+                      "label": "Celebration"
+                    },
+                    {
+                      "value": "Chat",
+                      "label": "Chat"
+                    },
+                    {
+                      "value": "ChatBubble",
+                      "label": "Chat bubble (ChatBubble)"
+                    },
+                    {
+                      "value": "Cloud",
+                      "label": "Cloud"
+                    },
+                    {
+                      "value": "Coffee",
+                      "label": "Coffee"
+                    },
+                    {
+                      "value": "Collections",
+                      "label": "Collections"
+                    },
+                    {
+                      "value": "Construction",
+                      "label": "Construction"
+                    },
+                    {
+                      "value": "Cottage",
+                      "label": "Cottage"
+                    },
+                    {
+                      "value": "Description",
+                      "label": "Description"
+                    },
+                    {
+                      "value": "Diamond",
+                      "label": "Diamond"
+                    },
+                    {
+                      "value": "DirectionsRun",
+                      "label": "Directions run (DirectionsRun)"
+                    },
+                    {
+                      "value": "DirectionsWalk",
+                      "label": "Directions walk (DirectionsWalk)"
+                    },
+                    {
+                      "value": "Diversity1",
+                      "label": "Diversity1"
+                    },
+                    {
+                      "value": "Diversity2",
+                      "label": "Diversity2"
+                    },
+                    {
+                      "value": "Diversity3",
+                      "label": "Diversity3"
+                    },
+                    {
+                      "value": "DoorBack",
+                      "label": "Door back (DoorBack)"
+                    },
+                    {
+                      "value": "DoorFront",
+                      "label": "Door front (DoorFront)"
+                    },
+                    {
+                      "value": "DoorSliding",
+                      "label": "Door sliding (DoorSliding)"
+                    },
+                    {
+                      "value": "DownhillSkiing",
+                      "label": "Downhill skiing (DownhillSkiing)"
+                    },
+                    {
+                      "value": "Email",
+                      "label": "Email"
+                    },
+                    {
+                      "value": "EmojiEmotions",
+                      "label": "Emoji emotions (EmojiEmotions)"
+                    },
+                    {
+                      "value": "EmojiEvents",
+                      "label": "Emoji events (EmojiEvents)"
+                    },
+                    {
+                      "value": "EmojiFlags",
+                      "label": "Emoji flags (EmojiFlags)"
+                    },
+                    {
+                      "value": "EmojiNature",
+                      "label": "Emoji nature (EmojiNature)"
+                    },
+                    {
+                      "value": "EmojiPeople",
+                      "label": "Emoji people (EmojiPeople)"
+                    },
+                    {
+                      "value": "Event",
+                      "label": "Event"
+                    },
+                    {
+                      "value": "EventNote",
+                      "label": "Event note (EventNote)"
+                    },
+                    {
+                      "value": "Explore",
+                      "label": "Explore"
+                    },
+                    {
+                      "value": "Extension",
+                      "label": "Extension"
+                    },
+                    {
+                      "value": "Face",
+                      "label": "Face"
+                    },
+                    {
+                      "value": "Favorite",
+                      "label": "Favorite"
+                    },
+                    {
+                      "value": "Feed",
+                      "label": "Feed"
+                    },
+                    {
+                      "value": "Flag",
+                      "label": "Flag"
+                    },
+                    {
+                      "value": "Forest",
+                      "label": "Forest"
+                    },
+                    {
+                      "value": "Forum",
+                      "label": "Forum"
+                    },
+                    {
+                      "value": "Gavel",
+                      "label": "Gavel"
+                    },
+                    {
+                      "value": "Grass",
+                      "label": "Grass"
+                    },
+                    {
+                      "value": "Group",
+                      "label": "Group"
+                    },
+                    {
+                      "value": "GroupAdd",
+                      "label": "Group add (GroupAdd)"
+                    },
+                    {
+                      "value": "Groups",
+                      "label": "Groups"
+                    },
+                    {
+                      "value": "Handshake",
+                      "label": "Handshake"
+                    },
+                    {
+                      "value": "Handyman",
+                      "label": "Handyman"
+                    },
+                    {
+                      "value": "Headphones",
+                      "label": "Headphones"
+                    },
+                    {
+                      "value": "Help",
+                      "label": "Help"
+                    },
+                    {
+                      "value": "HelpCenter",
+                      "label": "Help center (HelpCenter)"
+                    },
+                    {
+                      "value": "Hiking",
+                      "label": "Hiking"
+                    },
+                    {
+                      "value": "History",
+                      "label": "History"
+                    },
+                    {
+                      "value": "Home",
+                      "label": "Home"
+                    },
+                    {
+                      "value": "House",
+                      "label": "House"
+                    },
+                    {
+                      "value": "Icecream",
+                      "label": "Icecream"
+                    },
+                    {
+                      "value": "Image",
+                      "label": "Image"
+                    },
+                    {
+                      "value": "Inbox",
+                      "label": "Inbox"
+                    },
+                    {
+                      "value": "Info",
+                      "label": "Info"
+                    },
+                    {
+                      "value": "Kayaking",
+                      "label": "Kayaking"
+                    },
+                    {
+                      "value": "Key",
+                      "label": "Key"
+                    },
+                    {
+                      "value": "Kitesurfing",
+                      "label": "Kitesurfing"
+                    },
+                    {
+                      "value": "Label",
+                      "label": "Label"
+                    },
+                    {
+                      "value": "Landscape",
+                      "label": "Landscape"
+                    },
+                    {
+                      "value": "Language",
+                      "label": "Language"
+                    },
+                    {
+                      "value": "LibraryBooks",
+                      "label": "Library books (LibraryBooks)"
+                    },
+                    {
+                      "value": "LightMode",
+                      "label": "Light mode (LightMode)"
+                    },
+                    {
+                      "value": "Lightbulb",
+                      "label": "Lightbulb"
+                    },
+                    {
+                      "value": "Liquor",
+                      "label": "Liquor"
+                    },
+                    {
+                      "value": "LocalCafe",
+                      "label": "Local cafe (LocalCafe)"
+                    },
+                    {
+                      "value": "LocalFireDepartment",
+                      "label": "Local fire department (LocalFireDepartment)"
+                    },
+                    {
+                      "value": "LocalFlorist",
+                      "label": "Local florist (LocalFlorist)"
+                    },
+                    {
+                      "value": "LocalPizza",
+                      "label": "Local pizza (LocalPizza)"
+                    },
+                    {
+                      "value": "Lock",
+                      "label": "Lock"
+                    },
+                    {
+                      "value": "LockOpen",
+                      "label": "Lock open (LockOpen)"
+                    },
+                    {
+                      "value": "Mail",
+                      "label": "Mail"
+                    },
+                    {
+                      "value": "Map",
+                      "label": "Map"
+                    },
+                    {
+                      "value": "MarkunreadMailbox",
+                      "label": "Markunread mailbox (MarkunreadMailbox)"
+                    },
+                    {
+                      "value": "MeetingRoom",
+                      "label": "Meeting room (MeetingRoom)"
+                    },
+                    {
+                      "value": "MenuBook",
+                      "label": "Menu book (MenuBook)"
+                    },
+                    {
+                      "value": "Message",
+                      "label": "Message"
+                    },
+                    {
+                      "value": "Mic",
+                      "label": "Mic"
+                    },
+                    {
+                      "value": "MilitaryTech",
+                      "label": "Military tech (MilitaryTech)"
+                    },
+                    {
+                      "value": "Mood",
+                      "label": "Mood"
+                    },
+                    {
+                      "value": "Movie",
+                      "label": "Movie"
+                    },
+                    {
+                      "value": "MusicNote",
+                      "label": "Music note (MusicNote)"
+                    },
+                    {
+                      "value": "Nature",
+                      "label": "Nature"
+                    },
+                    {
+                      "value": "NaturePeople",
+                      "label": "Nature people (NaturePeople)"
+                    },
+                    {
+                      "value": "Navigation",
+                      "label": "Navigation"
+                    },
+                    {
+                      "value": "NearMe",
+                      "label": "Near me (NearMe)"
+                    },
+                    {
+                      "value": "NewReleases",
+                      "label": "New releases (NewReleases)"
+                    },
+                    {
+                      "value": "Newspaper",
+                      "label": "Newspaper"
+                    },
+                    {
+                      "value": "Nightlife",
+                      "label": "Nightlife"
+                    },
+                    {
+                      "value": "Notifications",
+                      "label": "Notifications"
+                    },
+                    {
+                      "value": "NotificationsActive",
+                      "label": "Notifications active (NotificationsActive)"
+                    },
+                    {
+                      "value": "Paragliding",
+                      "label": "Paragliding"
+                    },
+                    {
+                      "value": "Park",
+                      "label": "Park"
+                    },
+                    {
+                      "value": "People",
+                      "label": "People"
+                    },
+                    {
+                      "value": "PeopleAlt",
+                      "label": "People alt (PeopleAlt)"
+                    },
+                    {
+                      "value": "Person",
+                      "label": "Person"
+                    },
+                    {
+                      "value": "PersonAdd",
+                      "label": "Person add (PersonAdd)"
+                    },
+                    {
+                      "value": "Pets",
+                      "label": "Pets"
+                    },
+                    {
+                      "value": "PhotoCamera",
+                      "label": "Photo camera (PhotoCamera)"
+                    },
+                    {
+                      "value": "PhotoLibrary",
+                      "label": "Photo library (PhotoLibrary)"
+                    },
+                    {
+                      "value": "Place",
+                      "label": "Place"
+                    },
+                    {
+                      "value": "Podcasts",
+                      "label": "Podcasts"
+                    },
+                    {
+                      "value": "Policy",
+                      "label": "Policy"
+                    },
+                    {
+                      "value": "Pool",
+                      "label": "Pool"
+                    },
+                    {
+                      "value": "Public",
+                      "label": "Public"
+                    },
+                    {
+                      "value": "PushPin",
+                      "label": "Push pin (PushPin)"
+                    },
+                    {
+                      "value": "QuestionAnswer",
+                      "label": "Question answer (QuestionAnswer)"
+                    },
+                    {
+                      "value": "Recycling",
+                      "label": "Recycling"
+                    },
+                    {
+                      "value": "Refresh",
+                      "label": "Refresh"
+                    },
+                    {
+                      "value": "Restaurant",
+                      "label": "Restaurant"
+                    },
+                    {
+                      "value": "Rocket",
+                      "label": "Rocket"
+                    },
+                    {
+                      "value": "RocketLaunch",
+                      "label": "Rocket launch (RocketLaunch)"
+                    },
+                    {
+                      "value": "Rule",
+                      "label": "Rule"
+                    },
+                    {
+                      "value": "Sailing",
+                      "label": "Sailing"
+                    },
+                    {
+                      "value": "Schedule",
+                      "label": "Schedule"
+                    },
+                    {
+                      "value": "School",
+                      "label": "School"
+                    },
+                    {
+                      "value": "Security",
+                      "label": "Security"
+                    },
+                    {
+                      "value": "SelfImprovement",
+                      "label": "Self improvement (SelfImprovement)"
+                    },
+                    {
+                      "value": "Send",
+                      "label": "Send"
+                    },
+                    {
+                      "value": "SentimentSatisfied",
+                      "label": "Sentiment satisfied (SentimentSatisfied)"
+                    },
+                    {
+                      "value": "SentimentVerySatisfied",
+                      "label": "Sentiment very satisfied (SentimentVerySatisfied)"
+                    },
+                    {
+                      "value": "Settings",
+                      "label": "Settings"
+                    },
+                    {
+                      "value": "Shield",
+                      "label": "Shield"
+                    },
+                    {
+                      "value": "Sledding",
+                      "label": "Sledding"
+                    },
+                    {
+                      "value": "Snowboarding",
+                      "label": "Snowboarding"
+                    },
+                    {
+                      "value": "Spa",
+                      "label": "Spa"
+                    },
+                    {
+                      "value": "Sports",
+                      "label": "Sports"
+                    },
+                    {
+                      "value": "SportsBar",
+                      "label": "Sports bar (SportsBar)"
+                    },
+                    {
+                      "value": "SportsScore",
+                      "label": "Sports score (SportsScore)"
+                    },
+                    {
+                      "value": "Star",
+                      "label": "Star"
+                    },
+                    {
+                      "value": "Stars",
+                      "label": "Stars"
+                    },
+                    {
+                      "value": "SupportAgent",
+                      "label": "Support agent (SupportAgent)"
+                    },
+                    {
+                      "value": "Surfing",
+                      "label": "Surfing"
+                    },
+                    {
+                      "value": "Sync",
+                      "label": "Sync"
+                    },
+                    {
+                      "value": "Terrain",
+                      "label": "Terrain"
+                    },
+                    {
+                      "value": "ThumbUp",
+                      "label": "Thumb up (ThumbUp)"
+                    },
+                    {
+                      "value": "TipsAndUpdates",
+                      "label": "Tips and updates (TipsAndUpdates)"
+                    },
+                    {
+                      "value": "Today",
+                      "label": "Today"
+                    },
+                    {
+                      "value": "Tour",
+                      "label": "Tour"
+                    },
+                    {
+                      "value": "TravelExplore",
+                      "label": "Travel explore (TravelExplore)"
+                    },
+                    {
+                      "value": "Tune",
+                      "label": "Tune"
+                    },
+                    {
+                      "value": "Verified",
+                      "label": "Verified"
+                    },
+                    {
+                      "value": "VerifiedUser",
+                      "label": "Verified user (VerifiedUser)"
+                    },
+                    {
+                      "value": "Videocam",
+                      "label": "Videocam"
+                    },
+                    {
+                      "value": "VolunteerActivism",
+                      "label": "Volunteer activism (VolunteerActivism)"
+                    },
+                    {
+                      "value": "Water",
+                      "label": "Water"
+                    },
+                    {
+                      "value": "WaterDrop",
+                      "label": "Water drop (WaterDrop)"
+                    },
+                    {
+                      "value": "Waves",
+                      "label": "Waves"
+                    },
+                    {
+                      "value": "WavingHand",
+                      "label": "Waving hand (WavingHand)"
+                    },
+                    {
+                      "value": "WbSunny",
+                      "label": "Wb sunny (WbSunny)"
+                    },
+                    {
+                      "value": "Whatshot",
+                      "label": "Whatshot"
+                    },
+                    {
+                      "value": "WorkspacePremium",
+                      "label": "Workspace premium (WorkspacePremium)"
+                    }
+                  ]
+                }
+              },
+              {
+                "pluginId": "official.onboarding",
+                "id": "plugin.official.onboarding.announcements.groupWid",
+                "path": "announcements.groupWid",
+                "label": "Announcement group",
+                "description": "The one-time late welcome, and each edition of the bot news while the community has no updates group, are posted here once instead of privately. Leave empty to use the community's announcements group.",
+                "section": "Bot news",
+                "order": 210,
+                "schema": {
+                  "type": "string",
+                  "max": 200
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Group",
+                  "helpText": "The one-time late welcome, and each edition of the bot news while the community has no updates group, are posted here once instead of privately. Leave empty to use the community's announcements group."
+                }
+              }
+            ],
+            "panels": [
+              {
+                "id": "overview",
+                "label": "Overview",
+                "section": "Overview",
+                "order": 11,
+                "description": "Who had the welcome, and where the late welcome, the bot news and the welcome gate stand.",
+                "helpText": "Each part is managed in its own section: Welcome, Welcome gate, Late welcome and Bot news.",
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "overviewView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
+                  "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+                  "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
+                  "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
+                  "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "members",
+                "label": "Members",
+                "section": "Welcome",
+                "order": 31,
+                "description": "Who had the welcome here, and when.",
+                "helpText": "Resend the welcome to one member: they get it privately again.",
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "membersView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
+                  "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+                  "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
+                  "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
+                  "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "welcomeGate",
+                "label": "Welcome gate",
+                "section": "Welcome gate",
+                "order": 171,
+                "description": "The welcome group newcomers start in, and who is waiting to be let in.",
+                "helpText": "Create the welcome group, let a waiting newcomer in or refuse them, or apply join approval again.",
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "gateView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
+                  "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+                  "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
+                  "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
+                  "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "lateWelcome",
+                "label": "Late welcome",
+                "section": "Late welcome",
+                "order": 181,
+                "description": "The one-time welcome for everyone who was here before onboarding started, posted once in the announcement group.",
+                "helpText": "Review the exact post, then post it once. Nobody gets it privately.",
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "lateWelcomeView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
+                  "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+                  "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
+                  "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
+                  "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+                },
+                "relatedCommandIds": []
+              },
+              {
+                "id": "botNews",
+                "label": "Bot news",
+                "section": "Bot news",
+                "order": 191,
+                "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
+                "helpText": "Create or rename the updates group, post its invitation, or write and publish the next edition.",
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "newsView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/newsView",
+                  "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+                  "edit": "/api/v1/plugins/official.onboarding/:scopeId/operations/editEdition",
+                  "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
+                  "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+                },
+                "relatedCommandIds": []
+              }
+            ],
+            "internalConfigPaths": [
+              {
+                "path": "catchUp.batchSize",
+                "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+              },
+              {
+                "path": "catchUp.intervalMinutes",
+                "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+              },
+              {
+                "path": "catchUp.sendFrom",
+                "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+              },
+              {
+                "path": "catchUp.sendUntil",
+                "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+              },
+              {
+                "path": "gate.completion",
+                "reason": "Only the passive welcome exists in this version: the welcome is posted, then the newcomer is let in. An action to take first comes later."
+              }
+            ]
+          },
+          "operationCatalogVersion": 1,
+          "operationPermissions": [
+            {
+              "id": "official.onboarding.manage",
+              "action": "plugin.onboarding.manage",
+              "title": "Manage onboarding",
+              "description": "Preview, inspect and deliver onboarding messages.",
+              "titleKey": "official.onboarding.help.feature.title",
+              "descriptionKey": "official.onboarding.help.feature.summary",
+              "defaultAccess": "explicit"
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.onboarding.managed-groups.v1",
+              "description": "The community's groups Onboarding & Updates manages: its welcome group and its updates group.",
+              "methods": [
+                {
+                  "name": "get",
+                  "access": "read",
+                  "description": "The scope's ready welcome group and updates group (chat ids), each null when there is none."
+                }
+              ]
+            }
+          ],
+          "checksumSha256": "bc1dfb18eac2cf0567d5ce382ced77cdc8c550cef2393df2133143afbed9112e",
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabp-plugin-onboarding/releases/download/v0.7.0/official.onboarding-0.7.0.tgz"
+          }
+        },
+        {
+          "commands": [
+            "/updates",
+            "/onboarding preview",
+            "/onboarding status",
+            "/onboarding resend",
+            "/onboarding catch-up"
+          ],
+          "eventSubscriptions": [
+            "participant.change",
+            "plugin.job",
+            "group.scope.covered",
+            "scope.transferred"
+          ],
+          "requiredPermissions": [
+            "plugin.onboarding.manage"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "group.lockMessages",
+            "group.unlockMessages",
+            "group.setPicture",
+            "group.promoteParticipant",
+            "group.setSubject",
+            "group.setMembershipApprovalMode",
+            "group.approveMembershipRequest",
+            "group.rejectMembershipRequest",
+            "group.removeParticipant",
+            "group.setDescription",
+            "group.revokeInvite"
+          ],
+          "backgroundJobs": [
+            "catch-up.batch",
+            "updates.batch",
+            "scope.configuration.changed",
+            "scope.help.changed",
+            "gate.leave-welcome",
+            "gate.expire"
+          ],
+          "dependencies": [],
+          "memberSubscriptions": [],
           "version": "0.6.9",
           "coreApiRange": "^0.3.45",
           "help": {
@@ -436139,6 +438469,622 @@
         "Per-scope member preferences for automatic files and temporary duplicate-delivery markers."
       ],
       "versions": [
+        {
+          "commands": [],
+          "eventSubscriptions": [
+            "participant.change",
+            "delivery.authorize"
+          ],
+          "requiredPermissions": [
+            "plugin.configure",
+            "plugin.send-group-history.get",
+            "plugin.send-group-history.send"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "group.sendHistoryBundle"
+          ],
+          "backgroundJobs": [],
+          "dependencies": [],
+          "version": "0.10.0",
+          "coreApiRange": "^0.3.50",
+          "help": {
+            "featureId": "group-history",
+            "titleKey": "official.send-group-history.help.feature.title",
+            "summaryKey": "official.send-group-history.help.feature.summary",
+            "order": 110,
+            "aliases": [
+              "Histórico de boas-vindas",
+              "Send Group History",
+              "welcome history",
+              "archive delivery"
+            ],
+            "topics": [
+              {
+                "topicId": "welcome-history",
+                "titleKey": "official.send-group-history.help.delivery.title",
+                "summaryKey": "official.send-group-history.help.delivery.summary",
+                "instructionKeys": [
+                  "official.send-group-history.help.delivery.instruction"
+                ],
+                "keywords": [
+                  "history",
+                  "archive",
+                  "new member",
+                  "welcome"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "permission": "plugin.configure"
+                }
+              }
+            ]
+          },
+          "cancellation": {
+            "workflows": []
+          },
+          "integrations": [
+            {
+              "pluginId": "official.chat-archive",
+              "versionRange": "^1.0.0",
+              "description": "Adds a verified link to read the delivered chat online when browser links are enabled."
+            },
+            {
+              "pluginId": "official.integration-manager",
+              "versionRange": ">=1.2.0",
+              "description": "Verifies that an online archive link belongs to the connected Workspace."
+            },
+            {
+              "pluginId": "official.onboarding",
+              "versionRange": ">=0.7.0",
+              "description": "Recognises the community's welcome group and updates group, so newcomers get their history only where it is enabled.",
+              "feature": {
+                "id": "history.onboarding-groups",
+                "provider": "official.onboarding",
+                "consumer": "official.send-group-history",
+                "settingsOwner": "official.send-group-history",
+                "controlIds": [
+                  "plugin.official.send-group-history.onboardingGroups.welcomeGroupHistory",
+                  "plugin.official.send-group-history.onboardingGroups.updatesGroupHistory"
+                ],
+                "defaultEnabled": true
+              }
+            }
+          ],
+          "assistant": {
+            "summary": "Automatically sends at most one up-to-100-MiB archive document per format to new members, omitting the oldest messages when needed so the newest history fits.",
+            "useCases": [
+              "Explain whether new members will receive archived group history.",
+              "Describe which participant arrival events trigger archive delivery.",
+              "Summarize archive delivery readiness and duplicate suppression."
+            ],
+            "prerequisites": [
+              "The plugin must be enabled in the target managed scope.",
+              "Archive policy should include the target managed scope before members arrive.",
+              "Chat archiving must already have captured retained messages for the group.",
+              "The runtime must provide the scoped chat archive export helper."
+            ],
+            "limitations": [
+              "The plugin does not replay or backfill archive data on join events.",
+              "Membership requests are ignored until WhatsApp reports that the user joined or was approved."
+            ]
+          },
+          "operatorConsole": {
+            "configPaths": [
+              "enabled",
+              "sendOnJoin",
+              "sendOnAdd",
+              "sendOnApproval",
+              "sendNativeHistoryBundle",
+              "ensureArchivePolicy",
+              "formats",
+              "exemptGroupChatIds",
+              "historyDays",
+              "onboardingGroups.welcomeGroupHistory",
+              "onboardingGroups.updatesGroupHistory",
+              "introText",
+              "dedupeTtlSeconds",
+              "automaticHistory"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.send-group-history",
+                "path": "enabled",
+                "id": "plugin.official.send-group-history.enabled",
+                "label": "Enabled",
+                "description": "Send existing archived group history to new members.",
+                "section": "Archive Courier",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send existing archived group history to new members.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "sendOnJoin",
+                "id": "plugin.official.send-group-history.sendOnJoin",
+                "label": "Direct joins",
+                "description": "Send history when WhatsApp reports a direct join.",
+                "section": "Archive Courier",
+                "order": 20,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send history when WhatsApp reports a direct join.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "sendOnAdd",
+                "id": "plugin.official.send-group-history.sendOnAdd",
+                "label": "Admin-added members",
+                "description": "Send history when a member is added by an admin.",
+                "section": "Archive Courier",
+                "order": 30,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send history when a member is added by an admin.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "sendOnApproval",
+                "id": "plugin.official.send-group-history.sendOnApproval",
+                "label": "Approved requests",
+                "description": "Send history after an admin approves a membership request.",
+                "section": "Archive Courier",
+                "order": 40,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send history after an admin approves a membership request.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "sendNativeHistoryBundle",
+                "id": "plugin.official.send-group-history.sendNativeHistoryBundle",
+                "label": "WhatsApp history bundle",
+                "description": "Also ask WhatsApp Web to share its recent 100-message history bundle with the new member. The archive file is still sent.",
+                "section": "Archive Courier",
+                "order": 45,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Also ask WhatsApp Web to share its recent 100-message history bundle with the new member. The archive file is still sent.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "ensureArchivePolicy",
+                "id": "plugin.official.send-group-history.ensureArchivePolicy",
+                "label": "Ensure archive policy",
+                "description": "When preparing or enabling this plugin, include this scope in future chat archive capture when needed.",
+                "section": "Archive Courier",
+                "order": 50,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "When preparing or enabling this plugin, include this scope in future chat archive capture when needed.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "exemptGroupChatIds",
+                "id": "plugin.official.send-group-history.exemptGroupChatIds",
+                "label": "Exempt groups",
+                "description": "Managed groups in this affected scope that should not receive automatic history delivery.",
+                "section": "Archive Courier",
+                "order": 56,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "helpText": "Managed groups in this affected scope that should not receive automatic history delivery.",
+                  "widget": "entity-picker",
+                  "label": "Group"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "historyDays",
+                "id": "plugin.official.send-group-history.historyDays",
+                "label": "History days",
+                "description": "Number of days of archived history to send. Blank sends all available history.",
+                "section": "Archive Courier",
+                "order": 57,
+                "schema": {
+                  "type": "number",
+                  "unit": "days",
+                  "min": 1,
+                  "max": 3650
+                },
+                "ui": {
+                  "helpText": "Number of days of archived history to send. Blank sends all available history.",
+                  "widget": "number"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "onboardingGroups.welcomeGroupHistory",
+                "id": "plugin.official.send-group-history.onboardingGroups.welcomeGroupHistory",
+                "label": "Welcome group history",
+                "description": "Send newcomers the history of the community's welcome group (Onboarding & Updates). Off: they only pass through it, so its archive is not sent.",
+                "section": "Archive Courier",
+                "order": 58,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send newcomers the history of the community's welcome group (Onboarding & Updates). Off: they only pass through it, so its archive is not sent.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "onboardingGroups.updatesGroupHistory",
+                "id": "plugin.official.send-group-history.onboardingGroups.updatesGroupHistory",
+                "label": "Updates group history",
+                "description": "Send the history of the community's updates group (Onboarding & Updates) to members who join it.",
+                "section": "Archive Courier",
+                "order": 59,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send the history of the community's updates group (Onboarding & Updates) to members who join it.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "introText",
+                "id": "plugin.official.send-group-history.introText",
+                "label": "Archive caption",
+                "description": "Caption sent with the first successfully prepared, within-limit archive document. Leave blank to send only the documents unless an omission notice is needed.",
+                "section": "Archive Courier",
+                "order": 60,
+                "schema": {
+                  "type": "string"
+                },
+                "ui": {
+                  "helpText": "Caption sent with the first successfully prepared, within-limit archive document. Leave blank to send only the documents unless an omission notice is needed.",
+                  "widget": "text",
+                  "templateDialect": "conditional-values-v2",
+                  "templateMentions": {
+                    "people": true,
+                    "groups": true,
+                    "targets": [
+                      {
+                        "id": "recipient",
+                        "label": "Recipient"
+                      },
+                      {
+                        "id": "currentGroup",
+                        "label": "Source group"
+                      }
+                    ]
+                  },
+                  "templateActivation": "when-condition-used",
+                  "templateVariables": [
+                    {
+                      "token": "groupDisplayName",
+                      "label": "Group display name",
+                      "valueType": "text"
+                    },
+                    {
+                      "token": "archiveUrl",
+                      "label": "Group chat archive URL",
+                      "valueType": "text",
+                      "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "groupDisplayName",
+                      "label": "Group display name",
+                      "valueType": "text"
+                    },
+                    {
+                      "token": "archiveUrl",
+                      "label": "Group chat archive URL",
+                      "valueType": "text",
+                      "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                    },
+                    {
+                      "token": "hasGroupDisplayName",
+                      "label": "Readable group name",
+                      "valueType": "boolean"
+                    }
+                  ],
+                  "templateEmptyResult": "suppress",
+                  "multiline": true
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.send-group-history",
+                "path": "dedupeTtlSeconds",
+                "id": "plugin.official.send-group-history.dedupeTtlSeconds",
+                "label": "Dedupe TTL",
+                "description": "Seconds to suppress duplicate delivery for the same scope, group, and user.",
+                "section": "Archive Courier",
+                "order": 70,
+                "schema": {
+                  "type": "number",
+                  "unit": "seconds",
+                  "min": 1,
+                  "max": 2592000
+                },
+                "ui": {
+                  "helpText": "Seconds to suppress duplicate delivery for the same scope, group, and user.",
+                  "widget": "duration"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              }
+            ],
+            "internalConfigPaths": [
+              {
+                "path": "automaticHistory",
+                "reason": "Members manage automatic newcomer files with /chatarchive delivery for their community."
+              },
+              {
+                "path": "formats",
+                "reason": "Edited through the Prepare history panel (console operation saveHistoryFormats)."
+              }
+            ],
+            "panels": [
+              {
+                "id": "prepareHistory",
+                "label": "Prepare history",
+                "description": "Archive delivery readiness, archive formats, managed groups with size checks, history fetch and manual sends.",
+                "section": "Archive Courier",
+                "order": 58,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "historyPanelView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.send-group-history/:scopeId/operations/historyPanelView",
+                  "sizes": "/api/v1/plugins/official.send-group-history/:scopeId/operations/historySizes?chatId=:chatId",
+                  "send": "/api/v1/plugins/official.send-group-history/:scopeId/operations/historySend",
+                  "formats": "/api/v1/plugins/official.send-group-history/:scopeId/operations/saveHistoryFormats",
+                  "ensurePolicy": "/api/v1/plugins/official.send-group-history/:scopeId/operations/ensureSendGroupHistoryPolicy",
+                  "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
+                },
+                "relatedCommandIds": []
+              }
+            ]
+          },
+          "externalActions": [
+            {
+              "actionId": "official.send-group-history.manualSend",
+              "access": "mutation",
+              "scope": "account",
+              "timeoutMs": 120000
+            }
+          ],
+          "configuration": {
+            "scopeEnabledOperationId": "official.send-group-history.scopeEnabled",
+            "permissionDeclarations": []
+          },
+          "consoleOperations": [
+            {
+              "operationId": "official.send-group-history.sendGroupHistoryPreparationState",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Inspect archive delivery readiness"
+            },
+            {
+              "operationId": "official.send-group-history.sendGroupHistoryExportPreflight",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Check archive document sizes and coverage"
+            },
+            {
+              "operationId": "official.send-group-history.ensureSendGroupHistoryPolicy",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Enable archive capture for this scope"
+            },
+            {
+              "operationId": "official.send-group-history.sendArchive",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Deliver the selected group archive to an eligible private recipient"
+            },
+            {
+              "operationId": "official.send-group-history.scopeEnabled",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Prepare archive capture when enabling the plugin"
+            },
+            {
+              "operationId": "official.send-group-history.historyPanelView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show archive delivery readiness and history tools"
+            },
+            {
+              "operationId": "official.send-group-history.historySizes",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Check one group's archive document sizes"
+            },
+            {
+              "operationId": "official.send-group-history.historySend",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Deliver one group archive to one private recipient"
+            },
+            {
+              "operationId": "official.send-group-history.saveHistoryFormats",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Choose the archive document formats"
+            }
+          ],
+          "memberSubscriptions": [
+            {
+              "id": "history",
+              "kind": "internal",
+              "scope": "community",
+              "serviceId": "official.send-group-history.subscriptions.v1",
+              "labelKey": "official.send-group-history.subscription.title",
+              "booleanSetting": "automaticHistory",
+              "choices": [
+                {
+                  "id": "off",
+                  "labelKey": "official.send-group-history.subscription.off"
+                },
+                {
+                  "id": "on",
+                  "labelKey": "official.send-group-history.subscription.on"
+                }
+              ]
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.send-group-history.subscriptions.v1",
+              "methods": [
+                {
+                  "name": "read",
+                  "access": "read"
+                },
+                {
+                  "name": "set",
+                  "access": "mutation"
+                }
+              ]
+            }
+          ],
+          "operationPermissions": [
+            {
+              "id": "official.send-group-history.get",
+              "action": "plugin.send-group-history.get",
+              "title": "Get my own readable archive",
+              "description": "Allows private delivery of PDF, HTML, or a Chatarchive link when the requester may read the archive.",
+              "defaultAccess": "resource-visibility"
+            },
+            {
+              "id": "official.send-group-history.send",
+              "action": "plugin.send-group-history.send",
+              "title": "Send another person a group archive",
+              "description": "Default access is for the bound bot owner, active subowners, and people with a bot-administrator access record. The recipient must also be eligible to read the archive.",
+              "defaultAccess": "bot-admin"
+            }
+          ],
+          "operationCatalogVersion": 1,
+          "hostContracts": [
+            {
+              "contract": "host.history-courier.v1"
+            }
+          ],
+          "checksumSha256": "a0668d31323ee7730cf253f5648011f2085139bc3b14e482add734360218028f",
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabp-plugin-send-group-history/releases/download/v0.10.0/official.send-group-history-0.10.0.tgz"
+          }
+        },
         {
           "commands": [],
           "eventSubscriptions": [
