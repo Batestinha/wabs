@@ -932,6 +932,20 @@
               ]
             }
           },
+          "hostContracts": {
+            "type": "array",
+            "description": "Host roles this version fills (WABP Core API 0.3.47+): the host finds providers by contract, not by plugin id. Older hosts ignore it.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["contract"],
+              "properties": {
+                "contract": { "type": "string", "pattern": "^host\\.[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)*\\.v[0-9]+$" },
+                "serviceId": { "type": "string", "minLength": 1 },
+                "priority": { "type": "integer", "minimum": -100, "maximum": 100 }
+              }
+            }
+          },
           "operationCatalogVersion": { "const": 1 },
           "operationPermissions": {
             "type": "array",
