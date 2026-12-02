@@ -27,7 +27,7 @@ jobs:
       # WABP parses the whole index strictly; one version it refuses breaks every install and update.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: Batestinha/wabp
+          repository: Batestinha/wabp-platform
           ref: main
           path: wabp
           persist-credentials: false
