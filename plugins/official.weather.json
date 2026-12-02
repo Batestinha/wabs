@@ -7283,7 +7283,7 @@
         "kind": "archive",
         "uri": "https://github.com/Batestinha/wabp-plugin-weather/releases/download/v0.7.1/official.weather-0.7.1.tgz"
       },
-      "checksumSha256": "9bc21a380e57c5c4708416951a2ee42e4511b0bb728c697b9e15e2810ca9a1bc"
+      "checksumSha256": "ad707ee3c70dc29875e384eb502a9126c56094705a51bc612101da9384b4fc72"
     }
   ],
   "repository": "https://github.com/Batestinha/wabp-plugin-weather"

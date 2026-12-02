@@ -5972,7 +5972,7 @@
         "kind": "archive",
         "uri": "https://github.com/Batestinha/wabp-plugin-community-events/releases/download/v0.33.0/official.event-manager-0.33.0.tgz"
       },
-      "checksumSha256": "d4c89461d65702305190ea35085455ed6d5834a230aa658a2469e6cd34bbedc9"
+      "checksumSha256": "9df4cc8fd830584bc249afba18e2f53e5838edbc0e0b17d9a9a3d83eda351865"
     }
   ],
   "repository": "https://github.com/Batestinha/wabp-plugin-community-events"

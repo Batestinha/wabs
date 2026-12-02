@@ -645,7 +645,7 @@
         "kind": "archive",
         "uri": "https://github.com/Batestinha/wabp-plugin-send-group-history/releases/download/v0.12.0/official.archive-courier-0.12.0.tgz"
       },
-      "checksumSha256": "8297c182b712e6b8a20def7c589441d80adac05602d80c5c35b3f99cd441be02"
+      "checksumSha256": "e35a6b866791acb03ddfc18aa8db773c33516845b488f6418d3d1f05ff6e7f1c"
     }
   ],
   "repository": "https://github.com/Batestinha/wabp-plugin-send-group-history",

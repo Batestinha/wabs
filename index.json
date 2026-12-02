@@ -5154,7 +5154,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-send-group-history/releases/download/v0.12.0/official.archive-courier-0.12.0.tgz"
           },
-          "checksumSha256": "8297c182b712e6b8a20def7c589441d80adac05602d80c5c35b3f99cd441be02"
+          "checksumSha256": "e35a6b866791acb03ddfc18aa8db773c33516845b488f6418d3d1f05ff6e7f1c"
         }
       ],
       "repository": "https://github.com/Batestinha/wabp-plugin-send-group-history",
@@ -6224,7 +6224,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-bot-news/releases/download/v0.1.3/official.bot-news-0.1.3.tgz"
           },
-          "checksumSha256": "7d957c2a68d47548ae24ba9add7175fb98cfc13ccd0e272d0372b7da932acb6e"
+          "checksumSha256": "d003ddacc6c92761aef46d387e736cf8e2c6aa3356c348557a57cf8cb9460044"
         },
         {
           "commands": [
@@ -253191,7 +253191,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-community-events/releases/download/v0.33.0/official.event-manager-0.33.0.tgz"
           },
-          "checksumSha256": "d4c89461d65702305190ea35085455ed6d5834a230aa658a2469e6cd34bbedc9"
+          "checksumSha256": "9df4cc8fd830584bc249afba18e2f53e5838edbc0e0b17d9a9a3d83eda351865"
         }
       ],
       "repository": "https://github.com/Batestinha/wabp-plugin-community-events"
@@ -267670,7 +267670,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-onboarding/releases/download/v0.8.1/official.onboarding-0.8.1.tgz"
           },
-          "checksumSha256": "387cbbceb603863a3999ef58e07fa54dcf9175f65d4f74505436aa8785b7b0b7"
+          "checksumSha256": "0d96f7096cec12543f807106ae5068f12d3ba30c55b3e12d5c32dadd36363322"
         },
         {
           "commands": [
@@ -492003,7 +492003,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag/releases/download/v0.2.0/official.sticky-member-tags-0.2.0.tgz"
           },
-          "checksumSha256": "ec9b57534e2d4ed4fa233d7c5091265e7c6b84ff2f69f102a4c042e70f9a7979"
+          "checksumSha256": "74ef652aa016a10b5f93eba3a12eb4917799867d5b0a2bec15bfd9315113df67"
         }
       ],
       "homepageUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag",
@@ -492681,7 +492681,7 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-weather/releases/download/v0.7.1/official.weather-0.7.1.tgz"
           },
-          "checksumSha256": "9bc21a380e57c5c4708416951a2ee42e4511b0bb728c697b9e15e2810ca9a1bc"
+          "checksumSha256": "ad707ee3c70dc29875e384eb502a9126c56094705a51bc612101da9384b4fc72"
         },
         {
           "commands": [
