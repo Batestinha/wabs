@@ -10351,7 +10351,7 @@
       }
     }
   ],
-  "repository": "https://github.com/Batestinha/wabp-plugin-send-group-history",
+  "repository": "https://github.com/Batestinha/wabp-plugin-archive-courier",
   "privacyNotes": "Automatic newcomer files are enabled by default in configured scopes. Members can opt out per community. File delivery uses the recipient’s WABP archive access.",
   "supersededBy": "official.archive-courier"
 }

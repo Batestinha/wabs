@@ -10,7 +10,7 @@
     "calendar",
     "events"
   ],
-  "repository": "https://github.com/Batestinha/wabp-plugin-workspace-calendar",
+  "repository": "https://github.com/Batestinha/wabp-plugin-calendar",
   "versions": [
     {
       "version": "1.2.0",

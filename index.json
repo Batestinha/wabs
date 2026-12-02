@@ -2328,9 +2328,9 @@
         "moderation",
         "administration"
       ],
-      "homepageUrl": "https://github.com/Batestinha/wabp-plugin-community-admin",
-      "docsUrl": "https://github.com/Batestinha/wabp-plugin-community-admin#readme",
-      "repository": "https://github.com/Batestinha/wabp-plugin-community-admin",
+      "homepageUrl": "https://github.com/Batestinha/wabp-plugin-admin-assistant",
+      "docsUrl": "https://github.com/Batestinha/wabp-plugin-admin-assistant#readme",
+      "repository": "https://github.com/Batestinha/wabp-plugin-admin-assistant",
       "license": "MIT",
       "versions": [
         {
@@ -7959,7 +7959,7 @@
           "checksumSha256": "e35a6b866791acb03ddfc18aa8db773c33516845b488f6418d3d1f05ff6e7f1c"
         }
       ],
-      "repository": "https://github.com/Batestinha/wabp-plugin-send-group-history",
+      "repository": "https://github.com/Batestinha/wabp-plugin-archive-courier",
       "privacyNotes": "Automatic newcomer files are enabled by default in configured scopes. Members can opt out per community. File delivery uses the recipient’s WABP archive access."
     },
     {
@@ -13198,7 +13198,7 @@
         "calendar",
         "events"
       ],
-      "repository": "https://github.com/Batestinha/wabp-plugin-workspace-calendar",
+      "repository": "https://github.com/Batestinha/wabp-plugin-calendar",
       "versions": [
         {
           "commands": [],
@@ -16041,9 +16041,9 @@
         "moderation",
         "administration"
       ],
-      "homepageUrl": "https://github.com/Batestinha/wabp-plugin-community-admin",
-      "docsUrl": "https://github.com/Batestinha/wabp-plugin-community-admin#readme",
-      "repository": "https://github.com/Batestinha/wabp-plugin-community-admin",
+      "homepageUrl": "https://github.com/Batestinha/wabp-plugin-admin-assistant",
+      "docsUrl": "https://github.com/Batestinha/wabp-plugin-admin-assistant#readme",
+      "repository": "https://github.com/Batestinha/wabp-plugin-admin-assistant",
       "license": "MIT",
       "versions": [
         {
@@ -248695,7 +248695,7 @@
           "checksumSha256": "5b4cc2b1150c47be144c9ebc0a567a01902fd1940a4fadcf60a289db92e237ac"
         }
       ],
-      "repository": "https://github.com/Batestinha/wabp-plugin-community-events",
+      "repository": "https://github.com/Batestinha/wabp-plugin-event-manager",
       "supersededBy": "official.event-manager"
     },
     {
@@ -249727,13 +249727,13 @@
           "checksumSha256": "db4fca2ee35c499a5e11e2d392d13c5c033c9717e4d7de487e7021fccf4b0d68"
         }
       ],
-      "homepageUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag",
-      "docsUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag#readme",
-      "changelogUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag/releases",
-      "supportUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag/issues",
+      "homepageUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags",
+      "docsUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags#readme",
+      "changelogUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags/releases",
+      "supportUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags/issues",
       "license": "MIT",
       "privacyNotes": "Runs through WABP host capabilities. Scope settings and runtime state remain in WABP; this package uses no independent account database or external HTTP provider.",
-      "repository": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag",
+      "repository": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags",
       "supersededBy": "official.sticky-member-tags"
     },
     {
@@ -263110,7 +263110,7 @@
           "checksumSha256": "9df4cc8fd830584bc249afba18e2f53e5838edbc0e0b17d9a9a3d83eda351865"
         }
       ],
-      "repository": "https://github.com/Batestinha/wabp-plugin-community-events"
+      "repository": "https://github.com/Batestinha/wabp-plugin-event-manager"
     },
     {
       "pluginId": "official.geocoder",
@@ -265444,7 +265444,7 @@
         "workspace",
         "accounts"
       ],
-      "repository": "https://github.com/Batestinha/wabp-plugin-workspace-connector",
+      "repository": "https://github.com/Batestinha/wabp-plugin-integration-manager",
       "versions": [
         {
           "commands": [
@@ -495415,7 +495415,7 @@
           "checksumSha256": "4f3bc48d7e06eb6fd973ba001691d79b75ac804534502b136536a5123037ed29"
         }
       ],
-      "repository": "https://github.com/Batestinha/wabp-plugin-send-group-history",
+      "repository": "https://github.com/Batestinha/wabp-plugin-archive-courier",
       "privacyNotes": "Automatic newcomer files are enabled by default in configured scopes. Members can opt out per community. File delivery uses the recipient’s WABP archive access.",
       "supersededBy": "official.archive-courier"
     },
@@ -503946,13 +503946,13 @@
           "checksumSha256": "74ef652aa016a10b5f93eba3a12eb4917799867d5b0a2bec15bfd9315113df67"
         }
       ],
-      "homepageUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag",
-      "docsUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag#readme",
-      "changelogUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag/releases",
-      "supportUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag/issues",
+      "homepageUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags",
+      "docsUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags#readme",
+      "changelogUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags/releases",
+      "supportUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags/issues",
       "license": "MIT",
       "privacyNotes": "Runs through WABP host capabilities. Scope settings and runtime state remain in WABP; this package uses no independent account database or external HTTP provider.",
-      "repository": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag"
+      "repository": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags"
     },
     {
       "pluginId": "official.weather",
@@ -511901,7 +511901,7 @@
         "calendar",
         "events"
       ],
-      "repository": "https://github.com/Batestinha/wabp-plugin-workspace-calendar",
+      "repository": "https://github.com/Batestinha/wabp-plugin-calendar",
       "versions": [
         {
           "commands": [],
@@ -515315,7 +515315,7 @@
           "checksumSha256": "947a97c660baeb18ca206b594d48bba30fd5bec0a2653666867906f188ffca70"
         }
       ],
-      "repository": "https://github.com/Batestinha/wabp-plugin-workspace-connector"
+      "repository": "https://github.com/Batestinha/wabp-plugin-integration-manager"
     }
   ]
 }

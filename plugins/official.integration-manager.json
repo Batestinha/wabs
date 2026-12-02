@@ -10,7 +10,7 @@
     "workspace",
     "accounts"
   ],
-  "repository": "https://github.com/Batestinha/wabp-plugin-workspace-connector",
+  "repository": "https://github.com/Batestinha/wabp-plugin-integration-manager",
   "versions": [
     {
       "version": "1.4.0",

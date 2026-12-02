@@ -199492,6 +199492,6 @@
       "checksumSha256": "85681e6649e8a31ae620a51ed34f603467cace737e80afa08627514c1f0acbcf"
     }
   ],
-  "repository": "https://github.com/Batestinha/wabp-plugin-community-events",
+  "repository": "https://github.com/Batestinha/wabp-plugin-event-manager",
   "supersededBy": "official.event-manager"
 }

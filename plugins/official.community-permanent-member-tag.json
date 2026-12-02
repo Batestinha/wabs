@@ -1027,12 +1027,12 @@
       }
     }
   ],
-  "homepageUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag",
-  "docsUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag#readme",
-  "changelogUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag/releases",
-  "supportUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag/issues",
+  "homepageUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags",
+  "docsUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags#readme",
+  "changelogUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags/releases",
+  "supportUrl": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags/issues",
   "license": "MIT",
   "privacyNotes": "Runs through WABP host capabilities. Scope settings and runtime state remain in WABP; this package uses no independent account database or external HTTP provider.",
-  "repository": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag",
+  "repository": "https://github.com/Batestinha/wabp-plugin-sticky-member-tags",
   "supersededBy": "official.sticky-member-tags"
 }

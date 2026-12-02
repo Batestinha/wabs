@@ -1548,7 +1548,7 @@
             "path": "otpCodeSeparate",
             "id": "plugin.official.workspace-connector.otpCodeSeparate",
             "label": "Send sign-in codes separately",
-            "description": "Send only the code first, then quote-reply to it with the explanation. Configure this in the account\u2019s Global scope; it applies to private sign-in and password-recovery deliveries.",
+            "description": "Send only the code first, then quote-reply to it with the explanation. Configure this in the account’s Global scope; it applies to private sign-in and password-recovery deliveries.",
             "section": "Sign-in codes",
             "order": 40,
             "schema": {
@@ -1556,7 +1556,7 @@
             },
             "ui": {
               "widget": "toggle",
-              "helpText": "Send only the code first, then quote-reply to it with the explanation. Configure this in the account\u2019s Global scope; it applies to private sign-in and password-recovery deliveries."
+              "helpText": "Send only the code first, then quote-reply to it with the explanation. Configure this in the account’s Global scope; it applies to private sign-in and password-recovery deliveries."
             },
             "dangerous": false,
             "sensitivity": {
@@ -1844,7 +1844,7 @@
             "path": "otpCodeSeparate",
             "id": "plugin.official.workspace-connector.otpCodeSeparate",
             "label": "Send sign-in codes separately",
-            "description": "Send only the code first, then quote-reply to it with the explanation. Configure this in the account\u2019s Global scope; it applies to private sign-in and password-recovery deliveries.",
+            "description": "Send only the code first, then quote-reply to it with the explanation. Configure this in the account’s Global scope; it applies to private sign-in and password-recovery deliveries.",
             "section": "Sign-in codes",
             "order": 40,
             "schema": {
@@ -1852,7 +1852,7 @@
             },
             "ui": {
               "widget": "toggle",
-              "helpText": "Send only the code first, then quote-reply to it with the explanation. Configure this in the account\u2019s Global scope; it applies to private sign-in and password-recovery deliveries."
+              "helpText": "Send only the code first, then quote-reply to it with the explanation. Configure this in the account’s Global scope; it applies to private sign-in and password-recovery deliveries."
             },
             "dangerous": false,
             "sensitivity": {
@@ -2885,5 +2885,5 @@
       "checksumSha256": "7979e92371e93e6043665ff8f53af41e847fda449f106941ffa00159e0415c1e"
     }
   ],
-  "repository": "https://github.com/Batestinha/wabp-plugin-workspace-connector"
+  "repository": "https://github.com/Batestinha/wabp-plugin-integration-manager"
 }

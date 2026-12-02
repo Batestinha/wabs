@@ -1278,6 +1278,6 @@
       "checksumSha256": "503717fdaeb713cbec1bb6251f20ab36f902781f1a461470c9a4dc3d8c9744c3"
     }
   ],
-  "repository": "https://github.com/Batestinha/wabp-plugin-send-group-history",
+  "repository": "https://github.com/Batestinha/wabp-plugin-archive-courier",
   "privacyNotes": "Automatic newcomer files are enabled by default in configured scopes. Members can opt out per community. File delivery uses the recipient’s WABP archive access."
 }

@@ -13,9 +13,9 @@
     "moderation",
     "administration"
   ],
-  "homepageUrl": "https://github.com/Batestinha/wabp-plugin-community-admin",
-  "docsUrl": "https://github.com/Batestinha/wabp-plugin-community-admin#readme",
-  "repository": "https://github.com/Batestinha/wabp-plugin-community-admin",
+  "homepageUrl": "https://github.com/Batestinha/wabp-plugin-admin-assistant",
+  "docsUrl": "https://github.com/Batestinha/wabp-plugin-admin-assistant#readme",
+  "repository": "https://github.com/Batestinha/wabp-plugin-admin-assistant",
   "license": "MIT",
   "versions": [
     {
