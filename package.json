@@ -8,7 +8,8 @@
   "scripts": {
     "build": "node scripts/build-index.mjs",
     "check": "node scripts/build-index.mjs --check",
-    "test": "node --test scripts/*.test.mjs"
+    "test": "node --test scripts/*.test.mjs",
+    "check:language-source": "node scripts/check-language-source.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
