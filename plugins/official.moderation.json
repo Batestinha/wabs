@@ -1,6 +1,6 @@
 {
   "pluginId": "official.moderation",
-  "supersededBy": "official.community-admin",
+  "supersededBy": "official.admin-assistant",
   "name": "Moderation",
   "description": "Suspend or expel members, take member reports, stop spam and raids, and apply group etiquette rules, for communities and standalone groups.",
   "author": {

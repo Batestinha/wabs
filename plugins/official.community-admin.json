@@ -33170,5 +33170,6 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-community-admin/releases/download/v1.5.4/official.community-admin-1.5.4.tgz"
       }
     }
-  ]
+  ],
+  "supersededBy": "official.admin-assistant"
 }

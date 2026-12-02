@@ -1033,5 +1033,6 @@
   "supportUrl": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag/issues",
   "license": "MIT",
   "privacyNotes": "Runs through WABP host capabilities. Scope settings and runtime state remain in WABP; this package uses no independent account database or external HTTP provider.",
-  "repository": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag"
+  "repository": "https://github.com/Batestinha/wabp-plugin-community-permanent-member-tag",
+  "supersededBy": "official.sticky-member-tags"
 }

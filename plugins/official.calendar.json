@@ -1,0 +1,136 @@
+{
+  "pluginId": "official.calendar",
+  "author": {
+    "name": "Batestinha",
+    "url": "https://github.com/Batestinha"
+  },
+  "trust": "official",
+  "category": "integration",
+  "tags": [
+    "calendar",
+    "events"
+  ],
+  "repository": "https://github.com/Batestinha/wabp-plugin-workspace-calendar",
+  "versions": [
+    {
+      "version": "1.2.0",
+      "coreApiRange": "^0.3.34",
+      "commands": [],
+      "workspaceCapabilities": [
+        {
+          "capabilityId": "calendar.feed.replace.v1",
+          "enabledSetting": "publishCalendar"
+        },
+        {
+          "capabilityId": "calendar.subscription.status.v1",
+          "enabledSetting": "publishCalendar"
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "official.workspace-calendar.projection.v1",
+          "methods": [
+            {
+              "name": "replace",
+              "access": "mutation",
+              "timeoutMs": 30000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.calendar.subscriptions.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "pluginId": "official.integration-manager",
+          "versionRange": "^1.3.0"
+        }
+      ],
+      "integrations": [
+        {
+          "pluginId": "official.event-manager",
+          "versionRange": "*",
+          "description": "Receives event schedules for publication to the Workspace calendar."
+        }
+      ],
+      "requiredPermissions": [],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [],
+      "backgroundJobs": [],
+      "cancellation": {
+        "workflows": []
+      },
+      "operatorConsole": {
+        "controls": [
+          {
+            "path": "publishCalendar",
+            "id": "plugin.official.calendar.publishCalendar",
+            "label": "Publish calendar",
+            "description": "Publish event changes from Event Manager.",
+            "section": "Calendar",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Publish event changes from Event Manager."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          }
+        ],
+        "pages": [],
+        "internalConfigPaths": [],
+        "configPaths": [
+          "publishCalendar"
+        ]
+      },
+      "help": {
+        "featureId": "workspace-calendar",
+        "titleKey": "official.calendar.title",
+        "summaryKey": "official.calendar.description",
+        "topics": [
+          {
+            "topicId": "workspace-calendar",
+            "titleKey": "official.calendar.title",
+            "summaryKey": "official.calendar.description",
+            "commands": [],
+            "instructionKeys": [
+              "official.calendar.description"
+            ]
+          }
+        ]
+      },
+      "memberSubscriptions": [
+        {
+          "id": "calendar",
+          "kind": "external",
+          "scope": "community",
+          "serviceId": "official.calendar.subscriptions.v1",
+          "labelKey": "official.calendar.subscription.title"
+        }
+      ],
+      "operationCatalogVersion": 1,
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-workspace-calendar/releases/download/v1.2.0/official.calendar-1.2.0.tgz"
+      },
+      "checksumSha256": "78b9273e3036de780b6254378fd8799613d964e5a065c5a3e7f0091f29c04242"
+    }
+  ],
+  "name": "Calendar",
+  "description": "Publishes a community’s event schedule to the Workspace calendar feed used by Hub and Gallery. Administrators can enable or disable publication for each scope."
+}

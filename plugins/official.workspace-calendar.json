@@ -520,5 +520,6 @@
     }
   ],
   "name": "Calendar",
-  "description": "Publishes a community’s event schedule to the Workspace calendar feed used by Hub and Gallery. Administrators can enable or disable publication for each scope."
+  "description": "Publishes a community’s event schedule to the Workspace calendar feed used by Hub and Gallery. Administrators can enable or disable publication for each scope.",
+  "supersededBy": "official.calendar"
 }
