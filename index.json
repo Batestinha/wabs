@@ -2367,6 +2367,1045 @@
           ],
           "dependencies": [],
           "memberSubscriptions": [],
+          "version": "0.1.1",
+          "coreApiRange": "^0.3.45",
+          "help": {
+            "featureId": "bot-news",
+            "titleKey": "official.bot-news.help.feature.title",
+            "summaryKey": "official.bot-news.help.feature.summary",
+            "order": 16,
+            "aliases": [
+              "Bot news",
+              "Novidades do bot",
+              "news",
+              "updates",
+              "novidades",
+              "atualizações"
+            ],
+            "topics": [
+              {
+                "topicId": "scope-updates",
+                "titleKey": "official.bot-news.help.updates.title",
+                "summaryKey": "official.bot-news.help.cmd.updates",
+                "order": 15,
+                "commands": [
+                  "/updates"
+                ],
+                "instructionKeys": [
+                  "official.bot-news.help.updates.instruction"
+                ],
+                "exampleKeys": [
+                  "official.bot-news.help.updates.example"
+                ],
+                "keywords": [
+                  "updates",
+                  "news",
+                  "novidades",
+                  "atualizações"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "requiresCurrentManagedGroupMembership": true,
+                  "currentManagedGroupMembershipMode": "effective_scope"
+                }
+              }
+            ]
+          },
+          "databases": [
+            {
+              "name": "news",
+              "engine": "sqlite",
+              "scope": "account",
+              "migrations": "migrations/news"
+            }
+          ],
+          "dataVersion": "1",
+          "cancellation": {
+            "workflows": []
+          },
+          "integrations": [
+            {
+              "pluginId": "official.community-admin",
+              "versionRange": ">=1.1.0",
+              "description": "Supplies the published rules the next edition compares, keeps suspended and expelled members from standing for /help, and creates the community’s updates group through its community subgroups service."
+            },
+            {
+              "pluginId": "official.onboarding",
+              "versionRange": ">=0.8.0",
+              "description": "Hands over the bot news Onboarding & Updates kept (the updates group, the editions and the draft), once per scope, and names the community’s welcome group, which is never offered as the updates group."
+            }
+          ],
+          "assistant": {
+            "summary": "Posts news about the bot (new features, commands, rule changes) once in a community’s updates group, which members join with /updates, or else in the announcement group. Nobody gets it privately.",
+            "useCases": [
+              "Post each edition of the bot news once in the community’s updates group (admin-only; joining it is subscribing, leaving it is unsubscribing), or in the announcement group.",
+              "Give members the link to the updates group with /updates.",
+              "Suggest what changed in the rules and in /help since the last edition.",
+              "Create the community’s updates group, or adopt one of its groups, from the console."
+            ],
+            "prerequisites": [
+              "enabled=true in the community scope.",
+              "Groups in ASSIST or MANAGE mode, so the bot may post.",
+              "WABP core API 0.3.45 or later."
+            ],
+            "limitations": [
+              "Editions are written and published from the console, in the community scope; a subgroup scope shares its community’s.",
+              "The updates group is created through Group Administration Assistant, or adopted; nobody is added to it.",
+              "Nothing is sent privately."
+            ],
+            "workflows": [
+              {
+                "intent": "bot_news_link",
+                "description": "Get the link to the group where news about the bot (new features, commands, rule changes) is posted.",
+                "commands": [
+                  "/updates"
+                ]
+              }
+            ]
+          },
+          "externalActions": [
+            {
+              "actionId": "official.bot-news.editionState",
+              "access": "read",
+              "description": "Preview the next edition and where it will be posted",
+              "scope": "scope",
+              "timeoutMs": 60000
+            },
+            {
+              "actionId": "official.bot-news.editEdition",
+              "access": "mutation",
+              "description": "Save, dismiss or publish the reviewed edition in the updates or announcement group",
+              "scope": "scope",
+              "timeoutMs": 60000
+            },
+            {
+              "actionId": "official.bot-news.newsView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show the bot news: the updates group and the next edition"
+            },
+            {
+              "actionId": "official.bot-news.consoleView",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 60000,
+              "description": "Show everything Bot News has for this scope (the same as the panel)"
+            },
+            {
+              "actionId": "official.bot-news.updatesGroup",
+              "access": "mutation",
+              "scope": "scope",
+              "timeoutMs": 300000,
+              "description": "Create or adopt, finish, rename or announce the community updates group, where the bot news is posted"
+            }
+          ],
+          "consoleOperations": [
+            {
+              "operationId": "official.bot-news.editionState",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Preview the next edition and where it will be posted"
+            },
+            {
+              "operationId": "official.bot-news.editEdition",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Save, dismiss or publish the reviewed edition in the updates or announcement group"
+            },
+            {
+              "operationId": "official.bot-news.newsView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show the bot news: the updates group and the next edition"
+            },
+            {
+              "operationId": "official.bot-news.consoleView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show everything Bot News has for this scope (the same as the panel)"
+            },
+            {
+              "operationId": "official.bot-news.updatesGroup",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Create or adopt, finish, rename or announce the community updates group, where the bot news is posted"
+            }
+          ],
+          "operatorConsole": {
+            "configPaths": [
+              "enabled",
+              "announcements.groupWid",
+              "updatesGroup.icon",
+              "watch.includeFamilies",
+              "watch.excludeFamilies"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.enabled",
+                "path": "enabled",
+                "label": "Enable bot news",
+                "description": "Post news about the bot (new features, commands, rule changes) in this scope, and give members the updates group with /updates.",
+                "section": "Bot news",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Post news about the bot (new features, commands, rule changes) in this scope, and give members the updates group with /updates."
+                }
+              },
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.announcements.groupWid",
+                "path": "announcements.groupWid",
+                "label": "Announcement group",
+                "description": "Each edition is posted here once while the community has no updates group, and so is the updates group’s invitation. Leave empty to use the community’s announcements group.",
+                "section": "Bot news",
+                "order": 20,
+                "schema": {
+                  "type": "string",
+                  "max": 200
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Group",
+                  "helpText": "Each edition is posted here once while the community has no updates group, and so is the updates group’s invitation. Leave empty to use the community’s announcements group."
+                }
+              },
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.updatesGroup.icon",
+                "path": "updatesGroup.icon",
+                "label": "Updates group picture",
+                "description": "The updates group’s picture: a Material icon, drawn black on light grey. The default is the update icon it has always had; search for any other by name. A change is applied to the group at once.",
+                "section": "Bot news",
+                "order": 30,
+                "schema": {
+                  "type": "string",
+                  "max": 80
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "The updates group’s picture: a Material icon, drawn black on light grey. The default is the update icon it has always had; search for any other by name. A change is applied to the group at once.",
+                  "options": [
+                    {
+                      "value": "Update",
+                      "label": "Update"
+                    },
+                    {
+                      "value": "NewReleases",
+                      "label": "New releases (NewReleases)"
+                    },
+                    {
+                      "value": "Campaign",
+                      "label": "Campaign"
+                    },
+                    {
+                      "value": "AcUnit",
+                      "label": "Ac unit (AcUnit)"
+                    },
+                    {
+                      "value": "AccessTime",
+                      "label": "Access time (AccessTime)"
+                    },
+                    {
+                      "value": "AccessibilityNew",
+                      "label": "Accessibility new (AccessibilityNew)"
+                    },
+                    {
+                      "value": "Air",
+                      "label": "Air"
+                    },
+                    {
+                      "value": "Anchor",
+                      "label": "Anchor"
+                    },
+                    {
+                      "value": "Announcement",
+                      "label": "Announcement"
+                    },
+                    {
+                      "value": "Article",
+                      "label": "Article"
+                    },
+                    {
+                      "value": "AutoAwesome",
+                      "label": "Auto awesome (AutoAwesome)"
+                    },
+                    {
+                      "value": "Autorenew",
+                      "label": "Autorenew"
+                    },
+                    {
+                      "value": "BakeryDining",
+                      "label": "Bakery dining (BakeryDining)"
+                    },
+                    {
+                      "value": "BeachAccess",
+                      "label": "Beach access (BeachAccess)"
+                    },
+                    {
+                      "value": "Bolt",
+                      "label": "Bolt"
+                    },
+                    {
+                      "value": "Book",
+                      "label": "Book"
+                    },
+                    {
+                      "value": "Bookmark",
+                      "label": "Bookmark"
+                    },
+                    {
+                      "value": "Build",
+                      "label": "Build"
+                    },
+                    {
+                      "value": "Cabin",
+                      "label": "Cabin"
+                    },
+                    {
+                      "value": "Cake",
+                      "label": "Cake"
+                    },
+                    {
+                      "value": "CalendarMonth",
+                      "label": "Calendar month (CalendarMonth)"
+                    },
+                    {
+                      "value": "Celebration",
+                      "label": "Celebration"
+                    },
+                    {
+                      "value": "Chat",
+                      "label": "Chat"
+                    },
+                    {
+                      "value": "ChatBubble",
+                      "label": "Chat bubble (ChatBubble)"
+                    },
+                    {
+                      "value": "Cloud",
+                      "label": "Cloud"
+                    },
+                    {
+                      "value": "Coffee",
+                      "label": "Coffee"
+                    },
+                    {
+                      "value": "Collections",
+                      "label": "Collections"
+                    },
+                    {
+                      "value": "Construction",
+                      "label": "Construction"
+                    },
+                    {
+                      "value": "Cottage",
+                      "label": "Cottage"
+                    },
+                    {
+                      "value": "Description",
+                      "label": "Description"
+                    },
+                    {
+                      "value": "Diamond",
+                      "label": "Diamond"
+                    },
+                    {
+                      "value": "DirectionsRun",
+                      "label": "Directions run (DirectionsRun)"
+                    },
+                    {
+                      "value": "DirectionsWalk",
+                      "label": "Directions walk (DirectionsWalk)"
+                    },
+                    {
+                      "value": "Diversity1",
+                      "label": "Diversity1"
+                    },
+                    {
+                      "value": "Diversity2",
+                      "label": "Diversity2"
+                    },
+                    {
+                      "value": "Diversity3",
+                      "label": "Diversity3"
+                    },
+                    {
+                      "value": "DoorBack",
+                      "label": "Door back (DoorBack)"
+                    },
+                    {
+                      "value": "DoorFront",
+                      "label": "Door front (DoorFront)"
+                    },
+                    {
+                      "value": "DoorSliding",
+                      "label": "Door sliding (DoorSliding)"
+                    },
+                    {
+                      "value": "DownhillSkiing",
+                      "label": "Downhill skiing (DownhillSkiing)"
+                    },
+                    {
+                      "value": "Email",
+                      "label": "Email"
+                    },
+                    {
+                      "value": "EmojiEmotions",
+                      "label": "Emoji emotions (EmojiEmotions)"
+                    },
+                    {
+                      "value": "EmojiEvents",
+                      "label": "Emoji events (EmojiEvents)"
+                    },
+                    {
+                      "value": "EmojiFlags",
+                      "label": "Emoji flags (EmojiFlags)"
+                    },
+                    {
+                      "value": "EmojiNature",
+                      "label": "Emoji nature (EmojiNature)"
+                    },
+                    {
+                      "value": "EmojiPeople",
+                      "label": "Emoji people (EmojiPeople)"
+                    },
+                    {
+                      "value": "Event",
+                      "label": "Event"
+                    },
+                    {
+                      "value": "EventNote",
+                      "label": "Event note (EventNote)"
+                    },
+                    {
+                      "value": "Explore",
+                      "label": "Explore"
+                    },
+                    {
+                      "value": "Extension",
+                      "label": "Extension"
+                    },
+                    {
+                      "value": "Face",
+                      "label": "Face"
+                    },
+                    {
+                      "value": "Favorite",
+                      "label": "Favorite"
+                    },
+                    {
+                      "value": "Feed",
+                      "label": "Feed"
+                    },
+                    {
+                      "value": "Flag",
+                      "label": "Flag"
+                    },
+                    {
+                      "value": "Forest",
+                      "label": "Forest"
+                    },
+                    {
+                      "value": "Forum",
+                      "label": "Forum"
+                    },
+                    {
+                      "value": "Gavel",
+                      "label": "Gavel"
+                    },
+                    {
+                      "value": "Grass",
+                      "label": "Grass"
+                    },
+                    {
+                      "value": "Group",
+                      "label": "Group"
+                    },
+                    {
+                      "value": "GroupAdd",
+                      "label": "Group add (GroupAdd)"
+                    },
+                    {
+                      "value": "Groups",
+                      "label": "Groups"
+                    },
+                    {
+                      "value": "Handshake",
+                      "label": "Handshake"
+                    },
+                    {
+                      "value": "Handyman",
+                      "label": "Handyman"
+                    },
+                    {
+                      "value": "Headphones",
+                      "label": "Headphones"
+                    },
+                    {
+                      "value": "Help",
+                      "label": "Help"
+                    },
+                    {
+                      "value": "HelpCenter",
+                      "label": "Help center (HelpCenter)"
+                    },
+                    {
+                      "value": "Hiking",
+                      "label": "Hiking"
+                    },
+                    {
+                      "value": "History",
+                      "label": "History"
+                    },
+                    {
+                      "value": "Home",
+                      "label": "Home"
+                    },
+                    {
+                      "value": "House",
+                      "label": "House"
+                    },
+                    {
+                      "value": "Icecream",
+                      "label": "Icecream"
+                    },
+                    {
+                      "value": "Image",
+                      "label": "Image"
+                    },
+                    {
+                      "value": "Inbox",
+                      "label": "Inbox"
+                    },
+                    {
+                      "value": "Info",
+                      "label": "Info"
+                    },
+                    {
+                      "value": "Kayaking",
+                      "label": "Kayaking"
+                    },
+                    {
+                      "value": "Key",
+                      "label": "Key"
+                    },
+                    {
+                      "value": "Kitesurfing",
+                      "label": "Kitesurfing"
+                    },
+                    {
+                      "value": "Label",
+                      "label": "Label"
+                    },
+                    {
+                      "value": "Landscape",
+                      "label": "Landscape"
+                    },
+                    {
+                      "value": "Language",
+                      "label": "Language"
+                    },
+                    {
+                      "value": "LibraryBooks",
+                      "label": "Library books (LibraryBooks)"
+                    },
+                    {
+                      "value": "LightMode",
+                      "label": "Light mode (LightMode)"
+                    },
+                    {
+                      "value": "Lightbulb",
+                      "label": "Lightbulb"
+                    },
+                    {
+                      "value": "Liquor",
+                      "label": "Liquor"
+                    },
+                    {
+                      "value": "LocalCafe",
+                      "label": "Local cafe (LocalCafe)"
+                    },
+                    {
+                      "value": "LocalFireDepartment",
+                      "label": "Local fire department (LocalFireDepartment)"
+                    },
+                    {
+                      "value": "LocalFlorist",
+                      "label": "Local florist (LocalFlorist)"
+                    },
+                    {
+                      "value": "LocalPizza",
+                      "label": "Local pizza (LocalPizza)"
+                    },
+                    {
+                      "value": "Lock",
+                      "label": "Lock"
+                    },
+                    {
+                      "value": "LockOpen",
+                      "label": "Lock open (LockOpen)"
+                    },
+                    {
+                      "value": "Mail",
+                      "label": "Mail"
+                    },
+                    {
+                      "value": "Map",
+                      "label": "Map"
+                    },
+                    {
+                      "value": "MarkunreadMailbox",
+                      "label": "Markunread mailbox (MarkunreadMailbox)"
+                    },
+                    {
+                      "value": "MeetingRoom",
+                      "label": "Meeting room (MeetingRoom)"
+                    },
+                    {
+                      "value": "MenuBook",
+                      "label": "Menu book (MenuBook)"
+                    },
+                    {
+                      "value": "Message",
+                      "label": "Message"
+                    },
+                    {
+                      "value": "Mic",
+                      "label": "Mic"
+                    },
+                    {
+                      "value": "MilitaryTech",
+                      "label": "Military tech (MilitaryTech)"
+                    },
+                    {
+                      "value": "Mood",
+                      "label": "Mood"
+                    },
+                    {
+                      "value": "Movie",
+                      "label": "Movie"
+                    },
+                    {
+                      "value": "MusicNote",
+                      "label": "Music note (MusicNote)"
+                    },
+                    {
+                      "value": "Nature",
+                      "label": "Nature"
+                    },
+                    {
+                      "value": "NaturePeople",
+                      "label": "Nature people (NaturePeople)"
+                    },
+                    {
+                      "value": "Navigation",
+                      "label": "Navigation"
+                    },
+                    {
+                      "value": "NearMe",
+                      "label": "Near me (NearMe)"
+                    },
+                    {
+                      "value": "Newspaper",
+                      "label": "Newspaper"
+                    },
+                    {
+                      "value": "Nightlife",
+                      "label": "Nightlife"
+                    },
+                    {
+                      "value": "Notifications",
+                      "label": "Notifications"
+                    },
+                    {
+                      "value": "NotificationsActive",
+                      "label": "Notifications active (NotificationsActive)"
+                    },
+                    {
+                      "value": "Paragliding",
+                      "label": "Paragliding"
+                    },
+                    {
+                      "value": "Park",
+                      "label": "Park"
+                    },
+                    {
+                      "value": "People",
+                      "label": "People"
+                    },
+                    {
+                      "value": "PeopleAlt",
+                      "label": "People alt (PeopleAlt)"
+                    },
+                    {
+                      "value": "Person",
+                      "label": "Person"
+                    },
+                    {
+                      "value": "PersonAdd",
+                      "label": "Person add (PersonAdd)"
+                    },
+                    {
+                      "value": "Pets",
+                      "label": "Pets"
+                    },
+                    {
+                      "value": "PhotoCamera",
+                      "label": "Photo camera (PhotoCamera)"
+                    },
+                    {
+                      "value": "PhotoLibrary",
+                      "label": "Photo library (PhotoLibrary)"
+                    },
+                    {
+                      "value": "Place",
+                      "label": "Place"
+                    },
+                    {
+                      "value": "Podcasts",
+                      "label": "Podcasts"
+                    },
+                    {
+                      "value": "Policy",
+                      "label": "Policy"
+                    },
+                    {
+                      "value": "Pool",
+                      "label": "Pool"
+                    },
+                    {
+                      "value": "Public",
+                      "label": "Public"
+                    },
+                    {
+                      "value": "PushPin",
+                      "label": "Push pin (PushPin)"
+                    },
+                    {
+                      "value": "QuestionAnswer",
+                      "label": "Question answer (QuestionAnswer)"
+                    },
+                    {
+                      "value": "Recycling",
+                      "label": "Recycling"
+                    },
+                    {
+                      "value": "Refresh",
+                      "label": "Refresh"
+                    },
+                    {
+                      "value": "Restaurant",
+                      "label": "Restaurant"
+                    },
+                    {
+                      "value": "Rocket",
+                      "label": "Rocket"
+                    },
+                    {
+                      "value": "RocketLaunch",
+                      "label": "Rocket launch (RocketLaunch)"
+                    },
+                    {
+                      "value": "Rule",
+                      "label": "Rule"
+                    },
+                    {
+                      "value": "Sailing",
+                      "label": "Sailing"
+                    },
+                    {
+                      "value": "Schedule",
+                      "label": "Schedule"
+                    },
+                    {
+                      "value": "School",
+                      "label": "School"
+                    },
+                    {
+                      "value": "Security",
+                      "label": "Security"
+                    },
+                    {
+                      "value": "SelfImprovement",
+                      "label": "Self improvement (SelfImprovement)"
+                    },
+                    {
+                      "value": "Send",
+                      "label": "Send"
+                    },
+                    {
+                      "value": "SentimentSatisfied",
+                      "label": "Sentiment satisfied (SentimentSatisfied)"
+                    },
+                    {
+                      "value": "SentimentVerySatisfied",
+                      "label": "Sentiment very satisfied (SentimentVerySatisfied)"
+                    },
+                    {
+                      "value": "Settings",
+                      "label": "Settings"
+                    },
+                    {
+                      "value": "Shield",
+                      "label": "Shield"
+                    },
+                    {
+                      "value": "Sledding",
+                      "label": "Sledding"
+                    },
+                    {
+                      "value": "Snowboarding",
+                      "label": "Snowboarding"
+                    },
+                    {
+                      "value": "Spa",
+                      "label": "Spa"
+                    },
+                    {
+                      "value": "Sports",
+                      "label": "Sports"
+                    },
+                    {
+                      "value": "SportsBar",
+                      "label": "Sports bar (SportsBar)"
+                    },
+                    {
+                      "value": "SportsScore",
+                      "label": "Sports score (SportsScore)"
+                    },
+                    {
+                      "value": "Star",
+                      "label": "Star"
+                    },
+                    {
+                      "value": "Stars",
+                      "label": "Stars"
+                    },
+                    {
+                      "value": "SupportAgent",
+                      "label": "Support agent (SupportAgent)"
+                    },
+                    {
+                      "value": "Surfing",
+                      "label": "Surfing"
+                    },
+                    {
+                      "value": "Sync",
+                      "label": "Sync"
+                    },
+                    {
+                      "value": "Terrain",
+                      "label": "Terrain"
+                    },
+                    {
+                      "value": "ThumbUp",
+                      "label": "Thumb up (ThumbUp)"
+                    },
+                    {
+                      "value": "TipsAndUpdates",
+                      "label": "Tips and updates (TipsAndUpdates)"
+                    },
+                    {
+                      "value": "Today",
+                      "label": "Today"
+                    },
+                    {
+                      "value": "Tour",
+                      "label": "Tour"
+                    },
+                    {
+                      "value": "TravelExplore",
+                      "label": "Travel explore (TravelExplore)"
+                    },
+                    {
+                      "value": "Tune",
+                      "label": "Tune"
+                    },
+                    {
+                      "value": "Verified",
+                      "label": "Verified"
+                    },
+                    {
+                      "value": "VerifiedUser",
+                      "label": "Verified user (VerifiedUser)"
+                    },
+                    {
+                      "value": "Videocam",
+                      "label": "Videocam"
+                    },
+                    {
+                      "value": "VolunteerActivism",
+                      "label": "Volunteer activism (VolunteerActivism)"
+                    },
+                    {
+                      "value": "Water",
+                      "label": "Water"
+                    },
+                    {
+                      "value": "WaterDrop",
+                      "label": "Water drop (WaterDrop)"
+                    },
+                    {
+                      "value": "Waves",
+                      "label": "Waves"
+                    },
+                    {
+                      "value": "WavingHand",
+                      "label": "Waving hand (WavingHand)"
+                    },
+                    {
+                      "value": "WbSunny",
+                      "label": "Wb sunny (WbSunny)"
+                    },
+                    {
+                      "value": "Whatshot",
+                      "label": "Whatshot"
+                    },
+                    {
+                      "value": "WorkspacePremium",
+                      "label": "Workspace premium (WorkspacePremium)"
+                    }
+                  ]
+                }
+              },
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.watch.includeFamilies",
+                "path": "watch.includeFamilies",
+                "label": "Watch these command families",
+                "description": "The next edition lists what changed in /help for these command families (as a newcomer sees /help). Leave empty to watch all of them.",
+                "section": "What the next edition watches",
+                "order": 40,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Command family",
+                  "helpText": "The next edition lists what changed in /help for these command families (as a newcomer sees /help). Leave empty to watch all of them.",
+                  "dynamicOptions": {
+                    "source": "command-families",
+                    "filter": {
+                      "newcomerGuideEligible": true
+                    }
+                  }
+                }
+              },
+              {
+                "pluginId": "official.bot-news",
+                "id": "plugin.official.bot-news.watch.excludeFamilies",
+                "path": "watch.excludeFamilies",
+                "label": "Leave out these command families",
+                "description": "Changes in these command families are not listed for the next edition.",
+                "section": "What the next edition watches",
+                "order": 50,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Command family",
+                  "helpText": "Changes in these command families are not listed for the next edition.",
+                  "dynamicOptions": {
+                    "source": "command-families",
+                    "filter": {
+                      "newcomerGuideEligible": true
+                    }
+                  }
+                }
+              }
+            ],
+            "panels": [
+              {
+                "id": "botNews",
+                "label": "Bot news",
+                "section": "Bot news",
+                "order": 35,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "newsView",
+                "description": "News about the bot (new features, commands, rule changes): the group it is posted in, and the next edition.",
+                "helpText": "Create or adopt the updates group, rename it, post its invitation, or write and publish the next edition.",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.bot-news/:scopeId/operations/newsView",
+                  "edit": "/api/v1/plugins/official.bot-news/:scopeId/operations/editEdition",
+                  "group": "/api/v1/plugins/official.bot-news/:scopeId/operations/updatesGroup"
+                },
+                "relatedCommandIds": []
+              }
+            ],
+            "internalConfigPaths": []
+          },
+          "operationCatalogVersion": 1,
+          "operationPermissions": [
+            {
+              "id": "official.bot-news.manage",
+              "action": "plugin.bot-news.manage",
+              "title": "Manage bot news",
+              "description": "Create or adopt the updates group and publish the news about the bot.",
+              "titleKey": "official.bot-news.help.feature.title",
+              "descriptionKey": "official.bot-news.help.feature.summary",
+              "defaultAccess": "explicit"
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.bot-news.updates-group.v1",
+              "description": "The community's updates group, where Bot News posts the news about the bot.",
+              "methods": [
+                {
+                  "name": "get",
+                  "access": "read",
+                  "availability": "installed",
+                  "description": "The scope's ready updates group (chat id, name, last invite link read), or null; handedOver says whether Bot News holds the scope's bot news yet."
+                }
+              ]
+            }
+          ],
+          "checksumSha256": "20106b7d7349689a26619baeedaa2a32b0b8b8d88cd8c73072541bf27e700f94",
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabp-plugin-bot-news/releases/download/v0.1.1/official.bot-news-0.1.1.tgz"
+          }
+        },
+        {
+          "commands": [
+            "/updates"
+          ],
+          "eventSubscriptions": [
+            "participant.change",
+            "plugin.job",
+            "scope.transferred"
+          ],
+          "requiredPermissions": [
+            "plugin.bot-news.manage"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "group.lockMessages",
+            "group.setPicture",
+            "group.promoteParticipant",
+            "group.setSubject",
+            "group.setDescription"
+          ],
+          "backgroundJobs": [
+            "scope.configuration.changed",
+            "scope.help.changed",
+            "group.picture-again"
+          ],
+          "dependencies": [],
+          "memberSubscriptions": [],
           "version": "0.1.0",
           "coreApiRange": "^0.3.45",
           "help": {
