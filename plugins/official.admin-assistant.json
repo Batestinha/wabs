@@ -8689,6 +8689,2180 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-admin-assistant/releases/download/v1.7.1/official.admin-assistant-1.7.1.tgz"
       },
       "checksumSha256": "71bd893d5e3c8eae47745ba3938344e2313e0addd5e4792d265320a9a473795b"
+    },
+    {
+      "version": "1.7.2",
+      "coreApiRange": "^0.3.56",
+      "commands": [
+        "/admin status",
+        "/admin suspend",
+        "/admin expel",
+        "/admin lift",
+        "/admin extend",
+        "/admin cases",
+        "/admin warn",
+        "/admin pardon",
+        "/admin warnings",
+        "/admin lock",
+        "/admin unlock",
+        "/admin test",
+        "/admin resolve",
+        "/report",
+        "/rules",
+        "/admin delete",
+        "/admin pin",
+        "/admin unpin",
+        "/admin send",
+        "/admin send-media",
+        "/admin send-document",
+        "/admin approve",
+        "/admin reject",
+        "/admin add",
+        "/admin add-history",
+        "/admin send-history",
+        "/admin remove",
+        "/admin promote",
+        "/admin demote",
+        "/admin title",
+        "/admin description",
+        "/admin picture",
+        "/admin picture-clear",
+        "/admin info-lock",
+        "/admin info-unlock",
+        "/admin member-add",
+        "/admin join-approval",
+        "/admin disappearing",
+        "/admin report-to-admin",
+        "/admin history-share",
+        "/admin invite-link",
+        "/admin revoke-invite",
+        "/admin unlink-community",
+        "/admin leave",
+        "/admin create-group",
+        "/admin delete-chat",
+        "/admin create-community",
+        "/admin subgroup",
+        "/admin community-group-create",
+        "/admin community-member-add",
+        "/admin dismantle-group",
+        "/admin dismantle-community",
+        "/group create"
+      ],
+      "eventSubscriptions": [
+        "message",
+        "participant.change",
+        "group.scope.covered",
+        "group.topology",
+        "plugin.job"
+      ],
+      "requiredPermissions": [
+        "plugin.admin-assistant.moderate",
+        "plugin.admin-assistant.group-info",
+        "plugin.admin-assistant.group-settings",
+        "plugin.admin-assistant.structure",
+        "plugin.admin-assistant.send"
+      ],
+      "roles": [
+        {
+          "key": "group-admin",
+          "labelKey": "official.admin-assistant.role.group.label",
+          "descriptionKey": "official.admin-assistant.role.group.description",
+          "permissions": [
+            "plugin.admin-assistant.moderate",
+            "plugin.admin-assistant.group-info"
+          ],
+          "administrator": true
+        },
+        {
+          "key": "community-admin",
+          "labelKey": "official.admin-assistant.role.community.label",
+          "descriptionKey": "official.admin-assistant.role.community.description",
+          "permissions": [
+            "plugin.admin-assistant.moderate",
+            "plugin.admin-assistant.group-info",
+            "plugin.admin-assistant.group-settings",
+            "plugin.admin-assistant.structure",
+            "plugin.admin-assistant.send"
+          ],
+          "administrator": true
+        }
+      ],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [
+        "message.delete",
+        "group.removeParticipant",
+        "group.addParticipant",
+        "group.rejectMembershipRequest",
+        "group.lockMessages",
+        "group.unlockMessages",
+        "group.revokeInvite",
+        "message.pin",
+        "message.unpin",
+        "group.addParticipantsWithHistory",
+        "group.promoteParticipant",
+        "group.demoteParticipant",
+        "group.lockInfo",
+        "group.unlockInfo",
+        "group.setSubject",
+        "group.setDescription",
+        "group.setAddMembersAdminsOnly",
+        "group.setMembershipApprovalMode",
+        "group.setDisappearingMessages",
+        "group.setReportToAdminMode",
+        "group.setHistoryShareMode",
+        "group.sendHistoryBundle",
+        "group.setPicture",
+        "group.deletePicture",
+        "group.approveMembershipRequest",
+        "community.unlinkGroup",
+        "group.leave",
+        "group.create",
+        "community.create",
+        "community.createChildGroup",
+        "community.setGroupCreateEveryoneAllowed",
+        "community.setMemberAddEveryoneAllowed",
+        "group.dismantle",
+        "community.dismantle",
+        "chat.delete"
+      ],
+      "backgroundJobs": [
+        "suspension.end",
+        "lock.expire",
+        "scope.configuration.changed"
+      ],
+      "dependencies": [],
+      "integrations": [
+        {
+          "pluginId": "official.event-manager",
+          "versionRange": ">=0.32.0",
+          "description": "Checks whether an event owns a subgroup before allowing members to change its title."
+        },
+        {
+          "pluginId": "official.nl-assistant",
+          "versionRange": "*",
+          "description": "Makes eligible group administrative actions available through the assistant."
+        },
+        {
+          "pluginId": "official.onboarding",
+          "versionRange": ">=0.7.0",
+          "description": "Shows the published rules in welcomes, creates its welcome group here, and leaves suspended and expelled members out of its counts."
+        },
+        {
+          "pluginId": "official.bot-news",
+          "versionRange": ">=0.1.0",
+          "description": "Reports rule changes in the bot news, creates its updates group here, and leaves suspended and expelled members out of its counts."
+        },
+        {
+          "pluginId": "official.chat-archive",
+          "versionRange": "^1.0.0",
+          "description": "Limits what suspended and expelled members can read in the archive."
+        },
+        {
+          "pluginId": "official.integration-manager",
+          "versionRange": "^1.0.0",
+          "description": "Shows suspended members as suspended in the connected workspace."
+        }
+      ],
+      "dataVersion": "1",
+      "consoleOperations": [],
+      "externalActions": [],
+      "cancellation": {
+        "workflows": [
+          {
+            "id": "subgroup-create",
+            "description": "Guided subgroup creation before the managed group is created.",
+            "mode": "core-flow",
+            "scope": "actor-chat",
+            "commands": [
+              "/group create"
+            ],
+            "cancellableStates": [
+              "active"
+            ],
+            "terminalStates": [
+              "completed",
+              "cancelled",
+              "expired"
+            ],
+            "effects": [
+              "discard-subgroup-draft"
+            ]
+          },
+          {
+            "id": "pin-duration",
+            "description": "Guided pin-duration choice before a quoted message is pinned.",
+            "mode": "core-flow",
+            "scope": "actor-chat",
+            "commands": [
+              "/admin pin"
+            ],
+            "cancellableStates": [
+              "active"
+            ],
+            "terminalStates": [
+              "completed",
+              "cancelled",
+              "expired"
+            ],
+            "effects": [
+              "discard-pin-draft"
+            ]
+          }
+        ]
+      },
+      "databases": [
+        {
+          "name": "moderation",
+          "engine": "sqlite",
+          "scope": "account",
+          "migrations": "migrations/moderation"
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "official.community-subgroups.v1",
+          "methods": [
+            {
+              "name": "createManagedSubgroupCandidate",
+              "access": "mutation",
+              "timeoutMs": 120000
+            },
+            {
+              "name": "reconcileManagedSubgroupCreator",
+              "access": "mutation",
+              "timeoutMs": 120000
+            },
+            {
+              "name": "configureManagedSubgroup",
+              "access": "mutation",
+              "timeoutMs": 120000
+            },
+            {
+              "name": "completeManagedSubgroup",
+              "access": "mutation",
+              "timeoutMs": 120000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.community-admin.rules.v1",
+          "methods": [
+            {
+              "name": "getPublished",
+              "access": "read"
+            }
+          ]
+        },
+        {
+          "serviceId": "official.community-admin.standings.v1",
+          "description": "Active suspensions and expulsions of a scope, for plugins that act on moderation decisions.",
+          "methods": [
+            {
+              "name": "active",
+              "access": "read",
+              "timeoutMs": 10000
+            }
+          ]
+        }
+      ],
+      "operatorConsole": {
+        "configPaths": [
+          "enabled",
+          "requireConfirmForHighRisk",
+          "fanout.enabled",
+          "fanout.requireExplicitFlag",
+          "fanout.maxTargets",
+          "fanout.includeParentByDefault",
+          "maxParticipants",
+          "creationPolicy.infoEditPermission",
+          "creationPolicy.sendMessagesPermission",
+          "creationPolicy.memberAddPermission",
+          "creationPolicy.joinApproval",
+          "creationPolicy.disappearingMessages",
+          "creationPolicy.parentGroupCreatePermission",
+          "creationPolicy.parentMemberAddPermission",
+          "creationPolicy.historySharePermission",
+          "joinApproval.policy",
+          "joinApproval.autoApprove",
+          "dryRun",
+          "exemptGroupChatIds",
+          "suspension.defaultDays",
+          "suspension.maxDays",
+          "suspension.noticeExtra",
+          "expulsion.noticeExtra",
+          "reports.enabled",
+          "warnings.ttlDays",
+          "warnings.alertAt",
+          "shield.newMemberHours",
+          "shield.inviteLinkPolicy",
+          "shield.linkPolicy",
+          "shield.allowedDomains",
+          "shield.blockedDomains",
+          "shield.bannedPhrases",
+          "shield.bannedPhrasePolicy",
+          "shield.flood.enabled",
+          "shield.flood.maxMessages",
+          "shield.flood.windowSeconds",
+          "shield.flood.policy",
+          "shield.raid.enabled",
+          "shield.raid.maxJoins",
+          "shield.raid.windowSeconds",
+          "shield.raid.lockMinutes",
+          "shield.raid.revokeInvite",
+          "etiquette.stickerBurst.enabled",
+          "etiquette.stickerBurst.maxStickers",
+          "etiquette.stickerBurst.windowSeconds",
+          "etiquette.stickerBurst.policy",
+          "etiquette.forwardedChains.enabled",
+          "etiquette.forwardedChains.policy",
+          "etiquette.mediaBlockedGroupChatIds",
+          "etiquette.mediaPolicy",
+          "etiquette.quietHours.enabled",
+          "etiquette.quietHours.start",
+          "etiquette.quietHours.end",
+          "etiquette.quietHours.timezone",
+          "etiquette.quietHours.groupChatIds",
+          "etiquette.quietHours.policy",
+          "rulebook",
+          "legacyRulesForReview"
+        ],
+        "controls": [
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.rulebook",
+            "path": "rulebook",
+            "label": "Published group rules",
+            "description": "Members see these rules in order. Use a stable ID for each rule. Moderators review rules without an automatic check.",
+            "section": "Group rules",
+            "order": 10,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "required": true
+                  },
+                  "text": {
+                    "type": "string",
+                    "required": true,
+                    "max": 4000
+                  },
+                  "checks": {
+                    "type": "array",
+                    "items": {
+                      "type": "enum",
+                      "enum": [
+                        {
+                          "value": "invite-link",
+                          "label": "invite-link"
+                        },
+                        {
+                          "value": "link",
+                          "label": "link"
+                        },
+                        {
+                          "value": "phrase",
+                          "label": "phrase"
+                        },
+                        {
+                          "value": "flood",
+                          "label": "flood"
+                        },
+                        {
+                          "value": "sticker-burst",
+                          "label": "sticker-burst"
+                        },
+                        {
+                          "value": "forwarded",
+                          "label": "forwarded"
+                        },
+                        {
+                          "value": "media",
+                          "label": "media"
+                        },
+                        {
+                          "value": "quiet-hours",
+                          "label": "quiet-hours"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "ui": {
+              "widget": "json",
+              "helpText": "Members see these rules in order. Use a stable ID for each rule. Moderators review rules without an automatic check."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.enabled",
+            "path": "enabled",
+            "label": "Enabled",
+            "description": "Enable the assistant here. Assign Group Admin and Community Admin on the Access page.",
+            "section": "Reports and warnings",
+            "order": 20,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Enable the assistant here. Assign Group Admin and Community Admin on the Access page."
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.joinApproval.policy",
+            "path": "joinApproval.policy",
+            "label": "Require approval to join",
+            "description": "Where admins must approve join requests: nowhere new, only in new subgroups, or in every existing and new group and subgroup that members can join directly.",
+            "section": "Join approval",
+            "order": 30,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "leave",
+                  "label": "Keep existing settings"
+                },
+                {
+                  "value": "new-subgroups",
+                  "label": "New subgroups only"
+                },
+                {
+                  "value": "require",
+                  "label": "Every managed group"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "Where admins must approve join requests: nowhere new, only in new subgroups, or in every existing and new group and subgroup that members can join directly.",
+              "options": [
+                {
+                  "value": "leave",
+                  "label": "Keep existing settings"
+                },
+                {
+                  "value": "new-subgroups",
+                  "label": "New subgroups only"
+                },
+                {
+                  "value": "require",
+                  "label": "Every managed group"
+                }
+              ]
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.joinApproval.autoApprove",
+            "path": "joinApproval.autoApprove",
+            "label": "Automatically approve other members",
+            "description": "Approve requests from members without a hold while no raid lock is active.",
+            "section": "Join approval",
+            "order": 40,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Approve requests from members without a hold while no raid lock is active."
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.requireConfirmForHighRisk",
+            "path": "requireConfirmForHighRisk",
+            "label": "Confirm high-risk actions",
+            "description": "Require confirmation before high-risk admin actions.",
+            "section": "Admin actions",
+            "order": 50,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Require confirmation before high-risk admin actions."
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.fanout.enabled",
+            "path": "fanout.enabled",
+            "label": "Community-wide actions",
+            "description": "Allow authorized actions in multiple managed groups.",
+            "section": "Admin actions",
+            "order": 60,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Allow authorized actions in multiple managed groups."
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.fanout.requireExplicitFlag",
+            "path": "fanout.requireExplicitFlag",
+            "label": "Require an explicit fan-out flag",
+            "description": "Require the command to select multiple groups explicitly.",
+            "section": "Admin actions",
+            "order": 70,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Require the command to select multiple groups explicitly."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.fanout.maxTargets",
+            "path": "fanout.maxTargets",
+            "label": "Maximum groups per command",
+            "description": "Limit community-wide actions to this many groups.",
+            "section": "Admin actions",
+            "order": 80,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 250
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Limit community-wide actions to this many groups."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.fanout.includeParentByDefault",
+            "path": "fanout.includeParentByDefault",
+            "label": "Include the community parent",
+            "description": "Include the parent in a community-wide action by default.",
+            "section": "Admin actions",
+            "order": 90,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Include the parent in a community-wide action by default."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.maxParticipants",
+            "path": "maxParticipants",
+            "label": "Maximum members",
+            "description": "Maximum number of requested members in one subgroup creation flow.",
+            "section": "Group creation",
+            "order": 30,
+            "schema": {
+              "type": "number",
+              "unit": "items",
+              "min": 1,
+              "max": 256
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Maximum number of requested members in one subgroup creation flow."
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.creationPolicy.infoEditPermission",
+            "path": "creationPolicy.infoEditPermission",
+            "label": "Edit group info",
+            "description": "Choose who can edit the new subgroup name, icon, description, and settings.",
+            "section": "Group creation",
+            "order": 110,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "all_members",
+                  "label": "All members"
+                },
+                {
+                  "value": "admins_only",
+                  "label": "Only admins"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "all_members",
+                  "label": "All members"
+                },
+                {
+                  "value": "admins_only",
+                  "label": "Only admins"
+                }
+              ],
+              "helpText": "Choose who can edit the new subgroup name, icon, description, and settings."
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.creationPolicy.sendMessagesPermission",
+            "path": "creationPolicy.sendMessagesPermission",
+            "label": "Send messages",
+            "description": "Choose whether all members or only admins can send messages in new subgroups.",
+            "section": "Group creation",
+            "order": 120,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "all_members",
+                  "label": "All members"
+                },
+                {
+                  "value": "admins_only",
+                  "label": "Only admins"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "all_members",
+                  "label": "All members"
+                },
+                {
+                  "value": "admins_only",
+                  "label": "Only admins"
+                }
+              ],
+              "helpText": "Choose whether all members or only admins can send messages in new subgroups."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.creationPolicy.memberAddPermission",
+            "path": "creationPolicy.memberAddPermission",
+            "label": "Add members / invite links in new subgroups",
+            "description": "Choose who can add members and create or share invite links in new subgroups.",
+            "section": "Group creation",
+            "order": 130,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "all_members",
+                  "label": "All members"
+                },
+                {
+                  "value": "admins_only",
+                  "label": "Only admins"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "all_members",
+                  "label": "All members"
+                },
+                {
+                  "value": "admins_only",
+                  "label": "Only admins"
+                }
+              ],
+              "helpText": "Choose who can add members and create or share invite links in new subgroups."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.creationPolicy.disappearingMessages",
+            "path": "creationPolicy.disappearingMessages",
+            "label": "Disappearing messages",
+            "description": "Set the disappearing-message timer for new subgroups.",
+            "section": "Group creation",
+            "order": 150,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "24h",
+                  "label": "24 hours"
+                },
+                {
+                  "value": "7d",
+                  "label": "7 days"
+                },
+                {
+                  "value": "90d",
+                  "label": "90 days"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "24h",
+                  "label": "24 hours"
+                },
+                {
+                  "value": "7d",
+                  "label": "7 days"
+                },
+                {
+                  "value": "90d",
+                  "label": "90 days"
+                }
+              ],
+              "helpText": "Set the disappearing-message timer for new subgroups."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.creationPolicy.historySharePermission",
+            "path": "creationPolicy.historySharePermission",
+            "label": "Who can share message history",
+            "description": "Choose who may share this group's message history when WhatsApp offers that choice. This does not turn on WhatsApp's history-sending feature.",
+            "section": "Group creation",
+            "order": 160,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "all_members",
+                  "label": "All members"
+                },
+                {
+                  "value": "admins_only",
+                  "label": "Only admins"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "all_members",
+                  "label": "All members"
+                },
+                {
+                  "value": "admins_only",
+                  "label": "Only admins"
+                }
+              ],
+              "helpText": "Choose who may share message history when WhatsApp offers that choice. This does not turn history sending on."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.creationPolicy.parentGroupCreatePermission",
+            "path": "creationPolicy.parentGroupCreatePermission",
+            "label": "Who can create groups in the community",
+            "description": "Choose who can create groups in the parent community.",
+            "section": "Group creation",
+            "order": 200,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "everyone",
+                  "label": "Everyone"
+                },
+                {
+                  "value": "community_admins",
+                  "label": "Only community admins"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "everyone",
+                  "label": "Everyone"
+                },
+                {
+                  "value": "community_admins",
+                  "label": "Only community admins"
+                }
+              ],
+              "helpText": "Choose who can create groups in the parent community."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.creationPolicy.parentMemberAddPermission",
+            "path": "creationPolicy.parentMemberAddPermission",
+            "label": "Who can add members to the community",
+            "description": "Choose who can add new members to the parent community.",
+            "section": "Group creation",
+            "order": 210,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "everyone",
+                  "label": "Everyone"
+                },
+                {
+                  "value": "community_admins",
+                  "label": "Only community admins"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "everyone",
+                  "label": "Everyone"
+                },
+                {
+                  "value": "community_admins",
+                  "label": "Only community admins"
+                }
+              ],
+              "helpText": "Choose who can add new members to the parent community."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.dryRun",
+            "path": "dryRun",
+            "label": "Dry run",
+            "description": "Only record what would happen in the audit log; nothing is deleted, removed or sent.",
+            "section": "Reports and warnings",
+            "order": 100,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Only record what would happen in the audit log; nothing is deleted, removed or sent."
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.exemptGroupChatIds",
+            "path": "exemptGroupChatIds",
+            "label": "Exempt groups",
+            "description": "Groups of this scope where moderation never acts.",
+            "section": "Reports and warnings",
+            "order": 110,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "tags",
+              "helpText": "Groups of this scope where moderation never acts."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.reports.enabled",
+            "path": "reports.enabled",
+            "label": "Member reports",
+            "description": "Let members report a message to the admins with /report.",
+            "section": "Reports and warnings",
+            "order": 120,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Let members report a message to the admins with /report."
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.warnings.ttlDays",
+            "path": "warnings.ttlDays",
+            "label": "Warnings last",
+            "description": "Days a warning stays active.",
+            "section": "Reports and warnings",
+            "order": 130,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 365,
+              "unit": "days"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Days a warning stays active."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.warnings.alertAt",
+            "path": "warnings.alertAt",
+            "label": "Alert admins at",
+            "description": "Tell the admins when a member reaches this many active warnings.",
+            "section": "Reports and warnings",
+            "order": 140,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 50
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Tell the admins when a member reaches this many active warnings."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.suspension.defaultDays",
+            "path": "suspension.defaultDays",
+            "label": "Default suspension",
+            "description": "Length of a suspension when the command gives none.",
+            "section": "Suspensions and expulsions",
+            "order": 150,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 365,
+              "unit": "days"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Length of a suspension when the command gives none."
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.suspension.maxDays",
+            "path": "suspension.maxDays",
+            "label": "Longest suspension",
+            "description": "Longest suspension an admin may give.",
+            "section": "Suspensions and expulsions",
+            "order": 160,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 3650,
+              "unit": "days"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Longest suspension an admin may give."
+            },
+            "machineRead": true
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.suspension.noticeExtra",
+            "path": "suspension.noticeExtra",
+            "label": "Suspension notice extra",
+            "description": "Extra text added to the private message a suspended member receives, for example where to keep reading the group history.",
+            "section": "Suspensions and expulsions",
+            "order": 170,
+            "schema": {
+              "type": "string",
+              "max": 1000
+            },
+            "ui": {
+              "widget": "text",
+              "multiline": true,
+              "helpText": "Extra text added to the private message a suspended member receives, for example where to keep reading the group history."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.expulsion.noticeExtra",
+            "path": "expulsion.noticeExtra",
+            "label": "Expulsion notice extra",
+            "description": "Extra text added to the private message an expelled member receives.",
+            "section": "Suspensions and expulsions",
+            "order": 180,
+            "schema": {
+              "type": "string",
+              "max": 1000
+            },
+            "ui": {
+              "widget": "text",
+              "multiline": true,
+              "helpText": "Extra text added to the private message an expelled member receives."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.newMemberHours",
+            "path": "shield.newMemberHours",
+            "label": "New member period (hours)",
+            "description": "Hours after joining during which spam can lead to automatic expulsion.",
+            "section": "Spam and raid shield",
+            "order": 190,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 720
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Hours after joining during which spam can lead to automatic expulsion."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.inviteLinkPolicy",
+            "path": "shield.inviteLinkPolicy",
+            "label": "Group invite links",
+            "description": "What to do with WhatsApp group or channel invite links.",
+            "section": "Spam and raid shield",
+            "order": 200,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "audit",
+                  "label": "Record only"
+                },
+                {
+                  "value": "warn",
+                  "label": "Warn"
+                },
+                {
+                  "value": "delete",
+                  "label": "Delete"
+                },
+                {
+                  "value": "delete-and-warn",
+                  "label": "Delete and warn"
+                },
+                {
+                  "value": "expel-new-members",
+                  "label": "Expel new members"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "What to do with WhatsApp group or channel invite links."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.linkPolicy",
+            "path": "shield.linkPolicy",
+            "label": "Other links",
+            "description": "What to do with links outside the allowed sites (or to the blocked sites, when listed).",
+            "section": "Spam and raid shield",
+            "order": 210,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "audit",
+                  "label": "Record only"
+                },
+                {
+                  "value": "warn",
+                  "label": "Warn"
+                },
+                {
+                  "value": "delete",
+                  "label": "Delete"
+                },
+                {
+                  "value": "delete-and-warn",
+                  "label": "Delete and warn"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "What to do with links outside the allowed sites (or to the blocked sites, when listed)."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.allowedDomains",
+            "path": "shield.allowedDomains",
+            "label": "Allowed sites",
+            "description": "Sites whose links are always fine.",
+            "section": "Spam and raid shield",
+            "order": 220,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "tags",
+              "helpText": "Sites whose links are always fine."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.blockedDomains",
+            "path": "shield.blockedDomains",
+            "label": "Blocked sites",
+            "description": "When set, only links to these sites count as violations.",
+            "section": "Spam and raid shield",
+            "order": 230,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "tags",
+              "helpText": "When set, only links to these sites count as violations."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.bannedPhrases",
+            "path": "shield.bannedPhrases",
+            "label": "Banned phrases",
+            "description": "Words or phrases that are not allowed.",
+            "section": "Spam and raid shield",
+            "order": 240,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "tags",
+              "helpText": "Words or phrases that are not allowed."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.bannedPhrasePolicy",
+            "path": "shield.bannedPhrasePolicy",
+            "label": "Banned phrase action",
+            "description": "What to do when a banned phrase appears.",
+            "section": "Spam and raid shield",
+            "order": 250,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "audit",
+                  "label": "Record only"
+                },
+                {
+                  "value": "warn",
+                  "label": "Warn"
+                },
+                {
+                  "value": "delete",
+                  "label": "Delete"
+                },
+                {
+                  "value": "delete-and-warn",
+                  "label": "Delete and warn"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "What to do when a banned phrase appears."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.flood.enabled",
+            "path": "shield.flood.enabled",
+            "label": "Flood protection",
+            "description": "Act when someone sends too many messages at once.",
+            "section": "Spam and raid shield",
+            "order": 260,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Act when someone sends too many messages at once."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.flood.maxMessages",
+            "path": "shield.flood.maxMessages",
+            "label": "Flood messages",
+            "description": "Messages allowed within the flood window.",
+            "section": "Spam and raid shield",
+            "order": 270,
+            "schema": {
+              "type": "number",
+              "min": 2,
+              "max": 500
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Messages allowed within the flood window."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.flood.windowSeconds",
+            "path": "shield.flood.windowSeconds",
+            "label": "Flood window",
+            "description": "Length of the flood window.",
+            "section": "Spam and raid shield",
+            "order": 280,
+            "schema": {
+              "type": "number",
+              "min": 5,
+              "max": 3600,
+              "unit": "seconds"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Length of the flood window."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.flood.policy",
+            "path": "shield.flood.policy",
+            "label": "Flood action",
+            "description": "What to do with a flood.",
+            "section": "Spam and raid shield",
+            "order": 290,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "audit",
+                  "label": "Record only"
+                },
+                {
+                  "value": "warn",
+                  "label": "Warn"
+                },
+                {
+                  "value": "delete",
+                  "label": "Delete"
+                },
+                {
+                  "value": "delete-and-warn",
+                  "label": "Delete and warn"
+                },
+                {
+                  "value": "expel-new-members",
+                  "label": "Expel new members"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "What to do with a flood."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.raid.enabled",
+            "path": "shield.raid.enabled",
+            "label": "Raid protection",
+            "description": "Lock a group briefly when many people join at once.",
+            "section": "Spam and raid shield",
+            "order": 300,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Lock a group briefly when many people join at once."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.raid.maxJoins",
+            "path": "shield.raid.maxJoins",
+            "label": "Raid joins",
+            "description": "Joins within the raid window that count as a raid.",
+            "section": "Spam and raid shield",
+            "order": 310,
+            "schema": {
+              "type": "number",
+              "min": 2,
+              "max": 1000
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Joins within the raid window that count as a raid."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.raid.windowSeconds",
+            "path": "shield.raid.windowSeconds",
+            "label": "Raid window",
+            "description": "Length of the raid window.",
+            "section": "Spam and raid shield",
+            "order": 320,
+            "schema": {
+              "type": "number",
+              "min": 10,
+              "max": 86400,
+              "unit": "seconds"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Length of the raid window."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.raid.lockMinutes",
+            "path": "shield.raid.lockMinutes",
+            "label": "Raid lock",
+            "description": "How long the group stays admin-only after a raid.",
+            "section": "Spam and raid shield",
+            "order": 330,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 1440,
+              "unit": "minutes"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "How long the group stays admin-only after a raid."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.shield.raid.revokeInvite",
+            "path": "shield.raid.revokeInvite",
+            "label": "Reset invite link on raid",
+            "description": "Also reset the group invite link when a raid is detected.",
+            "section": "Spam and raid shield",
+            "order": 340,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Also reset the group invite link when a raid is detected."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.stickerBurst.enabled",
+            "path": "etiquette.stickerBurst.enabled",
+            "label": "Sticker bursts",
+            "description": "Act when someone sends many stickers in a row.",
+            "section": "Group etiquette",
+            "order": 350,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Act when someone sends many stickers in a row."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.stickerBurst.maxStickers",
+            "path": "etiquette.stickerBurst.maxStickers",
+            "label": "Stickers allowed",
+            "description": "Stickers allowed within the window.",
+            "section": "Group etiquette",
+            "order": 360,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 100
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Stickers allowed within the window."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.stickerBurst.windowSeconds",
+            "path": "etiquette.stickerBurst.windowSeconds",
+            "label": "Sticker window",
+            "description": "Length of the sticker window.",
+            "section": "Group etiquette",
+            "order": 370,
+            "schema": {
+              "type": "number",
+              "min": 5,
+              "max": 3600,
+              "unit": "seconds"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Length of the sticker window."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.stickerBurst.policy",
+            "path": "etiquette.stickerBurst.policy",
+            "label": "Sticker burst action",
+            "description": "What to do with a sticker burst.",
+            "section": "Group etiquette",
+            "order": 380,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "audit",
+                  "label": "Record only"
+                },
+                {
+                  "value": "warn",
+                  "label": "Warn"
+                },
+                {
+                  "value": "delete",
+                  "label": "Delete"
+                },
+                {
+                  "value": "delete-and-warn",
+                  "label": "Delete and warn"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "What to do with a sticker burst."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.forwardedChains.enabled",
+            "path": "etiquette.forwardedChains.enabled",
+            "label": "Forwarded chains",
+            "description": "Act on forwarded chain messages.",
+            "section": "Group etiquette",
+            "order": 390,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Act on forwarded chain messages."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.forwardedChains.policy",
+            "path": "etiquette.forwardedChains.policy",
+            "label": "Forwarded action",
+            "description": "What to do with forwarded messages.",
+            "section": "Group etiquette",
+            "order": 400,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "audit",
+                  "label": "Record only"
+                },
+                {
+                  "value": "warn",
+                  "label": "Warn"
+                },
+                {
+                  "value": "delete",
+                  "label": "Delete"
+                },
+                {
+                  "value": "delete-and-warn",
+                  "label": "Delete and warn"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "What to do with forwarded messages."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.mediaBlockedGroupChatIds",
+            "path": "etiquette.mediaBlockedGroupChatIds",
+            "label": "No-media groups",
+            "description": "Groups where photos, videos and documents are not allowed.",
+            "section": "Group etiquette",
+            "order": 410,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "tags",
+              "helpText": "Groups where photos, videos and documents are not allowed."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.mediaPolicy",
+            "path": "etiquette.mediaPolicy",
+            "label": "Media action",
+            "description": "What to do with media in a no-media group.",
+            "section": "Group etiquette",
+            "order": 420,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "audit",
+                  "label": "Record only"
+                },
+                {
+                  "value": "warn",
+                  "label": "Warn"
+                },
+                {
+                  "value": "delete",
+                  "label": "Delete"
+                },
+                {
+                  "value": "delete-and-warn",
+                  "label": "Delete and warn"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "What to do with media in a no-media group."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.quietHours.enabled",
+            "path": "etiquette.quietHours.enabled",
+            "label": "Quiet hours",
+            "description": "Act on messages sent during quiet hours.",
+            "section": "Group etiquette",
+            "order": 430,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Act on messages sent during quiet hours."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.quietHours.start",
+            "path": "etiquette.quietHours.start",
+            "label": "Quiet from",
+            "description": "Start of quiet hours (HH:MM).",
+            "section": "Group etiquette",
+            "order": 440,
+            "schema": {
+              "type": "string",
+              "max": 5
+            },
+            "ui": {
+              "widget": "text",
+              "helpText": "Start of quiet hours (HH:MM)."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.quietHours.end",
+            "path": "etiquette.quietHours.end",
+            "label": "Quiet until",
+            "description": "End of quiet hours (HH:MM).",
+            "section": "Group etiquette",
+            "order": 450,
+            "schema": {
+              "type": "string",
+              "max": 5
+            },
+            "ui": {
+              "widget": "text",
+              "helpText": "End of quiet hours (HH:MM)."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.quietHours.timezone",
+            "path": "etiquette.quietHours.timezone",
+            "label": "Quiet hours time zone",
+            "description": "IANA time zone, for example Europe/Lisbon.",
+            "section": "Group etiquette",
+            "order": 460,
+            "schema": {
+              "type": "string",
+              "max": 64
+            },
+            "ui": {
+              "widget": "text",
+              "helpText": "IANA time zone, for example Europe/Lisbon."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.quietHours.groupChatIds",
+            "path": "etiquette.quietHours.groupChatIds",
+            "label": "Quiet hours groups",
+            "description": "Groups with quiet hours; empty means every group here.",
+            "section": "Group etiquette",
+            "order": 470,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "tags",
+              "helpText": "Groups with quiet hours; empty means every group here."
+            }
+          },
+          {
+            "pluginId": "official.admin-assistant",
+            "id": "plugin.official.admin-assistant.etiquette.quietHours.policy",
+            "path": "etiquette.quietHours.policy",
+            "label": "Quiet hours action",
+            "description": "What to do with messages during quiet hours.",
+            "section": "Group etiquette",
+            "order": 480,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "audit",
+                  "label": "Record only"
+                },
+                {
+                  "value": "warn",
+                  "label": "Warn"
+                },
+                {
+                  "value": "delete",
+                  "label": "Delete"
+                },
+                {
+                  "value": "delete-and-warn",
+                  "label": "Delete and warn"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "What to do with messages during quiet hours."
+            }
+          }
+        ],
+        "internalConfigPaths": [
+          {
+            "path": "legacyRulesForReview",
+            "reason": "Wording set aside when the group rules moved here; nothing reads it. Kept so saved settings stay valid."
+          },
+          {
+            "path": "creationPolicy.joinApproval",
+            "reason": "Set by joinApproval.policy. Kept so saved settings stay valid."
+          }
+        ]
+      },
+      "assistant": {
+        "summary": "Moderates the groups of a scope (a community or standalone groups): suspensions and expulsions, member reports, a spam and raid shield, and etiquette rules.",
+        "useCases": [
+          "Suspend a member for a number of days: they are removed from every group here and added back when it ends.",
+          "Expel a member: they are removed from every group here and kept out.",
+          "Take member reports and let admins act on them privately.",
+          "Remove obvious spam, lock a group during a raid, and warn about etiquette rules."
+        ],
+        "prerequisites": [
+          "enabled=true in the target scope.",
+          "Groups must be in MANAGE mode, with the bot as admin, for removals, deletions and locks.",
+          "WABP core API 0.3.24 or later, for member standings."
+        ],
+        "limitations": [
+          "Only admins of the authority groups may moderate; the bot by itself only expels obvious spam from members who joined recently.",
+          "What a suspension or expulsion means for other host features (for example chat history) is decided by the host, not this plugin.",
+          "dryRun=true (the default) only records decisions in the audit log."
+        ],
+        "workflows": [
+          {
+            "intent": "community_rules",
+            "description": "Show the published rules for the current scope.",
+            "commands": [
+              "/rules"
+            ]
+          },
+          {
+            "intent": "moderation_case",
+            "description": "Suspend, expel, lift or extend.",
+            "commands": [
+              "/admin suspend",
+              "/admin expel",
+              "/admin lift",
+              "/admin extend"
+            ]
+          },
+          {
+            "intent": "moderation_report",
+            "description": "Report a message, or act on a report.",
+            "commands": [
+              "/report",
+              "/admin resolve"
+            ]
+          },
+          {
+            "intent": "moderation_status",
+            "description": "Show settings, cases and warnings.",
+            "commands": [
+              "/admin status",
+              "/admin cases",
+              "/admin warnings"
+            ]
+          }
+        ]
+      },
+      "help": {
+        "featureId": "community-admin",
+        "titleKey": "official.admin-assistant.help.feature.title",
+        "summaryKey": "official.admin-assistant.help.feature.summaryNeutral",
+        "order": 80,
+        "aliases": [
+          "Administração da comunidade",
+          "Assistente de Administração",
+          "Community Administration Assistant",
+          "Community Administration Manager",
+          "moderation",
+          "moderação",
+          "suspend",
+          "expel",
+          "report",
+          "denunciar"
+        ],
+        "topics": [
+          {
+            "topicId": "group-rules",
+            "titleKey": "official.admin-assistant.rules.title",
+            "summaryKey": "official.admin-assistant.rules.help",
+            "order": 10,
+            "commands": [
+              "/rules"
+            ],
+            "exampleKeys": [
+              "official.admin-assistant.rules.example"
+            ],
+            "keywords": [
+              "rules",
+              "regras"
+            ],
+            "availability": {
+              "invocation": "either",
+              "requiresCurrentManagedGroupMembership": true,
+              "currentManagedGroupMembershipMode": "effective_scope"
+            }
+          },
+          {
+            "topicId": "messages",
+            "titleKey": "official.admin-assistant.actions.help.topic.messages.title",
+            "summaryKey": "official.admin-assistant.actions.help.topic.messages.summary",
+            "order": 10,
+            "commands": [
+              "/admin lock",
+              "/admin unlock",
+              "/admin delete",
+              "/admin pin",
+              "/admin unpin",
+              "/admin send",
+              "/admin send-media",
+              "/admin send-document"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.actions.help.topic.messages.instruction"
+            ],
+            "keywords": [
+              "message",
+              "send",
+              "delete",
+              "pin",
+              "lock"
+            ]
+          },
+          {
+            "topicId": "members",
+            "titleKey": "official.admin-assistant.actions.help.topic.members.title",
+            "summaryKey": "official.admin-assistant.actions.help.topic.members.summary",
+            "order": 20,
+            "commands": [
+              "/admin approve",
+              "/admin reject",
+              "/admin add",
+              "/admin add-history",
+              "/admin send-history",
+              "/admin remove",
+              "/admin promote",
+              "/admin demote",
+              "/admin member-add",
+              "/admin join-approval"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.actions.help.topic.members.instruction"
+            ],
+            "keywords": [
+              "member",
+              "participant",
+              "approve",
+              "remove",
+              "admin"
+            ]
+          },
+          {
+            "topicId": "settings",
+            "titleKey": "official.admin-assistant.actions.help.topic.settings.title",
+            "summaryKey": "official.admin-assistant.actions.help.topic.settings.summary",
+            "order": 30,
+            "commands": [
+              "/admin status",
+              "/admin title",
+              "/admin description",
+              "/admin picture",
+              "/admin picture-clear",
+              "/admin info-lock",
+              "/admin info-unlock",
+              "/admin disappearing",
+              "/admin report-to-admin",
+              "/admin history-share"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.actions.help.topic.settings.instruction"
+            ],
+            "keywords": [
+              "settings",
+              "profile",
+              "subject",
+              "description",
+              "privacy"
+            ]
+          },
+          {
+            "topicId": "invites",
+            "titleKey": "official.admin-assistant.actions.help.topic.invites.title",
+            "summaryKey": "official.admin-assistant.actions.help.topic.invites.summary",
+            "order": 40,
+            "commands": [
+              "/admin invite-link",
+              "/admin revoke-invite"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.actions.help.topic.invites.instruction"
+            ],
+            "keywords": [
+              "invite",
+              "link",
+              "revoke"
+            ]
+          },
+          {
+            "topicId": "communities",
+            "titleKey": "official.admin-assistant.actions.help.topic.communities.title",
+            "summaryKey": "official.admin-assistant.actions.help.topic.communities.summary",
+            "order": 50,
+            "commands": [
+              "/admin unlink-community",
+              "/admin create-community",
+              "/admin subgroup",
+              "/admin community-group-create",
+              "/admin community-member-add",
+              "/admin dismantle-community"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.actions.help.topic.communities.instruction"
+            ],
+            "keywords": [
+              "community",
+              "child group",
+              "unlink",
+              "create"
+            ]
+          },
+          {
+            "topicId": "lifecycle",
+            "titleKey": "official.admin-assistant.actions.help.topic.lifecycle.title",
+            "summaryKey": "official.admin-assistant.actions.help.topic.lifecycle.summary",
+            "order": 60,
+            "commands": [
+              "/admin leave",
+              "/admin create-group",
+              "/admin delete-chat",
+              "/admin dismantle-group"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.actions.help.topic.lifecycle.instruction"
+            ],
+            "keywords": [
+              "group",
+              "create",
+              "leave",
+              "delete",
+              "dismantle"
+            ]
+          },
+          {
+            "topicId": "create-subgroup",
+            "titleKey": "official.admin-assistant.subgroups.help.create.title",
+            "summaryKey": "official.admin-assistant.subgroups.help.create.summary",
+            "order": 10,
+            "commands": [
+              "/group create"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.subgroups.help.create.instruction"
+            ],
+            "exampleKeys": [
+              "official.admin-assistant.subgroups.help.create.example"
+            ],
+            "keywords": [
+              "create",
+              "child group",
+              "members"
+            ],
+            "availability": {
+              "invocation": "group_only",
+              "requiredAccessPlane": "group_member"
+            }
+          },
+          {
+            "topicId": "edit-subgroup",
+            "titleKey": "official.admin-assistant.subgroups.help.edit.title",
+            "summaryKey": "official.admin-assistant.subgroups.help.edit.summary",
+            "order": 20,
+            "commands": [
+              "/admin title",
+              "/admin description"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.subgroups.help.edit.instruction"
+            ],
+            "exampleKeys": [
+              "official.admin-assistant.subgroups.help.title.example"
+            ],
+            "keywords": [
+              "title",
+              "description",
+              "rename"
+            ],
+            "availability": {
+              "invocation": "group_only",
+              "requiredAccessPlane": "group_member"
+            }
+          },
+          {
+            "topicId": "pin-messages",
+            "titleKey": "official.admin-assistant.subgroups.help.pin.title",
+            "summaryKey": "official.admin-assistant.subgroups.help.pin.summary",
+            "order": 30,
+            "commands": [
+              "/admin pin",
+              "/admin unpin"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.subgroups.help.pin.instruction"
+            ],
+            "exampleKeys": [
+              "official.admin-assistant.subgroups.help.pin.example"
+            ],
+            "keywords": [
+              "pin",
+              "unpin",
+              "message"
+            ],
+            "availability": {
+              "invocation": "group_only",
+              "requiredAccessPlane": "group_member"
+            }
+          },
+          {
+            "topicId": "moderate-members",
+            "titleKey": "official.admin-assistant.help.moderate.title",
+            "summaryKey": "official.admin-assistant.help.moderate.summary",
+            "order": 10,
+            "commands": [
+              "/admin status",
+              "/admin suspend",
+              "/admin expel",
+              "/admin lift",
+              "/admin extend",
+              "/admin cases",
+              "/admin warn",
+              "/admin pardon",
+              "/admin warnings",
+              "/admin lock",
+              "/admin unlock",
+              "/admin test",
+              "/admin resolve"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.help.moderate.instruction"
+            ],
+            "exampleKeys": [
+              "official.admin-assistant.help.moderate.example"
+            ],
+            "keywords": [
+              "suspend",
+              "expel",
+              "ban",
+              "kick",
+              "warn",
+              "lift",
+              "lock"
+            ],
+            "availability": {
+              "invocation": "either",
+              "permission": "plugin.admin-assistant.moderate"
+            }
+          },
+          {
+            "topicId": "report-message",
+            "titleKey": "official.admin-assistant.help.report.title",
+            "summaryKey": "official.admin-assistant.help.report.summaryModerators",
+            "order": 20,
+            "commands": [
+              "/report"
+            ],
+            "instructionKeys": [
+              "official.admin-assistant.help.report.instructionModerators"
+            ],
+            "exampleKeys": [
+              "official.admin-assistant.help.report.example"
+            ],
+            "keywords": [
+              "report",
+              "spam",
+              "abuse",
+              "denunciar"
+            ],
+            "availability": {
+              "invocation": "group_only",
+              "requiresCurrentManagedGroupMembership": true
+            }
+          }
+        ]
+      },
+      "memberSubscriptions": [],
+      "operationCatalogVersion": 1,
+      "operationPermissions": [
+        {
+          "id": "official.admin-assistant.moderate",
+          "action": "plugin.admin-assistant.moderate",
+          "title": "Moderate members",
+          "description": "Apply and manage moderation decisions.",
+          "titleKey": "official.admin-assistant.actions.help.topic.messages.title",
+          "descriptionKey": "official.admin-assistant.actions.help.topic.messages.summary",
+          "defaultAccess": "explicit"
+        },
+        {
+          "id": "official.admin-assistant.read-group",
+          "action": "plugin.admin-assistant.group-info",
+          "title": "Read group administration information",
+          "description": "Inspect group administration and membership details.",
+          "titleKey": "official.admin-assistant.actions.help.topic.members.title",
+          "descriptionKey": "official.admin-assistant.actions.help.topic.members.summary",
+          "defaultAccess": "explicit"
+        },
+        {
+          "id": "official.admin-assistant.edit-settings",
+          "action": "plugin.admin-assistant.group-settings",
+          "title": "Change group settings",
+          "description": "Change group information, access and retention settings.",
+          "titleKey": "official.admin-assistant.actions.help.topic.settings.title",
+          "descriptionKey": "official.admin-assistant.actions.help.topic.settings.summary",
+          "defaultAccess": "explicit"
+        },
+        {
+          "id": "official.admin-assistant.change-structure",
+          "action": "plugin.admin-assistant.structure",
+          "title": "Manage group structure",
+          "description": "Create, link and administer groups and communities.",
+          "titleKey": "official.admin-assistant.actions.help.topic.communities.title",
+          "descriptionKey": "official.admin-assistant.actions.help.topic.communities.summary",
+          "defaultAccess": "explicit"
+        },
+        {
+          "id": "official.admin-assistant.send",
+          "action": "plugin.admin-assistant.send",
+          "title": "Send messages as the bot",
+          "description": "Send authorized messages and attachments through the bot.",
+          "titleKey": "official.admin-assistant.actions.help.topic.messages.title",
+          "descriptionKey": "official.admin-assistant.actions.help.topic.messages.summary",
+          "defaultAccess": "explicit"
+        }
+      ],
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-admin-assistant/releases/download/v1.7.2/official.admin-assistant-1.7.2.tgz"
+      },
+      "checksumSha256": "9df5f3f79aaa9b13c76fedba3ce389d2fde8537d7893a0fd53f3f54a00245d68"
     }
   ]
 }
