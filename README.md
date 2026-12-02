@@ -95,4 +95,4 @@ preserved when retiring the old signing metadata.
 
 ### Plugin language sources
 
-Publish the source-language text in the runtime manifest’s `defaultMessages`. WABP distributes target wording in its language packs. During release validation, pass a JSON projection of `pluginId`, `messageNamespace`, `descriptionKey` and `defaultMessages` from the built package to `npm run check:language-source -- source.json`. The validator also accepts standard input. Empty optional template lines are supported.
+Publish the source-language text in the runtime manifest’s `defaultMessages`. WABP distributes target wording in its language packs. During release validation, pass a JSON projection of `pluginId`, `messageNamespace`, `descriptionKey`, `defaultMessages` and the package’s `operatorConsole.controls` declarations from the built package to `npm run check:language-source -- source.json`. The validator also accepts standard input. The SDK parser checks conditional syntax and verifies the variables used by each declared message. Empty optional template lines are supported.

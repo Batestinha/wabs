@@ -15,6 +15,7 @@
     "node": ">=20.0.0"
   },
   "devDependencies": {
+    "@wabs/plugin-sdk": "file:vendor/wabs-plugin-sdk-0.3.67-29bbccb78355.tgz",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1"
   }
