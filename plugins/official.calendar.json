@@ -365,6 +365,124 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-calendar/releases/download/v1.2.2/official.calendar-1.2.2.tgz"
       },
       "checksumSha256": "357ed54d0321357e57c454669841cd96a1dde69e35c6fa4d95e09124283cba39"
+    },
+    {
+      "version": "1.2.3",
+      "coreApiRange": "^0.3.34",
+      "commands": [],
+      "workspaceCapabilities": [
+        {
+          "capabilityId": "calendar.feed.replace.v1",
+          "enabledSetting": "publishCalendar"
+        },
+        {
+          "capabilityId": "calendar.subscription.status.v1",
+          "enabledSetting": "publishCalendar"
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "official.workspace-calendar.projection.v1",
+          "methods": [
+            {
+              "name": "replace",
+              "access": "mutation",
+              "timeoutMs": 30000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.calendar.subscriptions.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read"
+            }
+          ]
+        }
+      ],
+      "dependencies": [
+        {
+          "pluginId": "official.integration-manager",
+          "versionRange": "^1.3.0"
+        }
+      ],
+      "integrations": [
+        {
+          "pluginId": "official.event-manager",
+          "versionRange": ">=0.32.0",
+          "description": "Receives event schedules for publication to the connected workspace’s calendar."
+        }
+      ],
+      "requiredPermissions": [],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [],
+      "backgroundJobs": [],
+      "cancellation": {
+        "workflows": []
+      },
+      "operatorConsole": {
+        "controls": [
+          {
+            "path": "publishCalendar",
+            "id": "plugin.official.calendar.publishCalendar",
+            "label": "Publish calendar",
+            "description": "Let Event Manager publish this scope’s events to the connected workspace’s calendar. Publish to Calendar must also be on in Event Manager.",
+            "section": "Calendar",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Let Event Manager publish this scope’s events to the connected workspace’s calendar. Publish to Calendar must also be on in Event Manager."
+            },
+            "dangerous": false,
+            "sensitivity": {
+              "sensitive": false,
+              "redact": "none"
+            },
+            "relatedCommandIds": [],
+            "relatedActionIds": []
+          }
+        ],
+        "pages": [],
+        "internalConfigPaths": [],
+        "configPaths": [
+          "publishCalendar"
+        ]
+      },
+      "help": {
+        "featureId": "workspace-calendar",
+        "titleKey": "official.calendar.title",
+        "summaryKey": "official.calendar.description",
+        "topics": [
+          {
+            "topicId": "workspace-calendar",
+            "titleKey": "official.calendar.title",
+            "summaryKey": "official.calendar.description",
+            "commands": [],
+            "instructionKeys": [
+              "official.calendar.description"
+            ]
+          }
+        ]
+      },
+      "memberSubscriptions": [
+        {
+          "id": "calendar",
+          "kind": "external",
+          "scope": "community",
+          "serviceId": "official.calendar.subscriptions.v1",
+          "labelKey": "official.calendar.subscription.title"
+        }
+      ],
+      "operationCatalogVersion": 1,
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-calendar/releases/download/v1.2.3/official.calendar-1.2.3.tgz"
+      },
+      "checksumSha256": "77f2910beb7fd2591792c4b60c82c3e5836dab2daea3c882426d9df9611370c8"
     }
   ],
   "name": "Calendar",
