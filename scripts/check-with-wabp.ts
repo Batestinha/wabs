@@ -1,4 +1,4 @@
-// Parses the built index.json with WABP's own registry schema, which is what every WABP
+// Parses the built index.json with WABP's own index schema, which is what every WABP
 // installation does before any plugin install or update. One refused version refuses the whole
 // index, so CI must never publish an index WABP rejects.
 //   (cd wabp && npx tsx ../scripts/check-with-wabp.ts ../index.json)

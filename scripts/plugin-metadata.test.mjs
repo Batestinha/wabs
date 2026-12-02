@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdir, readFile } from 'node:fs/promises';
 import { validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
-import { validateRegistryEntry } from './registry-schema.mjs';
+import { validateEntrySchema } from './entry-schema.mjs';
 
 test('member subscriptions require explicit declarations on new releases and owned matching handlers', () => {
   const plugin = 'example.garden';
@@ -31,7 +31,7 @@ test('accepts every published version without rewriting its metadata', async () 
   for (const name of await readdir(new URL('../plugins/', import.meta.url))) {
     if (!name.endsWith('.json')) continue;
     const plugin = JSON.parse(await readFile(new URL(`../plugins/${name}`, import.meta.url), 'utf8'));
-    validateRegistryEntry(plugin, name);
+    validateEntrySchema(plugin, name);
     for (const version of plugin.versions) {
       const before = JSON.stringify(version);
       validateVersionMetadata(plugin.pluginId, version);
@@ -80,7 +80,7 @@ test('accepts scoped roles and requires unique keys and declared, plugin-owned p
   const entry = JSON.parse(await readFile(new URL('../plugins/official.weather.json', import.meta.url), 'utf8'));
   const role = { key: 'forecaster', labelKey: 'role.title', descriptionKey: 'role.description', permissions: ['plugin.weather.publish'] };
   const version = { ...entry.versions[0], requiredPermissions: [...role.permissions], roles: [role] };
-  const validateShape = roles => validateRegistryEntry({ ...entry, versions: [{ ...version, roles }] });
+  const validateShape = roles => validateEntrySchema({ ...entry, versions: [{ ...version, roles }] });
   assert.doesNotThrow(() => validateShape([role]));
   assert.throws(() => validateShape([{ ...role, permissions: [...role.permissions, ...role.permissions] }]));
   assert.throws(() => validateShape([{ ...role, descriptionKey: ' ' }]));

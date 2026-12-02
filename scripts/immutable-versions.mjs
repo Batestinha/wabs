@@ -5,7 +5,7 @@ function canonical(value) {
   return value;
 }
 
-// Retiring signing changes catalog metadata, never published package bytes or contracts.
+// Retiring signing changes WABS metadata, never published package bytes or contracts.
 // Normalize old entries only for comparison with their checksum-based archive form.
 function packageContract(version) {
   const { signature: retiredSignature, ...contract } = version;
@@ -19,7 +19,7 @@ function packageContract(version) {
 // bytes (withdrawals.json, see scripts/withdrawals.mjs); a plugin may leave only when every one of
 // its published versions is withdrawn.
 export function assertPublishedVersionsUnchanged(previous, next, withdrawals = { withdrawals: [] }) {
-  if (!previous || previous.schemaVersion !== 1 || !Array.isArray(previous.plugins)) throw new Error('Invalid previous registry index');
+  if (!previous || previous.schemaVersion !== 1 || !Array.isArray(previous.plugins)) throw new Error('Invalid previous WABS index');
   const byId = new Map(next.plugins.map(plugin => [plugin.pluginId, plugin]));
   for (const plugin of previous.plugins) {
     const replacement = byId.get(plugin.pluginId);

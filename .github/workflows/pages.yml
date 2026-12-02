@@ -1,4 +1,4 @@
-name: Publish Registry
+name: Publish WABS
 
 on:
   push:

@@ -4,7 +4,7 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { assertPublishedVersionsUnchanged } from './immutable-versions.mjs';
 import { validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
-import { validateRegistryEntry } from './registry-schema.mjs';
+import { validateEntrySchema } from './entry-schema.mjs';
 import { assertNoWithdrawnVersionListed, assertWithdrawalsAppendOnly, validateWithdrawals } from './withdrawals.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -12,7 +12,7 @@ const pluginsDir = path.join(root, 'plugins');
 const indexPath = path.join(root, 'index.json');
 const withdrawalsPath = path.join(root, 'withdrawals.json');
 const checkOnly = process.argv.includes('--check');
-const registryName = process.env.REGISTRY_NAME || 'WABS Official Plugin Registry';
+const registryName = 'WABS';
 
 const pluginIdPattern = /^[a-z0-9][a-z0-9._-]*[a-z0-9]$/;
 const semverPattern = /^[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$/;
@@ -34,7 +34,7 @@ const plugins = await loadPluginEntries();
 const listed = new Map(plugins.map(entry => [entry.pluginId, entry]));
 for (const entry of plugins) {
   if (entry.supersededBy && (!listed.has(entry.supersededBy) || listed.get(entry.supersededBy).supersededBy)) {
-    throw new Error(`${entry.pluginId} must name a current replacement in this registry`);
+    throw new Error(`${entry.pluginId} must name a current replacement in WABS`);
   }
 }
 const withdrawals = validateWithdrawals(JSON.parse(await readFile(withdrawalsPath, 'utf8')));
@@ -48,7 +48,7 @@ if (previousWithdrawalsFlag !== -1) {
   assertWithdrawalsAppendOnly(previousText.trim() ? validateWithdrawals(JSON.parse(previousText), previousPath) : { withdrawals: [] }, withdrawals);
 }
 if (previousIndex !== undefined) assertPublishedVersionsUnchanged(previousIndex, { plugins }, withdrawals);
-const generatedAt = process.env.REGISTRY_GENERATED_AT || existingIndex?.generatedAt || new Date().toISOString();
+const generatedAt = process.env.WABS_GENERATED_AT || existingIndex?.generatedAt || new Date().toISOString();
 const index = {
   schemaVersion: 1,
   registryName,
@@ -62,7 +62,7 @@ if (checkOnly) {
   if (existing !== output) {
     throw new Error('index.json is stale. Run npm run build and commit the result.');
   }
-  console.log(`Registry is valid: ${plugins.length} plugin(s).`);
+  console.log(`WABS is valid: ${plugins.length} plugin(s).`);
 } else {
   await writeFile(indexPath, output, 'utf8');
   console.log(`Wrote index.json with ${plugins.length} plugin(s).`);
@@ -98,7 +98,7 @@ async function loadPluginEntries() {
 }
 
 function validatePluginEntry(entry, file) {
-  validateRegistryEntry(entry, file);
+  validateEntrySchema(entry, file);
   const prefix = `${file}:`;
   requireString(entry.pluginId, `${prefix} pluginId`);
   if (!pluginIdPattern.test(entry.pluginId)) {

@@ -60,7 +60,7 @@ export function validateMemberSubscriptions(pluginId, version, { required = fals
   }
 }
 
-/** Validate metadata which can cause host actions before publishing the catalog. */
+/** Validate metadata which can cause host actions before publishing WABS. */
 export function validateVersionMetadata(pluginId, version) {
   if (version.operationCatalogVersion === 1) {
     const commands = (version.commands ?? []).map(command => command.trim().toLowerCase());

@@ -1,4 +1,4 @@
-name: Validate Registry
+name: Validate WABS
 
 on:
   pull_request:
@@ -31,7 +31,7 @@ jobs:
           ref: main
           path: wabp
           persist-credentials: false
-      - name: Parse the index with WABP's registry schema
+      - name: Parse the index with WABP's index schema
         working-directory: wabp
         run: |
           npm ci --ignore-scripts --no-audit --no-fund

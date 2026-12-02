@@ -1,8 +1,8 @@
 {
-  "name": "wabs-official-plugin-registry",
+  "name": "wabs",
   "version": "0.1.0",
   "private": true,
-  "description": "Official static plugin registry for WhatsApp Bot Platform.",
+  "description": "WABS (WhatsApp Bot Store): plugins for WhatsApp Bot Platform.",
   "license": "MIT",
   "type": "module",
   "scripts": {

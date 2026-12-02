@@ -1,21 +1,21 @@
-# WABS Official Plugin Registry
+# WABS
 
-This repository publishes the official plugin registry for the WhatsApp Bot Platform.
+WABS (WhatsApp Bot Store) is where plugins for the WhatsApp Bot Platform (WABP) are published. This repository holds it.
 
-Registry URL:
+WABS URL:
 
 ```text
 https://batestinha.github.io/wabs/index.json
 ```
 
-The registry is static metadata. It cannot install, trust, enable, configure, or update a bot remotely. Bot owners select plugins in their own operator console. An owner-authorized update controller may advance installed versions only through validated immutable releases. Registry metadata alone never grants installation, trust or deployment authority.
+WABS is static metadata. It cannot install, trust, enable, configure, or update a bot remotely. Bot owners select plugins in their own operator console. An owner-authorized update controller may advance installed versions only through validated immutable releases. WABS metadata alone never grants installation, trust or deployment authority.
 
 ## Repository Layout
 
-- `plugins/`: one plugin registry entry per file.
-- `schemas/`: JSON Schema documents for plugin entries and the generated registry index.
+- `plugins/`: one plugin entry per file.
+- `schemas/`: JSON Schema documents for plugin entries and the generated index.
 - `scripts/build-index.mjs`: validates plugin entries and writes `index.json`.
-- `index.json`: generated registry index served by GitHub Pages.
+- `index.json`: generated index served by GitHub Pages.
 - `withdrawals.json`: approved withdrawals of published versions (append-only; see below).
 - `.github/workflows/validate.yml`: validates pull requests.
 - `.github/workflows/pages.yml`: publishes `index.json` and supporting docs to GitHub Pages.
@@ -24,7 +24,7 @@ The registry is static metadata. It cannot install, trust, enable, configure, or
 
 1. Package your plugin with a valid `wa-plugin.json` (`"schemaVersion": 2`), which declares the plugin's title (`name`) and `author`. WABP refuses packages that don't.
 2. Publish a release asset, usually a `.tgz` archive.
-3. Add `plugins/<pluginId>.json` using the schema in `schemas/registry-entry.schema.json`. Copy `name` and `author` exactly from the newest package's `wa-plugin.json`.
+3. Add `plugins/<pluginId>.json` using the schema in `schemas/plugin-entry.schema.json`. Copy `name` and `author` exactly from the newest package's `wa-plugin.json`.
 4. Run:
 
 ```bash
@@ -33,13 +33,13 @@ npm run build
 npm run check
 ```
 
-5. Open a pull request. CI also parses the built `index.json` with WABP's own registry schema (`scripts/check-with-wabp.ts`): WABP refuses the whole index over one invalid version, so every install and update would fail.
+5. Open a pull request. CI also parses the built `index.json` with WABP's own index schema (`scripts/check-with-wabp.ts`): WABP refuses the whole index over one invalid version, so every install and update would fail.
 
 See [docs/submitting-plugins.md](docs/submitting-plugins.md) for review requirements.
 
 ## Withdraw A Published Version
 
-Published versions never change. Fix a mistake by publishing a new version. Withdraw a version only when it must not be offered at all: it can't be installed, it breaks the registry, or it's unsafe.
+Published versions never change. Fix a mistake by publishing a new version. Withdraw a version only when it must not be offered at all: it can't be installed, it breaks WABS, or it's unsafe.
 
 1. Publish the replacement version first, when there is one.
 2. In one pull request:
@@ -89,6 +89,6 @@ Published versions are immutable. Release validation compares the candidate inde
 Packages are ordinary HTTPS archives with a required SHA-256 checksum. Publishing,
 installation, and runtime loading do not use signing keys or signatures. Publish
 the exact CI-built archive as an immutable release asset, include its SHA-256 in
-the registry entry, and run `npm test`, `npm run build`, and the previous-index
+the WABS entry, and run `npm test`, `npm run build`, and the previous-index
 immutability check. Existing archive URLs, checksums, and plugin contracts are
 preserved when retiring the old signing metadata.
