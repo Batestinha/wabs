@@ -24,7 +24,7 @@
   "supportUrl": "https://github.com/Batestinha/wabp-plugin-community-governance/issues",
   "license": "MIT",
   "privacyNotes": "Reads the settings and the admins of the community’s groups through WABP. It writes nothing to WhatsApp itself: Admin Assistant carries the policy out. It requires no external HTTP provider.",
-  "repository": "https://github.com/Batestinha/wabp-plugin-community-governance",
+  "repository": "https://github.com/Batestinha/wabp-plugin-community-governor",
   "versions": [
     {
       "version": "0.1.0",
@@ -230,5 +230,6 @@
       },
       "checksumSha256": "7113c13415ce54d55e39efafeda3afb43d687e7cc98b724f40bf55765bda2676"
     }
-  ]
+  ],
+  "supersededBy": "official.community-governor"
 }
