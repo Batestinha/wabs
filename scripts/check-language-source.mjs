@@ -1,13 +1,16 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { validatePluginAiTasks } from '@wabs/plugin-sdk/ai';
 import { valueTemplateReferences } from '@wabs/plugin-sdk/templates';
 
 /** Accept a publisher's manifest data without loading any plugin code. */
-export function checkLanguageSource({ pluginId, messageNamespace, descriptionKey, defaultMessages, operatorConsole }) {
+export function checkLanguageSource({ pluginId, messageNamespace, descriptionKey, defaultMessages, operatorConsole, aiTasks }) {
   assert.match(pluginId, /^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)*$/u);
   assert.ok(messageNamespace === pluginId || messageNamespace.startsWith(pluginId + '.'), 'The plugin must own its namespace');
   assert.ok(defaultMessages && typeof defaultMessages === 'object' && !Array.isArray(defaultMessages), 'Supply manifest.defaultMessages');
+  validatePluginAiTasks(aiTasks, messageNamespace);
+  for (const task of aiTasks ?? []) assert.ok(defaultMessages[task.descriptionKey]?.trim(), 'Missing AI task description: ' + task.descriptionKey);
   const contracts = new Map();
   for (const control of operatorConsole?.controls ?? []) {
     for (const definition of control.ui?.textDefinitions ?? []) {

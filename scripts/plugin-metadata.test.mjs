@@ -19,6 +19,14 @@ test('member subscriptions require explicit declarations on new releases and own
   }
 });
 
+test('AI task IDs are unique per plugin and descriptions belong to its message namespace', () => {
+  const pluginId = 'example.garden';
+  const task = { id: 'summarize', operation: 'text', requirement: 'optional', tier: 'balanced', descriptionKey: 'example.garden.summary' };
+  validateVersionMetadata(pluginId, { aiTasks: [task] });
+  assert.throws(() => validateVersionMetadata(pluginId, { aiTasks: [task, task] }), /unique/);
+  assert.throws(() => validateVersionMetadata(pluginId, { aiTasks: [{ ...task, descriptionKey: 'other.plugin.summary' }] }), /belong/);
+});
+
 function fixture() {
   return { consoleOperations: [{ operationId: 'fixture.garden.prepare', access: 'mutation', authorization: 'operator', description: 'Prepare garden' }],
     externalActions: [{ actionId: 'fixture.garden.refresh', access: 'mutation', scope: 'account' }],

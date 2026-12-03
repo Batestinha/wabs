@@ -6,6 +6,9 @@ test('a source-only release can include an intentionally empty template slot', (
   const manifest = { pluginId: 'official.example', messageNamespace: 'official.example',
     descriptionKey: 'official.example.description', defaultMessages: { 'official.example.description': 'Example', 'official.example.hint': '' } };
   assert.equal(checkLanguageSource(manifest), 2);
+  const task = { id: 'summarize', descriptionKey: manifest.descriptionKey, operation: 'text', requirement: 'optional', tier: 'fast' };
+  assert.equal(checkLanguageSource({ ...manifest, aiTasks: [task] }), 2);
+  assert.throws(() => checkLanguageSource({ ...manifest, aiTasks: [{ ...task, descriptionKey: 'official.example.missing' }] }), /Missing AI task description/);
   assert.throws(() => checkLanguageSource({ ...manifest, messageNamespace: 'foreign.plugin' }));
   assert.throws(() => checkLanguageSource({ ...manifest, defaultMessages: { ...manifest.defaultMessages, 'foreign.key': 'x' } }));
 });
