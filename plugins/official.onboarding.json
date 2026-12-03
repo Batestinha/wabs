@@ -49183,6 +49183,1629 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-onboarding/releases/download/v0.13.0/official.onboarding-0.13.0.tgz"
       },
       "checksumSha256": "a56ef150c70633b94ae5b85e6451d0c30eb5438437409a44f9d14c52113958c1"
+    },
+    {
+      "version": "0.14.0",
+      "coreApiRange": "^0.3.59",
+      "commands": [
+        "/onboarding preview",
+        "/onboarding status",
+        "/onboarding resend",
+        "/onboarding catch-up"
+      ],
+      "eventSubscriptions": [
+        "participant.change",
+        "plugin.job",
+        "group.scope.covered"
+      ],
+      "requiredPermissions": [
+        "plugin.onboarding.manage"
+      ],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [
+        "group.lockMessages",
+        "group.unlockMessages",
+        "group.setPicture",
+        "group.promoteParticipant",
+        "group.setSubject",
+        "group.setMembershipApprovalMode",
+        "group.approveMembershipRequest",
+        "group.rejectMembershipRequest",
+        "group.removeParticipant",
+        "group.setDescription",
+        "group.revokeInvite"
+      ],
+      "backgroundJobs": [
+        "catch-up.batch",
+        "updates.batch",
+        "scope.configuration.changed",
+        "scope.help.changed",
+        "gate.leave-welcome",
+        "gate.expire",
+        "gate.recheck",
+        "group.picture-again",
+        "late-welcome.deadline"
+      ],
+      "dependencies": [],
+      "integrations": [
+        {
+          "pluginId": "official.admin-assistant",
+          "versionRange": ">=1.5.4",
+          "description": "Communicates the published group rules in welcomes, keeps suspended and expelled members out of the counts and, with the welcome gate, out of the groups, requires join approval where it says so, and creates a community’s welcome group."
+        },
+        {
+          "pluginId": "official.community-governor",
+          "versionRange": ">=0.1.0",
+          "description": "Makes the welcome gate possible: the gate works only in a community whose policy is kept, and that policy closes the other ways in. Without it newcomers are welcomed privately."
+        },
+        {
+          "pluginId": "official.bot-news",
+          "versionRange": ">=0.1.0",
+          "description": "Names the community’s updates group: the late welcome links it, the line for newcomers stays out of its description, and it is never offered as the welcome group."
+        },
+        {
+          "pluginId": "official.archive-courier",
+          "versionRange": ">=0.11.0",
+          "description": "Reads which group is the welcome group, so newcomers get its history only where it is enabled."
+        }
+      ],
+      "dataVersion": "2",
+      "consoleOperations": [
+        {
+          "operationId": "official.onboarding.membersState",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show onboarding status, the late welcome and the members of a scope"
+        },
+        {
+          "operationId": "official.onboarding.editMembers",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Post the late welcome in the announcement group, or resend the welcome to one member"
+        },
+        {
+          "operationId": "official.onboarding.consoleView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show everything onboarding has for this scope: members, the late welcome and the welcome gate"
+        },
+        {
+          "operationId": "official.onboarding.overviewView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show the onboarding overview: counts, and where the late welcome and the welcome gate stand"
+        },
+        {
+          "operationId": "official.onboarding.membersView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show who had the welcome, with a resend for each member"
+        },
+        {
+          "operationId": "official.onboarding.lateWelcomeView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show the one-time late welcome: who never had the welcome, and the exact post"
+        },
+        {
+          "operationId": "official.onboarding.gateView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show the welcome gate: its welcome group and who is waiting"
+        },
+        {
+          "operationId": "official.onboarding.updatesGroup",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Create or adopt, finish or rename the welcome gate’s welcome group"
+        },
+        {
+          "operationId": "official.onboarding.gate",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Let a waiting newcomer in or refuse them"
+        }
+      ],
+      "externalActions": [
+        {
+          "actionId": "official.onboarding.membersState",
+          "access": "read",
+          "description": "Show onboarding status, the late welcome and the members of a scope",
+          "scope": "scope",
+          "timeoutMs": 120000
+        },
+        {
+          "actionId": "official.onboarding.editMembers",
+          "access": "mutation",
+          "description": "Post the late welcome in the announcement group, or resend the welcome to one member",
+          "scope": "scope",
+          "timeoutMs": 120000
+        },
+        {
+          "actionId": "official.onboarding.consoleView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Show everything onboarding has for this scope: members, the late welcome and the welcome gate"
+        },
+        {
+          "actionId": "official.onboarding.overviewView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Show the onboarding overview: counts, and where the late welcome and the welcome gate stand"
+        },
+        {
+          "actionId": "official.onboarding.membersView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Show who had the welcome, with a resend for each member"
+        },
+        {
+          "actionId": "official.onboarding.lateWelcomeView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Show the one-time late welcome: who never had the welcome, and the exact post"
+        },
+        {
+          "actionId": "official.onboarding.gateView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 60000,
+          "description": "Show the welcome gate: its welcome group and who is waiting"
+        },
+        {
+          "actionId": "official.onboarding.updatesGroup",
+          "access": "mutation",
+          "scope": "scope",
+          "timeoutMs": 300000,
+          "description": "Create or adopt, finish or rename the welcome gate’s welcome group"
+        },
+        {
+          "actionId": "official.onboarding.gate",
+          "access": "mutation",
+          "scope": "scope",
+          "timeoutMs": 120000,
+          "description": "Let a waiting newcomer in or refuse them"
+        }
+      ],
+      "cancellation": {
+        "workflows": []
+      },
+      "databases": [
+        {
+          "name": "onboarding",
+          "engine": "sqlite",
+          "scope": "account",
+          "migrations": "migrations/onboarding"
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "official.onboarding.managed-groups.v1",
+          "description": "The community's groups Onboarding manages: its welcome group and the updates group on record.",
+          "methods": [
+            {
+              "name": "get",
+              "access": "read",
+              "description": "The scope's ready welcome group and updates group (chat ids), each null when there is none."
+            }
+          ]
+        },
+        {
+          "serviceId": "official.onboarding.news-handover.v1",
+          "description": "The bot news on record in this plugin, for Bot News to read.",
+          "methods": [
+            {
+              "name": "export",
+              "access": "read",
+              "availability": "installed",
+              "description": "The scope's updates group, published editions and draft on record, and their settings."
+            }
+          ]
+        },
+        {
+          "serviceId": "official.onboarding.join-gate.v1",
+          "description": "Whether the welcome gate decides on the join requests of a group.",
+          "methods": [
+            {
+              "name": "decides",
+              "access": "read",
+              "description": "True while the welcome gate is at work."
+            },
+            {
+              "name": "wanted",
+              "access": "read",
+              "description": "Whether the welcome gate is switched on with a ready welcome group, and which group that is."
+            }
+          ]
+        }
+      ],
+      "operatorConsole": {
+        "configPaths": [
+          "enabled",
+          "exemptGroupChatIds",
+          "welcome.text",
+          "guide.enabled",
+          "guide.maxEntries",
+          "guide.includeFamilies",
+          "guide.excludeFamilies",
+          "invitation.enabled",
+          "invitation.text",
+          "invitation.skipLinked",
+          "announcements.groupWid",
+          "catchUp.intro",
+          "catchUp.inviteDays",
+          "catchUp.batchSize",
+          "catchUp.intervalMinutes",
+          "catchUp.sendFrom",
+          "catchUp.sendUntil",
+          "gate.enabled",
+          "gate.placement",
+          "gate.completion",
+          "gate.pendingDays",
+          "gate.welcomeChat",
+          "gate.welcomeIcon",
+          "gate.groupLine",
+          "updatesGroup.icon",
+          "welcomeBack.enabled",
+          "welcomeBack.text",
+          "welcomeBack.minAbsenceDays"
+        ],
+        "controls": [
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.enabled",
+            "path": "enabled",
+            "label": "Enable onboarding",
+            "description": "Welcome newcomers in this scope. News about the bot is Bot News’s.",
+            "section": "Overview",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Welcome newcomers in this scope. News about the bot is Bot News’s."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.welcome.text",
+            "path": "welcome.text",
+            "label": "Welcome",
+            "description": "The first private message a newcomer receives. Leave empty to use the default welcome.",
+            "section": "Welcome",
+            "order": 20,
+            "schema": {
+              "type": "string",
+              "max": 2000
+            },
+            "ui": {
+              "widget": "text",
+              "label": "Welcome",
+              "multiline": true,
+              "helpText": "The first private message a newcomer receives. Leave empty to use the default welcome.",
+              "templateDialect": "token-substitution-v1",
+              "templateVariables": [
+                {
+                  "token": "name",
+                  "label": "Member name",
+                  "sampleValue": "Ana"
+                },
+                {
+                  "token": "scope",
+                  "label": "Community or group name",
+                  "sampleValue": "Walking Club"
+                }
+              ]
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.exemptGroupChatIds",
+            "path": "exemptGroupChatIds",
+            "label": "Exempt groups",
+            "description": "Joining one of these groups does not trigger a welcome.",
+            "section": "Welcome",
+            "order": 30,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Group",
+              "helpText": "Joining one of these groups does not trigger a welcome."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.guide.enabled",
+            "path": "guide.enabled",
+            "label": "Getting-started guide",
+            "description": "Send newcomers a short guide to the commands they can use here.",
+            "section": "Guide and invitation",
+            "order": 40,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Send newcomers a short guide to the commands they can use here."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.guide.maxEntries",
+            "path": "guide.maxEntries",
+            "label": "Maximum guide entries",
+            "description": "Maximum number of commands to include in the guide.",
+            "section": "Guide and invitation",
+            "order": 50,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 50
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Maximum number of commands to include in the guide."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.guide.includeFamilies",
+            "path": "guide.includeFamilies",
+            "label": "Include command families",
+            "description": "Leave empty to include all available families.",
+            "section": "Guide and invitation",
+            "order": 60,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Command family",
+              "helpText": "Leave empty to include all available families.",
+              "dynamicOptions": {
+                "source": "command-families",
+                "filter": {
+                  "newcomerGuideEligible": true
+                }
+              }
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.guide.excludeFamilies",
+            "path": "guide.excludeFamilies",
+            "label": "Exclude command families",
+            "description": "Omit these families from the guide.",
+            "section": "Guide and invitation",
+            "order": 70,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Command family",
+              "helpText": "Omit these families from the guide.",
+              "dynamicOptions": {
+                "source": "command-families",
+                "filter": {
+                  "newcomerGuideEligible": true
+                }
+              }
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.invitation.enabled",
+            "path": "invitation.enabled",
+            "label": "Account invitation",
+            "description": "Send newcomers the account invitation below.",
+            "section": "Guide and invitation",
+            "order": 80,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Send newcomers the account invitation below."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.invitation.text",
+            "path": "invitation.text",
+            "label": "Invitation text",
+            "description": "Tell newcomers how and where to create an account. Leave empty to skip the invitation.",
+            "section": "Guide and invitation",
+            "order": 90,
+            "schema": {
+              "type": "string",
+              "max": 2000
+            },
+            "ui": {
+              "widget": "text",
+              "label": "Invitation text",
+              "multiline": true,
+              "helpText": "Tell newcomers how and where to create an account. Leave empty to skip the invitation.",
+              "templateDialect": "token-substitution-v1",
+              "templateVariables": [
+                {
+                  "token": "name",
+                  "label": "Member name",
+                  "sampleValue": "Ana"
+                },
+                {
+                  "token": "scope",
+                  "label": "Community or group name",
+                  "sampleValue": "Walking Club"
+                }
+              ]
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.invitation.skipLinked",
+            "path": "invitation.skipLinked",
+            "label": "Skip linked accounts",
+            "description": "Skip the invitation when the person already has a linked account.",
+            "section": "Guide and invitation",
+            "order": 100,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Skip the invitation when the person already has a linked account."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.welcomeBack.enabled",
+            "path": "welcomeBack.enabled",
+            "label": "Welcome returning members",
+            "description": "Welcome people back after they have left every group here and returned.",
+            "section": "Returning members",
+            "order": 110,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Welcome people back after they have left every group here and returned."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.welcomeBack.text",
+            "path": "welcomeBack.text",
+            "label": "Welcome back text",
+            "description": "Leave empty to use the default welcome back.",
+            "section": "Returning members",
+            "order": 120,
+            "schema": {
+              "type": "string",
+              "max": 1000
+            },
+            "ui": {
+              "widget": "text",
+              "label": "Welcome back text",
+              "multiline": true,
+              "helpText": "Leave empty to use the default welcome back.",
+              "templateDialect": "token-substitution-v1",
+              "templateVariables": [
+                {
+                  "token": "name",
+                  "label": "Member name",
+                  "sampleValue": "Ana"
+                },
+                {
+                  "token": "scope",
+                  "label": "Community or group name",
+                  "sampleValue": "Walking Club"
+                }
+              ]
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.welcomeBack.minAbsenceDays",
+            "path": "welcomeBack.minAbsenceDays",
+            "label": "Minimum absence",
+            "description": "Days away before a returning member receives this message.",
+            "section": "Returning members",
+            "order": 130,
+            "schema": {
+              "type": "number",
+              "min": 0,
+              "max": 3650,
+              "unit": "days"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Days away before a returning member receives this message."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.gate.enabled",
+            "path": "gate.enabled",
+            "label": "Welcome gate",
+            "description": "Communities only. Newcomers wait in the community’s groups until they join the welcome group, where the bot posts their welcome; then they are let in. Nothing is sent privately to someone who isn’t a contact. Turning it on resets the invite links of the community and its groups once, so links shared before stop working: share the welcome group’s link instead. It works only while your bots are the only admins of the groups: people who become admins there are demoted. The panel below shows what it needs and why. Create the welcome group there first.",
+            "section": "Welcome gate",
+            "order": 140,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "Communities only. Newcomers wait in the community’s groups until they join the welcome group, where the bot posts their welcome; then they are let in. Nothing is sent privately to someone who isn’t a contact. Turning it on resets the invite links of the community and its groups once, so links shared before stop working: share the welcome group’s link instead. It works only while your bots are the only admins of the groups: people who become admins there are demoted. The panel below shows what it needs and why. Create the welcome group there first."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.gate.placement",
+            "path": "gate.placement",
+            "label": "Welcome group",
+            "description": "Where the welcome group is created. Inside the community, newcomers become community members when they join it.",
+            "section": "Welcome gate",
+            "order": 150,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "inside",
+                  "label": "Inside the community"
+                },
+                {
+                  "value": "outside",
+                  "label": "A standalone group"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "Where the welcome group is created. Inside the community, newcomers become community members when they join it."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.gate.pendingDays",
+            "path": "gate.pendingDays",
+            "label": "Refuse waiting newcomers after",
+            "description": "A newcomer who never joins the welcome group has their request refused after this many days.",
+            "section": "Welcome gate",
+            "order": 160,
+            "schema": {
+              "type": "number",
+              "min": 1,
+              "max": 90,
+              "unit": "days"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "A newcomer who never joins the welcome group has their request refused after this many days."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.gate.welcomeChat",
+            "path": "gate.welcomeChat",
+            "label": "Who can write in the welcome group",
+            "description": "Only admins: the bot posts each newcomer’s welcome there and nobody else writes. Everyone: newcomers can also say hello and ask questions there. A change is applied to the welcome group at once.",
+            "section": "Welcome gate",
+            "order": 170,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "admins",
+                  "label": "Only admins"
+                },
+                {
+                  "value": "everyone",
+                  "label": "Everyone"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "Only admins: the bot posts each newcomer’s welcome there and nobody else writes. Everyone: newcomers can also say hello and ask questions there. A change is applied to the welcome group at once."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.gate.welcomeIcon",
+            "path": "gate.welcomeIcon",
+            "label": "Welcome group picture",
+            "description": "The welcome group’s picture: a Material icon, drawn black on light grey. The waving hand and the door come first; search for any other by name. A change is applied to the group at once.",
+            "section": "Welcome gate",
+            "order": 180,
+            "schema": {
+              "type": "string",
+              "max": 80
+            },
+            "ui": {
+              "widget": "select",
+              "helpText": "The welcome group’s picture: a Material icon, drawn black on light grey. The waving hand and the door come first; search for any other by name. A change is applied to the group at once.",
+              "options": [
+                {
+                  "value": "WavingHand",
+                  "label": "Waving hand (WavingHand)"
+                },
+                {
+                  "value": "DoorBack",
+                  "label": "Door back (DoorBack)"
+                },
+                {
+                  "value": "AcUnit",
+                  "label": "Ac unit (AcUnit)"
+                },
+                {
+                  "value": "AccessTime",
+                  "label": "Access time (AccessTime)"
+                },
+                {
+                  "value": "AccessibilityNew",
+                  "label": "Accessibility new (AccessibilityNew)"
+                },
+                {
+                  "value": "Air",
+                  "label": "Air"
+                },
+                {
+                  "value": "Anchor",
+                  "label": "Anchor"
+                },
+                {
+                  "value": "Announcement",
+                  "label": "Announcement"
+                },
+                {
+                  "value": "Article",
+                  "label": "Article"
+                },
+                {
+                  "value": "AutoAwesome",
+                  "label": "Auto awesome (AutoAwesome)"
+                },
+                {
+                  "value": "Autorenew",
+                  "label": "Autorenew"
+                },
+                {
+                  "value": "BakeryDining",
+                  "label": "Bakery dining (BakeryDining)"
+                },
+                {
+                  "value": "BeachAccess",
+                  "label": "Beach access (BeachAccess)"
+                },
+                {
+                  "value": "Bolt",
+                  "label": "Bolt"
+                },
+                {
+                  "value": "Book",
+                  "label": "Book"
+                },
+                {
+                  "value": "Bookmark",
+                  "label": "Bookmark"
+                },
+                {
+                  "value": "Build",
+                  "label": "Build"
+                },
+                {
+                  "value": "Cabin",
+                  "label": "Cabin"
+                },
+                {
+                  "value": "Cake",
+                  "label": "Cake"
+                },
+                {
+                  "value": "CalendarMonth",
+                  "label": "Calendar month (CalendarMonth)"
+                },
+                {
+                  "value": "Campaign",
+                  "label": "Campaign"
+                },
+                {
+                  "value": "Celebration",
+                  "label": "Celebration"
+                },
+                {
+                  "value": "Chat",
+                  "label": "Chat"
+                },
+                {
+                  "value": "ChatBubble",
+                  "label": "Chat bubble (ChatBubble)"
+                },
+                {
+                  "value": "Cloud",
+                  "label": "Cloud"
+                },
+                {
+                  "value": "Coffee",
+                  "label": "Coffee"
+                },
+                {
+                  "value": "Collections",
+                  "label": "Collections"
+                },
+                {
+                  "value": "Construction",
+                  "label": "Construction"
+                },
+                {
+                  "value": "Cottage",
+                  "label": "Cottage"
+                },
+                {
+                  "value": "Description",
+                  "label": "Description"
+                },
+                {
+                  "value": "Diamond",
+                  "label": "Diamond"
+                },
+                {
+                  "value": "DirectionsRun",
+                  "label": "Directions run (DirectionsRun)"
+                },
+                {
+                  "value": "DirectionsWalk",
+                  "label": "Directions walk (DirectionsWalk)"
+                },
+                {
+                  "value": "Diversity1",
+                  "label": "Diversity1"
+                },
+                {
+                  "value": "Diversity2",
+                  "label": "Diversity2"
+                },
+                {
+                  "value": "Diversity3",
+                  "label": "Diversity3"
+                },
+                {
+                  "value": "DoorFront",
+                  "label": "Door front (DoorFront)"
+                },
+                {
+                  "value": "DoorSliding",
+                  "label": "Door sliding (DoorSliding)"
+                },
+                {
+                  "value": "DownhillSkiing",
+                  "label": "Downhill skiing (DownhillSkiing)"
+                },
+                {
+                  "value": "Email",
+                  "label": "Email"
+                },
+                {
+                  "value": "EmojiEmotions",
+                  "label": "Emoji emotions (EmojiEmotions)"
+                },
+                {
+                  "value": "EmojiEvents",
+                  "label": "Emoji events (EmojiEvents)"
+                },
+                {
+                  "value": "EmojiFlags",
+                  "label": "Emoji flags (EmojiFlags)"
+                },
+                {
+                  "value": "EmojiNature",
+                  "label": "Emoji nature (EmojiNature)"
+                },
+                {
+                  "value": "EmojiPeople",
+                  "label": "Emoji people (EmojiPeople)"
+                },
+                {
+                  "value": "Event",
+                  "label": "Event"
+                },
+                {
+                  "value": "EventNote",
+                  "label": "Event note (EventNote)"
+                },
+                {
+                  "value": "Explore",
+                  "label": "Explore"
+                },
+                {
+                  "value": "Extension",
+                  "label": "Extension"
+                },
+                {
+                  "value": "Face",
+                  "label": "Face"
+                },
+                {
+                  "value": "Favorite",
+                  "label": "Favorite"
+                },
+                {
+                  "value": "Feed",
+                  "label": "Feed"
+                },
+                {
+                  "value": "Flag",
+                  "label": "Flag"
+                },
+                {
+                  "value": "Forest",
+                  "label": "Forest"
+                },
+                {
+                  "value": "Forum",
+                  "label": "Forum"
+                },
+                {
+                  "value": "Gavel",
+                  "label": "Gavel"
+                },
+                {
+                  "value": "Grass",
+                  "label": "Grass"
+                },
+                {
+                  "value": "Group",
+                  "label": "Group"
+                },
+                {
+                  "value": "GroupAdd",
+                  "label": "Group add (GroupAdd)"
+                },
+                {
+                  "value": "Groups",
+                  "label": "Groups"
+                },
+                {
+                  "value": "Handshake",
+                  "label": "Handshake"
+                },
+                {
+                  "value": "Handyman",
+                  "label": "Handyman"
+                },
+                {
+                  "value": "Headphones",
+                  "label": "Headphones"
+                },
+                {
+                  "value": "Help",
+                  "label": "Help"
+                },
+                {
+                  "value": "HelpCenter",
+                  "label": "Help center (HelpCenter)"
+                },
+                {
+                  "value": "Hiking",
+                  "label": "Hiking"
+                },
+                {
+                  "value": "History",
+                  "label": "History"
+                },
+                {
+                  "value": "Home",
+                  "label": "Home"
+                },
+                {
+                  "value": "House",
+                  "label": "House"
+                },
+                {
+                  "value": "Icecream",
+                  "label": "Icecream"
+                },
+                {
+                  "value": "Image",
+                  "label": "Image"
+                },
+                {
+                  "value": "Inbox",
+                  "label": "Inbox"
+                },
+                {
+                  "value": "Info",
+                  "label": "Info"
+                },
+                {
+                  "value": "Kayaking",
+                  "label": "Kayaking"
+                },
+                {
+                  "value": "Key",
+                  "label": "Key"
+                },
+                {
+                  "value": "Kitesurfing",
+                  "label": "Kitesurfing"
+                },
+                {
+                  "value": "Label",
+                  "label": "Label"
+                },
+                {
+                  "value": "Landscape",
+                  "label": "Landscape"
+                },
+                {
+                  "value": "Language",
+                  "label": "Language"
+                },
+                {
+                  "value": "LibraryBooks",
+                  "label": "Library books (LibraryBooks)"
+                },
+                {
+                  "value": "LightMode",
+                  "label": "Light mode (LightMode)"
+                },
+                {
+                  "value": "Lightbulb",
+                  "label": "Lightbulb"
+                },
+                {
+                  "value": "Liquor",
+                  "label": "Liquor"
+                },
+                {
+                  "value": "LocalCafe",
+                  "label": "Local cafe (LocalCafe)"
+                },
+                {
+                  "value": "LocalFireDepartment",
+                  "label": "Local fire department (LocalFireDepartment)"
+                },
+                {
+                  "value": "LocalFlorist",
+                  "label": "Local florist (LocalFlorist)"
+                },
+                {
+                  "value": "LocalPizza",
+                  "label": "Local pizza (LocalPizza)"
+                },
+                {
+                  "value": "Lock",
+                  "label": "Lock"
+                },
+                {
+                  "value": "LockOpen",
+                  "label": "Lock open (LockOpen)"
+                },
+                {
+                  "value": "Mail",
+                  "label": "Mail"
+                },
+                {
+                  "value": "Map",
+                  "label": "Map"
+                },
+                {
+                  "value": "MarkunreadMailbox",
+                  "label": "Markunread mailbox (MarkunreadMailbox)"
+                },
+                {
+                  "value": "MeetingRoom",
+                  "label": "Meeting room (MeetingRoom)"
+                },
+                {
+                  "value": "MenuBook",
+                  "label": "Menu book (MenuBook)"
+                },
+                {
+                  "value": "Message",
+                  "label": "Message"
+                },
+                {
+                  "value": "Mic",
+                  "label": "Mic"
+                },
+                {
+                  "value": "MilitaryTech",
+                  "label": "Military tech (MilitaryTech)"
+                },
+                {
+                  "value": "Mood",
+                  "label": "Mood"
+                },
+                {
+                  "value": "Movie",
+                  "label": "Movie"
+                },
+                {
+                  "value": "MusicNote",
+                  "label": "Music note (MusicNote)"
+                },
+                {
+                  "value": "Nature",
+                  "label": "Nature"
+                },
+                {
+                  "value": "NaturePeople",
+                  "label": "Nature people (NaturePeople)"
+                },
+                {
+                  "value": "Navigation",
+                  "label": "Navigation"
+                },
+                {
+                  "value": "NearMe",
+                  "label": "Near me (NearMe)"
+                },
+                {
+                  "value": "NewReleases",
+                  "label": "New releases (NewReleases)"
+                },
+                {
+                  "value": "Newspaper",
+                  "label": "Newspaper"
+                },
+                {
+                  "value": "Nightlife",
+                  "label": "Nightlife"
+                },
+                {
+                  "value": "Notifications",
+                  "label": "Notifications"
+                },
+                {
+                  "value": "NotificationsActive",
+                  "label": "Notifications active (NotificationsActive)"
+                },
+                {
+                  "value": "Paragliding",
+                  "label": "Paragliding"
+                },
+                {
+                  "value": "Park",
+                  "label": "Park"
+                },
+                {
+                  "value": "People",
+                  "label": "People"
+                },
+                {
+                  "value": "PeopleAlt",
+                  "label": "People alt (PeopleAlt)"
+                },
+                {
+                  "value": "Person",
+                  "label": "Person"
+                },
+                {
+                  "value": "PersonAdd",
+                  "label": "Person add (PersonAdd)"
+                },
+                {
+                  "value": "Pets",
+                  "label": "Pets"
+                },
+                {
+                  "value": "PhotoCamera",
+                  "label": "Photo camera (PhotoCamera)"
+                },
+                {
+                  "value": "PhotoLibrary",
+                  "label": "Photo library (PhotoLibrary)"
+                },
+                {
+                  "value": "Place",
+                  "label": "Place"
+                },
+                {
+                  "value": "Podcasts",
+                  "label": "Podcasts"
+                },
+                {
+                  "value": "Policy",
+                  "label": "Policy"
+                },
+                {
+                  "value": "Pool",
+                  "label": "Pool"
+                },
+                {
+                  "value": "Public",
+                  "label": "Public"
+                },
+                {
+                  "value": "PushPin",
+                  "label": "Push pin (PushPin)"
+                },
+                {
+                  "value": "QuestionAnswer",
+                  "label": "Question answer (QuestionAnswer)"
+                },
+                {
+                  "value": "Recycling",
+                  "label": "Recycling"
+                },
+                {
+                  "value": "Refresh",
+                  "label": "Refresh"
+                },
+                {
+                  "value": "Restaurant",
+                  "label": "Restaurant"
+                },
+                {
+                  "value": "Rocket",
+                  "label": "Rocket"
+                },
+                {
+                  "value": "RocketLaunch",
+                  "label": "Rocket launch (RocketLaunch)"
+                },
+                {
+                  "value": "Rule",
+                  "label": "Rule"
+                },
+                {
+                  "value": "Sailing",
+                  "label": "Sailing"
+                },
+                {
+                  "value": "Schedule",
+                  "label": "Schedule"
+                },
+                {
+                  "value": "School",
+                  "label": "School"
+                },
+                {
+                  "value": "Security",
+                  "label": "Security"
+                },
+                {
+                  "value": "SelfImprovement",
+                  "label": "Self improvement (SelfImprovement)"
+                },
+                {
+                  "value": "Send",
+                  "label": "Send"
+                },
+                {
+                  "value": "SentimentSatisfied",
+                  "label": "Sentiment satisfied (SentimentSatisfied)"
+                },
+                {
+                  "value": "SentimentVerySatisfied",
+                  "label": "Sentiment very satisfied (SentimentVerySatisfied)"
+                },
+                {
+                  "value": "Settings",
+                  "label": "Settings"
+                },
+                {
+                  "value": "Shield",
+                  "label": "Shield"
+                },
+                {
+                  "value": "Sledding",
+                  "label": "Sledding"
+                },
+                {
+                  "value": "Snowboarding",
+                  "label": "Snowboarding"
+                },
+                {
+                  "value": "Spa",
+                  "label": "Spa"
+                },
+                {
+                  "value": "Sports",
+                  "label": "Sports"
+                },
+                {
+                  "value": "SportsBar",
+                  "label": "Sports bar (SportsBar)"
+                },
+                {
+                  "value": "SportsScore",
+                  "label": "Sports score (SportsScore)"
+                },
+                {
+                  "value": "Star",
+                  "label": "Star"
+                },
+                {
+                  "value": "Stars",
+                  "label": "Stars"
+                },
+                {
+                  "value": "SupportAgent",
+                  "label": "Support agent (SupportAgent)"
+                },
+                {
+                  "value": "Surfing",
+                  "label": "Surfing"
+                },
+                {
+                  "value": "Sync",
+                  "label": "Sync"
+                },
+                {
+                  "value": "Terrain",
+                  "label": "Terrain"
+                },
+                {
+                  "value": "ThumbUp",
+                  "label": "Thumb up (ThumbUp)"
+                },
+                {
+                  "value": "TipsAndUpdates",
+                  "label": "Tips and updates (TipsAndUpdates)"
+                },
+                {
+                  "value": "Today",
+                  "label": "Today"
+                },
+                {
+                  "value": "Tour",
+                  "label": "Tour"
+                },
+                {
+                  "value": "TravelExplore",
+                  "label": "Travel explore (TravelExplore)"
+                },
+                {
+                  "value": "Tune",
+                  "label": "Tune"
+                },
+                {
+                  "value": "Update",
+                  "label": "Update"
+                },
+                {
+                  "value": "Verified",
+                  "label": "Verified"
+                },
+                {
+                  "value": "VerifiedUser",
+                  "label": "Verified user (VerifiedUser)"
+                },
+                {
+                  "value": "Videocam",
+                  "label": "Videocam"
+                },
+                {
+                  "value": "VolunteerActivism",
+                  "label": "Volunteer activism (VolunteerActivism)"
+                },
+                {
+                  "value": "Water",
+                  "label": "Water"
+                },
+                {
+                  "value": "WaterDrop",
+                  "label": "Water drop (WaterDrop)"
+                },
+                {
+                  "value": "Waves",
+                  "label": "Waves"
+                },
+                {
+                  "value": "WbSunny",
+                  "label": "Wb sunny (WbSunny)"
+                },
+                {
+                  "value": "Whatshot",
+                  "label": "Whatshot"
+                },
+                {
+                  "value": "WorkspacePremium",
+                  "label": "Workspace premium (WorkspacePremium)"
+                }
+              ]
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.gate.groupLine",
+            "path": "gate.groupLine",
+            "label": "Line in the gated groups’ descriptions",
+            "description": "Added to the end of each gated group’s description, so people who come by a group’s link know where to start. {link} is the welcome group’s link and {group} its name. The rest of the description never changes, and the line stays out of a group where someone removed it. WhatsApp tells the group when its description changes. Empty: no line.",
+            "section": "Welcome gate",
+            "order": 190,
+            "schema": {
+              "type": "string",
+              "max": 300
+            },
+            "ui": {
+              "widget": "text",
+              "helpText": "Added to the end of each gated group’s description, so people who come by a group’s link know where to start. {link} is the welcome group’s link and {group} its name. The rest of the description never changes, and the line stays out of a group where someone removed it. WhatsApp tells the group when its description changes. Empty: no line."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.catchUp.inviteDays",
+            "path": "catchUp.inviteDays",
+            "label": "Count invited people as welcomed after",
+            "description": "Someone the late welcome invited to the welcome group who hasn’t come by then counts as welcomed. They can still join with the link and get the welcome there. 0: never.",
+            "section": "Late welcome",
+            "order": 200,
+            "schema": {
+              "type": "number",
+              "min": 0,
+              "max": 365,
+              "unit": "days"
+            },
+            "ui": {
+              "widget": "number",
+              "helpText": "Someone the late welcome invited to the welcome group who hasn’t come by then counts as welcomed. They can still join with the link and get the welcome there. 0: never."
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.catchUp.intro",
+            "path": "catchUp.intro",
+            "label": "Late welcome opening",
+            "description": "Opening of the late welcome posted once in the announcement group, for everyone who was here before onboarding started. Leave empty to use the default opening.",
+            "section": "Late welcome",
+            "order": 210,
+            "schema": {
+              "type": "string",
+              "max": 2000
+            },
+            "ui": {
+              "widget": "text",
+              "label": "Late welcome opening",
+              "multiline": true,
+              "helpText": "Opening of the late welcome posted once in the announcement group, for everyone who was here before onboarding started. Leave empty to use the default opening.",
+              "templateDialect": "token-substitution-v1",
+              "templateVariables": [
+                {
+                  "token": "scope",
+                  "label": "Community or group name",
+                  "sampleValue": "Walking Club"
+                }
+              ]
+            }
+          },
+          {
+            "pluginId": "official.onboarding",
+            "id": "plugin.official.onboarding.announcements.groupWid",
+            "path": "announcements.groupWid",
+            "label": "Announcement group",
+            "description": "The one-time late welcome is posted here once instead of privately. Leave empty to use the community's announcements group.",
+            "section": "Late welcome",
+            "order": 220,
+            "schema": {
+              "type": "string",
+              "max": 200
+            },
+            "ui": {
+              "widget": "entity-picker",
+              "label": "Group",
+              "helpText": "The one-time late welcome is posted here once instead of privately. Leave empty to use the community's announcements group."
+            }
+          }
+        ],
+        "panels": [
+          {
+            "id": "overview",
+            "label": "Overview",
+            "section": "Overview",
+            "order": 11,
+            "description": "Who had the welcome, and where the late welcome and the welcome gate stand.",
+            "helpText": "Each part is managed in its own section: Welcome, Welcome gate and Late welcome. News about the bot is Bot News’s.",
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "overviewView",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/overviewView",
+              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+            },
+            "relatedCommandIds": []
+          },
+          {
+            "id": "members",
+            "label": "Members",
+            "section": "Welcome",
+            "order": 31,
+            "description": "Who had the welcome here, and when.",
+            "helpText": "Resend the welcome to one member: they get it privately again.",
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "membersView",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/membersView",
+              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+            },
+            "relatedCommandIds": []
+          },
+          {
+            "id": "welcomeGate",
+            "label": "Welcome gate",
+            "section": "Welcome gate",
+            "order": 171,
+            "description": "The welcome group newcomers start in, who is waiting to be let in, and what the gate needs and why.",
+            "helpText": "Create the welcome group, let a waiting newcomer in or refuse them, or apply join approval again.",
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "gateView",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/gateView",
+              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+            },
+            "relatedCommandIds": []
+          },
+          {
+            "id": "lateWelcome",
+            "label": "Late welcome",
+            "section": "Late welcome",
+            "order": 181,
+            "description": "The one-time welcome for everyone who was here before onboarding started, posted once in the announcement group.",
+            "helpText": "Review the exact post, then post it once. Nobody gets it privately.",
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "lateWelcomeView",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.onboarding/:scopeId/operations/lateWelcomeView",
+              "members": "/api/v1/plugins/official.onboarding/:scopeId/operations/editMembers",
+              "group": "/api/v1/plugins/official.onboarding/:scopeId/operations/updatesGroup",
+              "gate": "/api/v1/plugins/official.onboarding/:scopeId/operations/gate"
+            },
+            "relatedCommandIds": []
+          }
+        ],
+        "internalConfigPaths": [
+          {
+            "path": "catchUp.batchSize",
+            "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+          },
+          {
+            "path": "catchUp.intervalMinutes",
+            "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+          },
+          {
+            "path": "catchUp.sendFrom",
+            "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+          },
+          {
+            "path": "catchUp.sendUntil",
+            "reason": "Pacing of the private late welcome and updates before 0.4.0, which post in the announcement group instead; kept so saved settings stay valid."
+          },
+          {
+            "path": "gate.completion",
+            "reason": "Only the passive welcome exists in this version: the welcome is posted, then the newcomer is let in. An action to take first comes later."
+          },
+          {
+            "path": "updatesGroup.icon",
+            "reason": "The updates group is Bot News’s since 0.8.0, with its own picture setting; kept so saved settings stay valid, and handed over to Bot News."
+          }
+        ]
+      },
+      "assistant": {
+        "summary": "Welcomes people once, on their first arrival in a scope (a community or standalone groups): a private welcome with the rules, a guide built from /help, and an optional account invitation; in a governed community with the welcome gate on, the welcome is posted in the welcome group instead. The one-time late welcome is posted once in the announcement group. News about the bot is Bot News’s.",
+        "useCases": [
+          "Welcome newcomers privately, once per scope, never again when they join another group of it.",
+          "In a community governed by Community Governor, with the welcome gate on: hold newcomers until they join the welcome group, post their welcome there, then let them in.",
+          "Include the group rules published by Admin Assistant in welcomes.",
+          "Preview the welcome or send it again to someone.",
+          "Once, post a late welcome in the announcement group for everyone who was here before onboarding started."
+        ],
+        "prerequisites": [
+          "enabled=true in the target scope.",
+          "Groups in ASSIST or MANAGE mode, so the bot may send messages.",
+          "WABP core API 0.3.41 or later: the console panel uses the host’s generic console-view renderer."
+        ],
+        "limitations": [
+          "Current members are recorded when it starts and are never welcomed.",
+          "People added back by the bot (for example after a suspension) get nothing.",
+          "The welcome gate works only in a community governed by Community Governor (official.community-governor).",
+          "Group history is sent separately, per group, by Archive Courier.",
+          "News about the bot, the updates group and /updates are Bot News’s (official.bot-news)."
+        ],
+        "workflows": [
+          {
+            "intent": "onboarding_manage",
+            "description": "Preview, count or resend the welcome.",
+            "commands": [
+              "/onboarding preview",
+              "/onboarding status",
+              "/onboarding resend"
+            ]
+          },
+          {
+            "intent": "onboarding_catch_up",
+            "description": "Post the late welcome once in the announcement group for people who were already here.",
+            "commands": [
+              "/onboarding catch-up"
+            ]
+          }
+        ]
+      },
+      "help": {
+        "featureId": "onboarding",
+        "titleKey": "official.onboarding.help.feature.title",
+        "summaryKey": "official.onboarding.help.feature.summary",
+        "order": 15,
+        "aliases": [
+          "Welcome and rules",
+          "Boas-vindas e regras",
+          "Onboarding",
+          "welcome",
+          "boas-vindas",
+          "onboarding"
+        ],
+        "topics": [
+          {
+            "topicId": "manage-onboarding",
+            "titleKey": "official.onboarding.help.manage.title",
+            "summaryKey": "official.onboarding.help.manage.summary",
+            "order": 20,
+            "commands": [
+              "/onboarding preview",
+              "/onboarding status",
+              "/onboarding resend",
+              "/onboarding catch-up"
+            ],
+            "instructionKeys": [
+              "official.onboarding.help.manage.instruction"
+            ],
+            "exampleKeys": [
+              "official.onboarding.help.manage.example"
+            ],
+            "keywords": [
+              "welcome",
+              "newcomer",
+              "onboarding"
+            ],
+            "availability": {
+              "invocation": "either",
+              "permission": "plugin.onboarding.manage"
+            }
+          }
+        ]
+      },
+      "memberSubscriptions": [],
+      "operationCatalogVersion": 1,
+      "operationPermissions": [
+        {
+          "id": "official.onboarding.manage",
+          "action": "plugin.onboarding.manage",
+          "title": "Manage onboarding",
+          "description": "Preview, inspect and deliver onboarding messages.",
+          "titleKey": "official.onboarding.help.feature.title",
+          "descriptionKey": "official.onboarding.help.feature.summary",
+          "defaultAccess": "explicit"
+        }
+      ],
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-onboarding/releases/download/v0.14.0/official.onboarding-0.14.0.tgz"
+      },
+      "checksumSha256": "8999a390f7c01dc3f77dfbe15a76e5b6e9de2f4bf423bd532742f4eb391cce95"
     }
   ]
 }
