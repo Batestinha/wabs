@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdir, readFile } from 'node:fs/promises';
 import { validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
+import { checkLanguageSource } from './check-language-source.mjs';
 import { validateEntrySchema } from './entry-schema.mjs';
 
 test('member subscriptions require explicit declarations on new releases and owned matching handlers', () => {
@@ -25,6 +26,22 @@ test('AI task IDs are unique per plugin and descriptions belong to its message n
   validateVersionMetadata(pluginId, { aiTasks: [task] });
   assert.throws(() => validateVersionMetadata(pluginId, { aiTasks: [task, task] }), /unique|Duplicate/);
   assert.throws(() => validateVersionMetadata(pluginId, { aiTasks: [{ ...task, descriptionKey: 'other.plugin.summary' }] }), /belong/);
+});
+
+test('registry and publisher require a compatible host for declared reasoning floors', () => {
+  const pluginId = 'example.garden';
+  const descriptionKey = pluginId + '.summary';
+  const task = { id: 'summarize', descriptionKey, operation: 'text', requirement: 'required', tier: 'balanced' };
+  const manifest = { pluginId, messageNamespace: pluginId, descriptionKey, defaultMessages: { [descriptionKey]: 'Summarize' } };
+  for (const validate of [m => validateVersionMetadata(pluginId, m), checkLanguageSource]) {
+    const aiTasks = [{ ...task, reasoning: { minimum: 'medium', preferred: 'high' } }];
+    validate({ ...manifest, aiTasks, coreApiRange: '^0.3.60' });
+    for (const coreApiRange of [undefined, '*', '>=0.3.59']) {
+      assert.throws(() => validate({ ...manifest, aiTasks, coreApiRange }), /minimum Core API/);
+    }
+    assert.throws(() => validate({ ...manifest, coreApiRange: '^0.3.60',
+      aiTasks: [{ ...task, reasoning: { minimum: 'high', preferred: 'low' } }] }), /must meet the minimum/);
+  }
 });
 
 function fixture() {

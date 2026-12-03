@@ -9,7 +9,7 @@ export function checkLanguageSource({ pluginId, messageNamespace, descriptionKey
   assert.match(pluginId, /^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)*$/u);
   assert.ok(messageNamespace === pluginId || messageNamespace.startsWith(pluginId + '.'), 'The plugin must own its namespace');
   assert.ok(defaultMessages && typeof defaultMessages === 'object' && !Array.isArray(defaultMessages), 'Supply manifest.defaultMessages');
-  validatePluginAiTasks(aiTasks, messageNamespace, coreApiRange);
+  validatePluginAiTasks(aiTasks, messageNamespace, coreApiRange ?? '*');
   for (const task of aiTasks ?? []) assert.ok(defaultMessages[task.descriptionKey]?.trim(), 'Missing AI task description: ' + task.descriptionKey);
   const contracts = new Map();
   for (const control of operatorConsole?.controls ?? []) {
