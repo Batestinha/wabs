@@ -348,7 +348,14 @@
                 "descriptionKey": { "type": "string", "minLength": 1, "maxLength": 200 },
                 "operation": { "enum": ["text", "structured", "translation"] },
                 "requirement": { "enum": ["required", "optional"] },
-                "tier": { "enum": ["fast", "balanced", "frontier"] }
+                "tier": { "enum": ["fast", "balanced", "frontier"] },
+                "reasoning": {
+                  "type": "object", "additionalProperties": false, "minProperties": 1,
+                  "properties": {
+                    "minimum": { "enum": ["low", "medium", "high"] },
+                    "preferred": { "enum": ["low", "medium", "high"] }
+                  }
+                }
               }
             }
           },

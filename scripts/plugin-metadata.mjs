@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { validatePluginAiTasks } from '@wabs/plugin-sdk/ai';
 
 const operationId = /^[a-z][a-z0-9-]*(?:\.[A-Za-z][A-Za-z0-9-]*)+$/u;
 const configPath = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/u;
@@ -68,12 +69,7 @@ export function validateVersionMetadata(pluginId, version) {
     assert.ok(!commands.length || version.help, 'Command operations require localized help');
     assert.ok(Array.isArray(version.memberSubscriptions), 'Declare member subscription operations');
   }
-  const taskIds = new Set();
-  for (const task of version.aiTasks ?? []) {
-    assert.ok(!taskIds.has(task.id), 'AI task IDs must be unique within a plugin');
-    assert.ok(task.descriptionKey.startsWith((version.messageNamespace ?? pluginId) + '.'), 'AI descriptions belong to the plugin');
-    taskIds.add(task.id);
-  }
+  validatePluginAiTasks(version.aiTasks, version.messageNamespace ?? pluginId, version.coreApiRange ?? '*');
   const operationIds = new Set();
   const permissionActions = new Set();
   for (const operation of version.operationPermissions ?? []) {

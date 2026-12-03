@@ -23,7 +23,7 @@ test('AI task IDs are unique per plugin and descriptions belong to its message n
   const pluginId = 'example.garden';
   const task = { id: 'summarize', operation: 'text', requirement: 'optional', tier: 'balanced', descriptionKey: 'example.garden.summary' };
   validateVersionMetadata(pluginId, { aiTasks: [task] });
-  assert.throws(() => validateVersionMetadata(pluginId, { aiTasks: [task, task] }), /unique/);
+  assert.throws(() => validateVersionMetadata(pluginId, { aiTasks: [task, task] }), /unique|Duplicate/);
   assert.throws(() => validateVersionMetadata(pluginId, { aiTasks: [{ ...task, descriptionKey: 'other.plugin.summary' }] }), /belong/);
 });
 
