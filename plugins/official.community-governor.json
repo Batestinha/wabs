@@ -513,6 +513,290 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-community-governor/releases/download/v0.3.0/official.community-governor-0.3.0.tgz"
       },
       "checksumSha256": "42838b755256c8504c356cbbd29ba9af64ebce6d7a72f649dc53600c742a0fe7"
+    },
+    {
+      "version": "0.3.1",
+      "coreApiRange": "^0.3.59",
+      "commands": [],
+      "eventSubscriptions": [
+        "plugin.job",
+        "group.scope.covered",
+        "group.topology"
+      ],
+      "requiredPermissions": [],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [],
+      "backgroundJobs": [
+        "governance.sync",
+        "scope.configuration.changed",
+        "scope.help.changed"
+      ],
+      "dependencies": [
+        {
+          "pluginId": "official.admin-assistant",
+          "versionRange": ">=1.12.0"
+        }
+      ],
+      "integrations": [
+        {
+          "pluginId": "official.onboarding",
+          "versionRange": ">=0.15.0",
+          "description": "Says whether the welcome gate is wanted and which group is the welcome group. Its gate asks who decides on each join request."
+        },
+        {
+          "pluginId": "official.bot-news",
+          "versionRange": ">=0.2.0",
+          "description": "Names the community’s updates group."
+        }
+      ],
+      "dataVersion": "1",
+      "consoleOperations": [
+        {
+          "operationId": "official.community-governor.governanceView",
+          "access": "read",
+          "authorization": "operator",
+          "description": "Show the community’s policy and how each group is"
+        },
+        {
+          "operationId": "official.community-governor.governanceCheck",
+          "access": "mutation",
+          "authorization": "operator",
+          "description": "Compare every group with the policy now"
+        }
+      ],
+      "externalActions": [
+        {
+          "actionId": "official.community-governor.governanceView",
+          "access": "read",
+          "scope": "scope",
+          "timeoutMs": 30000,
+          "description": "Show the community’s policy and how each group is"
+        },
+        {
+          "actionId": "official.community-governor.governanceCheck",
+          "access": "mutation",
+          "scope": "scope",
+          "timeoutMs": 30000,
+          "description": "Compare every group with the policy now"
+        }
+      ],
+      "cancellation": {
+        "workflows": []
+      },
+      "databases": [
+        {
+          "name": "governance",
+          "engine": "sqlite",
+          "scope": "account",
+          "migrations": "migrations/governance"
+        }
+      ],
+      "services": [
+        {
+          "serviceId": "official.community-governor.status.v1",
+          "description": "Whether a community is governed, and what kind each of its groups is.",
+          "methods": [
+            {
+              "name": "get",
+              "access": "read",
+              "description": "governed: the policy is kept and has been applied once. A subgroup’s scope gets its community’s answer."
+            },
+            {
+              "name": "groups",
+              "access": "read",
+              "description": "Each known group: community, announcement, welcome, updates or group, and whether a bot or a person created it."
+            },
+            {
+              "name": "refresh",
+              "access": "mutation",
+              "description": "Work the policy out again soon, because something it depends on changed."
+            },
+            {
+              "name": "approval",
+              "access": "read",
+              "description": "Who decides on join requests in a governed community: the bots at once, or the moderators. For newcomers and for members moving between groups."
+            }
+          ]
+        }
+      ],
+      "operatorConsole": {
+        "configPaths": [
+          "enabled",
+          "mode",
+          "admission",
+          "moving"
+        ],
+        "controls": [
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.enabled",
+            "path": "enabled",
+            "label": "Govern this community",
+            "description": "One policy for the whole community: who may be an admin, how people get in and who creates groups. Turning it off changes no WhatsApp setting, but the features that need a governed community stop working: newcomers are then let in as Admin Assistant’s join approval settings say.",
+            "section": "Community Governor",
+            "order": 10,
+            "schema": {
+              "type": "boolean"
+            },
+            "ui": {
+              "widget": "toggle",
+              "helpText": "One policy for the whole community: who may be an admin, how people get in and who creates groups. Turning it off changes no WhatsApp setting, but the features that need a governed community stop working: newcomers are then let in as Admin Assistant’s join approval settings say."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.mode",
+            "path": "mode",
+            "label": "What happens to what differs",
+            "description": "Show only compares and changes nothing. Keep lets Admin Assistant put it right, and only then do the features work that need a governed community. Admin Assistant then demotes people who are admins of the groups, except super admins, and never touches the admins of the community itself or of its announcement group.",
+            "section": "Community Governor",
+            "order": 20,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "show",
+                  "label": "Show only"
+                },
+                {
+                  "value": "keep",
+                  "label": "Keep"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "show",
+                  "label": "Show only"
+                },
+                {
+                  "value": "keep",
+                  "label": "Keep"
+                }
+              ],
+              "helpText": "Show only compares and changes nothing. Keep lets Admin Assistant put it right, and only then do the features work that need a governed community. Admin Assistant then demotes people who are admins of the groups, except super admins, and never touches the admins of the community itself or of its announcement group."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.admission",
+            "path": "admission",
+            "label": "Admission to the community",
+            "description": "Someone the community doesn’t know yet asks to join a group. Automatic: the bots let them in once they went through the welcome group, or at once where there is no welcome gate. Moderators decide: the people with the moderator role are told, and let them in with /admin approve or refuse them with /admin reject. With Onboarding 0.17.1 or later, moderators review the request to enter the welcome group. Suspended and expelled people stay out either way.",
+            "section": "Community Governor",
+            "order": 22,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "automatic",
+                  "label": "Automatic"
+                },
+                {
+                  "value": "moderators",
+                  "label": "Moderators decide"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "automatic",
+                  "label": "Automatic"
+                },
+                {
+                  "value": "moderators",
+                  "label": "Moderators decide"
+                }
+              ],
+              "helpText": "Someone the community doesn’t know yet asks to join a group. Automatic: the bots let them in once they went through the welcome group, or at once where there is no welcome gate. Moderators decide: the people with the moderator role are told, and let them in with /admin approve or refuse them with /admin reject. With Onboarding 0.17.1 or later, moderators review the request to enter the welcome group. Suspended and expelled people stay out either way."
+            }
+          },
+          {
+            "pluginId": "official.community-governor",
+            "id": "plugin.official.community-governor.moving",
+            "path": "moving",
+            "label": "Moving between groups",
+            "description": "A member of the community asks to join another of its groups. Automatic: the bots let them in at once. Moderators decide: the moderators are told and decide with /admin approve or /admin reject. The welcome group and the updates group keep their own rules.",
+            "section": "Community Governor",
+            "order": 24,
+            "schema": {
+              "type": "enum",
+              "enum": [
+                {
+                  "value": "automatic",
+                  "label": "Automatic"
+                },
+                {
+                  "value": "moderators",
+                  "label": "Moderators decide"
+                }
+              ]
+            },
+            "ui": {
+              "widget": "select",
+              "options": [
+                {
+                  "value": "automatic",
+                  "label": "Automatic"
+                },
+                {
+                  "value": "moderators",
+                  "label": "Moderators decide"
+                }
+              ],
+              "helpText": "A member of the community asks to join another of its groups. Automatic: the bots let them in at once. Moderators decide: the moderators are told and decide with /admin approve or /admin reject. The welcome group and the updates group keep their own rules."
+            }
+          }
+        ],
+        "panels": [
+          {
+            "id": "communityGovernor",
+            "label": "Community Governor",
+            "section": "Community Governor",
+            "order": 30,
+            "builderId": "generic.console-view.v1",
+            "stateOperation": "governanceView",
+            "description": "The community’s policy, why each rule is there, and how each group is.",
+            "helpText": "See whether the community is governed, what differs and what only you can arrange in WhatsApp.",
+            "builderEndpoints": {
+              "state": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceView",
+              "check": "/api/v1/plugins/official.community-governor/:scopeId/operations/governanceCheck"
+            },
+            "relatedCommandIds": []
+          }
+        ],
+        "internalConfigPaths": []
+      },
+      "assistant": {
+        "summary": "Makes a WhatsApp community work like one server: it decides who may be an admin, how people get in, who creates groups and which groups belong to it. Admin Assistant carries it out, and other plugins ask whether the community is governed.",
+        "useCases": [
+          "Keep one policy for every group of a WhatsApp community: only the bots are admins, only admins create groups, join approval everywhere, and one way in with the welcome gate.",
+          "Decide whether newcomers and members moving between groups are let in automatically or by the moderators.",
+          "See what differs from the policy, and what only a person can arrange in WhatsApp."
+        ],
+        "prerequisites": [
+          "Admin Assistant 1.12.0 or later, switched on in the community scope.",
+          "A scope with a WhatsApp community, whose groups the bot fully manages."
+        ],
+        "limitations": [
+          "Managed from the console; it has no commands.",
+          "The admins of the community itself and of its announcement group are never changed, and a super admin can’t be demoted.",
+          "The community’s owner can always create or link groups."
+        ],
+        "workflows": []
+      },
+      "memberSubscriptions": [],
+      "operationCatalogVersion": 1,
+      "operationPermissions": [],
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-community-governor/releases/download/v0.3.1/official.community-governor-0.3.1.tgz"
+      },
+      "checksumSha256": "2e92c9bf55a5ed5a28d36c8336e4ed66ca05d7d1713dd54e187dd6dfc5b90727"
     }
   ]
 }
