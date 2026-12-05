@@ -103,6 +103,9 @@ export function validateVersionMetadata(pluginId, version) {
   const permissionPrefix = pluginId.startsWith('official.')
     ? 'plugin.' + pluginId.slice('official.'.length) + '.'
     : pluginId + '.';
+  for (const key of version.humanOnlyRoles ?? []) {
+    assert.ok(version.roles?.some(role => role.key === key), 'A human-only role must be declared by this version');
+  }
   for (const role of version.roles ?? []) {
     assert.ok(!roleKeys.has(role.key), 'Duplicate plugin role key');
     roleKeys.add(role.key);

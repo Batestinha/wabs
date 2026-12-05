@@ -17,6 +17,8 @@ WABS accepts metadata by pull request. A WABS entry is advisory metadata only; e
 - Console operations declare their access and authorization. Resource-token operations are read-only; configuration and scope-enablement effects name an owned, declared mutation.
 - Scope-clock metadata declares derived timezone paths and any group timezone provider. Preserve database and operator-migration declarations in the WABS entry.
 
+When a package declares a role with `humanOnly: true`, publish the role key in the version's `humanOnlyRoles` list. The registry `roles` entries keep their existing shape so older hosts can still read the entire index. New hosts reconstruct the full role declaration at the registry boundary.
+
 ## Entry Example
 
 ```json
