@@ -206,6 +206,12 @@
             },
             "default": []
           },
+          "humanOnlyRoles": {
+            "description": "Keys of roles reserved for people. Core API 0.3.66 reads the corresponding humanOnly declaration from the installed package.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+          },
           "roles": {
             "type": "array",
             "items": {
