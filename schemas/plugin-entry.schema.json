@@ -768,6 +768,12 @@
                           "type": "string",
                           "minLength": 1
                         },
+                        "page": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60,
+                          "pattern": "\\S"
+                        },
                         "controlIds": {
                           "type": "array",
                           "items": {

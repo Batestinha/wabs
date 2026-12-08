@@ -137,3 +137,16 @@ test('requires reachable settings text and rejects duplicate placements', () => 
     assert.throws(() => validateVersionMetadata('example', copy));
   }
 });
+
+test('settings sections may name the page they share, as WABP reads it', async () => {
+  const entry = JSON.parse(await readFile(new URL('../plugins/official.community-governor.json', import.meta.url), 'utf8'));
+  const version = structuredClone(entry.versions.at(-1));
+  const withPage = page => {
+    const copy = structuredClone(version);
+    copy.operatorConsole.settings.sections = copy.operatorConsole.settings.sections.map(section => ({ ...section, page }));
+    return () => validateEntrySchema({ ...entry, versions: [copy] });
+  };
+  assert.doesNotThrow(withPage('Joining'));
+  assert.doesNotThrow(withPage('x'.repeat(60)));
+  for (const page of ['', ' ', 'x'.repeat(61), 3]) assert.throws(withPage(page));
+});
