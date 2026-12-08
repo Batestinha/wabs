@@ -2902,6 +2902,2306 @@
           ],
           "dependencies": [],
           "memberSubscriptions": [],
+          "version": "1.20.1",
+          "coreApiRange": "^0.3.66",
+          "help": {
+            "featureId": "community-admin",
+            "titleKey": "official.admin-assistant.help.feature.title",
+            "summaryKey": "official.admin-assistant.help.feature.summaryNeutral",
+            "order": 80,
+            "aliases": [
+              "Administração da comunidade",
+              "Assistente de Administração",
+              "Community Administration Assistant",
+              "Community Administration Manager",
+              "moderation",
+              "moderação",
+              "suspend",
+              "expel",
+              "report",
+              "denunciar"
+            ],
+            "topics": [
+              {
+                "topicId": "group-rules",
+                "titleKey": "official.admin-assistant.rules.title",
+                "summaryKey": "official.admin-assistant.rules.help",
+                "order": 10,
+                "commands": [
+                  "/rules"
+                ],
+                "exampleKeys": [
+                  "official.admin-assistant.rules.example"
+                ],
+                "keywords": [
+                  "rules",
+                  "regras"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "requiresCurrentManagedGroupMembership": true,
+                  "currentManagedGroupMembershipMode": "effective_scope"
+                }
+              },
+              {
+                "topicId": "messages",
+                "titleKey": "official.admin-assistant.actions.help.topic.messages.title",
+                "summaryKey": "official.admin-assistant.actions.help.topic.messages.summary",
+                "order": 10,
+                "commands": [
+                  "/admin lock",
+                  "/admin unlock",
+                  "/admin delete",
+                  "/admin pin",
+                  "/admin unpin",
+                  "/admin send",
+                  "/admin send-media",
+                  "/admin send-document"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.actions.help.topic.messages.instruction"
+                ],
+                "keywords": [
+                  "message",
+                  "send",
+                  "delete",
+                  "pin",
+                  "lock"
+                ]
+              },
+              {
+                "topicId": "members",
+                "titleKey": "official.admin-assistant.actions.help.topic.members.title",
+                "summaryKey": "official.admin-assistant.actions.help.topic.members.summary",
+                "order": 20,
+                "commands": [
+                  "/admin approve",
+                  "/admin reject",
+                  "/admin add",
+                  "/admin add-history",
+                  "/admin send-history",
+                  "/admin remove",
+                  "/admin promote",
+                  "/admin demote",
+                  "/admin member-add",
+                  "/admin join-approval"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.actions.help.topic.members.instruction"
+                ],
+                "keywords": [
+                  "member",
+                  "participant",
+                  "approve",
+                  "remove",
+                  "admin"
+                ]
+              },
+              {
+                "topicId": "settings",
+                "titleKey": "official.admin-assistant.actions.help.topic.settings.title",
+                "summaryKey": "official.admin-assistant.actions.help.topic.settings.summary",
+                "order": 30,
+                "commands": [
+                  "/admin status",
+                  "/admin title",
+                  "/admin description",
+                  "/admin picture",
+                  "/admin picture-clear",
+                  "/admin info-lock",
+                  "/admin info-unlock",
+                  "/admin disappearing",
+                  "/admin report-to-admin",
+                  "/admin history-share"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.actions.help.topic.settings.instruction"
+                ],
+                "keywords": [
+                  "settings",
+                  "profile",
+                  "subject",
+                  "description",
+                  "privacy"
+                ]
+              },
+              {
+                "topicId": "invites",
+                "titleKey": "official.admin-assistant.actions.help.topic.invites.title",
+                "summaryKey": "official.admin-assistant.actions.help.topic.invites.summary",
+                "order": 40,
+                "commands": [
+                  "/admin invite-link",
+                  "/admin revoke-invite"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.actions.help.topic.invites.instruction"
+                ],
+                "keywords": [
+                  "invite",
+                  "link",
+                  "revoke"
+                ]
+              },
+              {
+                "topicId": "communities",
+                "titleKey": "official.admin-assistant.actions.help.topic.communities.title",
+                "summaryKey": "official.admin-assistant.actions.help.topic.communities.summary",
+                "order": 50,
+                "commands": [
+                  "/admin unlink-community",
+                  "/admin create-community",
+                  "/admin subgroup",
+                  "/admin community-group-create",
+                  "/admin community-member-add",
+                  "/admin dismantle-community"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.actions.help.topic.communities.instruction"
+                ],
+                "keywords": [
+                  "community",
+                  "child group",
+                  "unlink",
+                  "create"
+                ]
+              },
+              {
+                "topicId": "lifecycle",
+                "titleKey": "official.admin-assistant.actions.help.topic.lifecycle.title",
+                "summaryKey": "official.admin-assistant.actions.help.topic.lifecycle.summary",
+                "order": 60,
+                "commands": [
+                  "/admin leave",
+                  "/admin create-group",
+                  "/admin delete-chat",
+                  "/admin dismantle-group"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.actions.help.topic.lifecycle.instruction"
+                ],
+                "keywords": [
+                  "group",
+                  "create",
+                  "leave",
+                  "delete",
+                  "dismantle"
+                ]
+              },
+              {
+                "topicId": "create-subgroup",
+                "titleKey": "official.admin-assistant.subgroups.help.create.title",
+                "summaryKey": "official.admin-assistant.subgroups.help.create.summary",
+                "order": 10,
+                "commands": [
+                  "/group create"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.subgroups.help.create.instruction"
+                ],
+                "exampleKeys": [
+                  "official.admin-assistant.subgroups.help.create.example"
+                ],
+                "keywords": [
+                  "create",
+                  "child group",
+                  "members"
+                ],
+                "availability": {
+                  "invocation": "group_only",
+                  "requiredAccessPlane": "group_member"
+                }
+              },
+              {
+                "topicId": "edit-subgroup",
+                "titleKey": "official.admin-assistant.subgroups.help.edit.title",
+                "summaryKey": "official.admin-assistant.subgroups.help.edit.summary",
+                "order": 20,
+                "commands": [
+                  "/admin title",
+                  "/admin description"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.subgroups.help.edit.instruction"
+                ],
+                "exampleKeys": [
+                  "official.admin-assistant.subgroups.help.title.example"
+                ],
+                "keywords": [
+                  "title",
+                  "description",
+                  "rename"
+                ],
+                "availability": {
+                  "invocation": "group_only",
+                  "requiredAccessPlane": "group_member"
+                }
+              },
+              {
+                "topicId": "pin-messages",
+                "titleKey": "official.admin-assistant.subgroups.help.pin.title",
+                "summaryKey": "official.admin-assistant.subgroups.help.pin.summary",
+                "order": 30,
+                "commands": [
+                  "/admin pin",
+                  "/admin unpin"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.subgroups.help.pin.instruction"
+                ],
+                "exampleKeys": [
+                  "official.admin-assistant.subgroups.help.pin.example"
+                ],
+                "keywords": [
+                  "pin",
+                  "unpin",
+                  "message"
+                ],
+                "availability": {
+                  "invocation": "group_only",
+                  "requiredAccessPlane": "group_member"
+                }
+              },
+              {
+                "topicId": "native-whatsapp-administration",
+                "titleKey": "official.admin-assistant.native.help.title",
+                "summaryKey": "official.admin-assistant.native.help.summary",
+                "commands": [
+                  "/admin native-reports",
+                  "/admin past-members",
+                  "/admin advanced-chat-privacy",
+                  "/admin attach-group",
+                  "/admin subgroup-suggestions",
+                  "/admin subgroup-suggestion",
+                  "/report-native"
+                ],
+                "order": 65
+              },
+              {
+                "topicId": "moderate-members",
+                "titleKey": "official.admin-assistant.help.moderate.title",
+                "summaryKey": "official.admin-assistant.help.moderate.summary",
+                "order": 10,
+                "commands": [
+                  "/admin status",
+                  "/admin suspend",
+                  "/admin expel",
+                  "/admin lift",
+                  "/admin extend",
+                  "/admin cases",
+                  "/admin warn",
+                  "/admin pardon",
+                  "/admin warnings",
+                  "/admin lock",
+                  "/admin unlock",
+                  "/admin test",
+                  "/admin resolve"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.help.moderate.instruction"
+                ],
+                "exampleKeys": [
+                  "official.admin-assistant.help.moderate.example"
+                ],
+                "keywords": [
+                  "suspend",
+                  "expel",
+                  "ban",
+                  "kick",
+                  "warn",
+                  "lift",
+                  "lock"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "permission": "plugin.admin-assistant.moderate"
+                }
+              },
+              {
+                "topicId": "report-message",
+                "titleKey": "official.admin-assistant.help.report.title",
+                "summaryKey": "official.admin-assistant.help.report.summaryModerators",
+                "order": 20,
+                "commands": [
+                  "/report"
+                ],
+                "instructionKeys": [
+                  "official.admin-assistant.help.report.instructionModerators"
+                ],
+                "exampleKeys": [
+                  "official.admin-assistant.help.report.example"
+                ],
+                "keywords": [
+                  "report",
+                  "spam",
+                  "abuse",
+                  "denunciar"
+                ],
+                "availability": {
+                  "invocation": "group_only",
+                  "requiresCurrentManagedGroupMembership": true
+                }
+              }
+            ]
+          },
+          "roles": [
+            {
+              "key": "group-admin",
+              "labelKey": "official.admin-assistant.role.group.label",
+              "descriptionKey": "official.admin-assistant.role.group.description",
+              "permissions": [
+                "plugin.admin-assistant.moderate",
+                "plugin.admin-assistant.group-info"
+              ]
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.community-subgroups.v1",
+              "methods": [
+                {
+                  "name": "createManagedSubgroupCandidate",
+                  "access": "mutation",
+                  "timeoutMs": 120000
+                },
+                {
+                  "name": "reconcileManagedSubgroupCreator",
+                  "access": "mutation",
+                  "timeoutMs": 120000
+                },
+                {
+                  "name": "configureManagedSubgroup",
+                  "access": "mutation",
+                  "timeoutMs": 120000
+                },
+                {
+                  "name": "completeManagedSubgroup",
+                  "access": "mutation",
+                  "timeoutMs": 120000
+                }
+              ]
+            },
+            {
+              "serviceId": "official.community-admin.rules.v1",
+              "methods": [
+                {
+                  "name": "getPublished",
+                  "access": "read"
+                }
+              ]
+            },
+            {
+              "serviceId": "official.community-admin.standings.v1",
+              "description": "Active suspensions and expulsions of a scope, for plugins that act on moderation decisions.",
+              "methods": [
+                {
+                  "name": "active",
+                  "access": "read",
+                  "timeoutMs": 10000
+                }
+              ]
+            },
+            {
+              "serviceId": "official.admin-assistant.join-requests.v1",
+              "description": "Who this plugin keeps out of a group right now, and the groups that must keep join approval on.",
+              "methods": [
+                {
+                  "name": "check",
+                  "access": "read",
+                  "timeoutMs": 10000
+                },
+                {
+                  "name": "approvalRequired",
+                  "access": "read",
+                  "timeoutMs": 10000
+                },
+                {
+                  "name": "refer",
+                  "access": "mutation",
+                  "timeoutMs": 10000
+                }
+              ]
+            },
+            {
+              "serviceId": "official.admin-assistant.group-policy.v1",
+              "description": "Carries out the group policy of Community Governor and reports how each group is.",
+              "methods": [
+                {
+                  "name": "apply",
+                  "access": "mutation",
+                  "timeoutMs": 10000
+                },
+                {
+                  "name": "state",
+                  "access": "read",
+                  "timeoutMs": 10000
+                },
+                {
+                  "name": "categories",
+                  "access": "read",
+                  "timeoutMs": 10000
+                }
+              ]
+            },
+            {
+              "serviceId": "official.admin-assistant.door.v1",
+              "description": "The welcome group as the way into a governed community: what a welcomed newcomer waits for, and their welcome.",
+              "methods": [
+                {
+                  "name": "state",
+                  "access": "read",
+                  "timeoutMs": 10000
+                },
+                {
+                  "name": "waiting",
+                  "access": "read",
+                  "timeoutMs": 10000
+                },
+                {
+                  "name": "welcomed",
+                  "access": "mutation",
+                  "timeoutMs": 10000
+                }
+              ]
+            },
+            {
+              "serviceId": "official.admin-assistant.subgroup-suggestions.v1",
+              "description": "Lists the suggested community groups this plugin rejected because only the bots are admins there.",
+              "methods": [
+                {
+                  "name": "rejections",
+                  "access": "read",
+                  "timeoutMs": 10000
+                }
+              ]
+            }
+          ],
+          "operationCatalogVersion": 1,
+          "operationPermissions": [
+            {
+              "id": "official.admin-assistant.moderate",
+              "action": "plugin.admin-assistant.moderate",
+              "title": "Moderate members",
+              "description": "Apply and manage moderation decisions.",
+              "titleKey": "official.admin-assistant.actions.help.topic.messages.title",
+              "descriptionKey": "official.admin-assistant.actions.help.topic.messages.summary",
+              "defaultAccess": "explicit"
+            },
+            {
+              "id": "official.admin-assistant.read-group",
+              "action": "plugin.admin-assistant.group-info",
+              "title": "Read group administration information",
+              "description": "Inspect group administration and membership details.",
+              "titleKey": "official.admin-assistant.actions.help.topic.members.title",
+              "descriptionKey": "official.admin-assistant.actions.help.topic.members.summary",
+              "defaultAccess": "explicit"
+            },
+            {
+              "id": "official.admin-assistant.edit-settings",
+              "action": "plugin.admin-assistant.group-settings",
+              "title": "Change group settings",
+              "description": "Change group information, access and retention settings.",
+              "titleKey": "official.admin-assistant.actions.help.topic.settings.title",
+              "descriptionKey": "official.admin-assistant.actions.help.topic.settings.summary",
+              "defaultAccess": "explicit"
+            },
+            {
+              "id": "official.admin-assistant.change-structure",
+              "action": "plugin.admin-assistant.structure",
+              "title": "Manage group structure",
+              "description": "Create, link and administer groups and communities.",
+              "titleKey": "official.admin-assistant.actions.help.topic.communities.title",
+              "descriptionKey": "official.admin-assistant.actions.help.topic.communities.summary",
+              "defaultAccess": "explicit"
+            },
+            {
+              "id": "official.admin-assistant.send",
+              "action": "plugin.admin-assistant.send",
+              "title": "Send messages as the bot",
+              "description": "Send authorized messages and attachments through the bot.",
+              "titleKey": "official.admin-assistant.actions.help.topic.messages.title",
+              "descriptionKey": "official.admin-assistant.actions.help.topic.messages.summary",
+              "defaultAccess": "explicit"
+            }
+          ],
+          "databases": [
+            {
+              "name": "moderation",
+              "engine": "sqlite",
+              "scope": "account",
+              "migrations": "migrations/moderation"
+            }
+          ],
+          "dataVersion": "1",
+          "scopeClock": {
+            "timezoneConfigPaths": [
+              "etiquette.quietHours.timezone"
+            ]
+          },
+          "cancellation": {
+            "workflows": [
+              {
+                "id": "subgroup-create",
+                "description": "Guided subgroup creation before the managed group is created.",
+                "mode": "core-flow",
+                "scope": "actor-chat",
+                "commands": [
+                  "/group create"
+                ],
+                "cancellableStates": [
+                  "active"
+                ],
+                "terminalStates": [
+                  "completed",
+                  "cancelled",
+                  "expired"
+                ],
+                "effects": [
+                  "discard-subgroup-draft"
+                ]
+              },
+              {
+                "id": "pin-duration",
+                "description": "Guided pin-duration choice before a quoted message is pinned.",
+                "mode": "core-flow",
+                "scope": "actor-chat",
+                "commands": [
+                  "/admin pin"
+                ],
+                "cancellableStates": [
+                  "active"
+                ],
+                "terminalStates": [
+                  "completed",
+                  "cancelled",
+                  "expired"
+                ],
+                "effects": [
+                  "discard-pin-draft"
+                ]
+              }
+            ]
+          },
+          "integrations": [
+            {
+              "pluginId": "official.event-manager",
+              "versionRange": ">=0.32.0",
+              "description": "Checks whether an event owns a subgroup before allowing members to change its title, and can offer an event to whoever suggested a group this plugin rejected."
+            },
+            {
+              "pluginId": "official.nl-assistant",
+              "versionRange": "*",
+              "description": "Makes eligible group administrative actions available through the assistant."
+            },
+            {
+              "pluginId": "official.onboarding",
+              "versionRange": ">=0.7.0",
+              "description": "Shows the published rules in welcomes and creates its welcome group here. Until its 0.22.0 its welcome gate could decide on join requests, after suspensions, expulsions and raid locks; the gate is Community Governor’s since then, carried out here as the door."
+            },
+            {
+              "pluginId": "official.bot-news",
+              "versionRange": ">=0.1.0",
+              "description": "Reports rule changes in the bot news and creates its updates group here. Required join approval leaves the updates group alone, so members can join it with its link."
+            },
+            {
+              "pluginId": "official.community-governor",
+              "versionRange": ">=0.1.0",
+              "description": "Carries out its policy: who is an admin, how people get in and who shares links. Where only the bots are admins, it rejects the groups members suggest. Commands against a kept policy are refused and not listed."
+            },
+            {
+              "pluginId": "official.chat-archive",
+              "versionRange": "^1.0.0",
+              "description": "Limits what suspended and expelled members can read in the archive."
+            },
+            {
+              "pluginId": "official.integration-manager",
+              "versionRange": "^1.0.0",
+              "description": "Shows suspended members as suspended in the connected workspace."
+            }
+          ],
+          "assistant": {
+            "summary": "Moderates groups linked to the Shared Settings. It handles suspensions, expulsions, member reports, spam and raid protection, and group rules.",
+            "useCases": [
+              "Suspend a member for a number of days: they are removed from every group here and added back when it ends.",
+              "Expel a member: they are removed from every group here and kept out.",
+              "Take member reports and let admins act on them privately.",
+              "Remove obvious spam, lock a group during a raid, and warn about etiquette rules."
+            ],
+            "prerequisites": [
+              "enabled=true in the target scope.",
+              "Groups must be in MANAGE mode, with the bot as admin, for removals, deletions and locks.",
+              "WABP core API 0.3.24 or later, for member standings."
+            ],
+            "limitations": [
+              "Only admins of the authority groups may moderate; the bot by itself only expels obvious spam from members who joined recently.",
+              "What a suspension or expulsion means for other host features (for example chat history) is decided by the host, not this plugin.",
+              "dryRun=true (the default) only records decisions in the audit log."
+            ],
+            "workflows": [
+              {
+                "intent": "community_rules",
+                "description": "Show the published rules for the current scope.",
+                "commands": [
+                  "/rules"
+                ]
+              },
+              {
+                "intent": "moderation_case",
+                "description": "Suspend, expel, lift or extend.",
+                "commands": [
+                  "/admin suspend",
+                  "/admin expel",
+                  "/admin lift",
+                  "/admin extend"
+                ]
+              },
+              {
+                "intent": "moderation_report",
+                "description": "Report a message, or act on a report.",
+                "commands": [
+                  "/report",
+                  "/admin resolve"
+                ]
+              },
+              {
+                "intent": "moderation_status",
+                "description": "Show settings, cases and warnings.",
+                "commands": [
+                  "/admin status",
+                  "/admin cases",
+                  "/admin warnings"
+                ]
+              }
+            ]
+          },
+          "externalActions": [],
+          "consoleOperations": [],
+          "operatorConsole": {
+            "configPaths": [
+              "enabled",
+              "requireConfirmForHighRisk",
+              "fanout.enabled",
+              "fanout.requireExplicitFlag",
+              "fanout.maxTargets",
+              "fanout.includeParentByDefault",
+              "maxParticipants",
+              "creationPolicy.infoEditPermission",
+              "creationPolicy.sendMessagesPermission",
+              "creationPolicy.memberAddPermission",
+              "creationPolicy.joinApproval",
+              "creationPolicy.disappearingMessages",
+              "creationPolicy.parentGroupCreatePermission",
+              "creationPolicy.parentMemberAddPermission",
+              "creationPolicy.historySharePermission",
+              "joinApproval.policy",
+              "joinApproval.autoApprove",
+              "dryRun",
+              "exemptGroupChatIds",
+              "suspension.defaultDays",
+              "suspension.maxDays",
+              "suspension.noticeExtra",
+              "expulsion.noticeExtra",
+              "reports.enabled",
+              "warnings.ttlDays",
+              "warnings.alertAt",
+              "shield.newMemberHours",
+              "shield.inviteLinkPolicy",
+              "shield.linkPolicy",
+              "shield.allowedDomains",
+              "shield.blockedDomains",
+              "shield.bannedPhrases",
+              "shield.bannedPhrasePolicy",
+              "shield.flood.enabled",
+              "shield.flood.maxMessages",
+              "shield.flood.windowSeconds",
+              "shield.flood.policy",
+              "shield.raid.enabled",
+              "shield.raid.maxJoins",
+              "shield.raid.windowSeconds",
+              "shield.raid.lockMinutes",
+              "shield.raid.revokeInvite",
+              "etiquette.stickerBurst.enabled",
+              "etiquette.stickerBurst.maxStickers",
+              "etiquette.stickerBurst.windowSeconds",
+              "etiquette.stickerBurst.policy",
+              "etiquette.forwardedChains.enabled",
+              "etiquette.forwardedChains.policy",
+              "etiquette.mediaBlockedGroupChatIds",
+              "etiquette.mediaPolicy",
+              "etiquette.quietHours.enabled",
+              "etiquette.quietHours.start",
+              "etiquette.quietHours.end",
+              "etiquette.quietHours.timezone",
+              "etiquette.quietHours.groupChatIds",
+              "etiquette.quietHours.policy",
+              "withheldCommands",
+              "offered.promote",
+              "offered.joinApproval",
+              "offered.communityGroupCreate",
+              "offered.communityMemberAdd",
+              "offered.reportToAdmin",
+              "offered.groupCreate",
+              "rulebook",
+              "legacyRulesForReview"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.enabled",
+                "path": "enabled",
+                "label": "Admin Assistant",
+                "description": "Switch Admin Assistant on in these Shared Settings. Give the Mod role in People and roles to the people who should moderate.",
+                "section": "General",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Switch Admin Assistant on in these Shared Settings. Give the Mod role in People and roles to the people who should moderate."
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.rulebook",
+                "path": "rulebook",
+                "label": "Published group rules",
+                "description": "Members see these rules in order. Use a stable ID for each rule. Moderators review rules without an automatic check.",
+                "section": "Group rules",
+                "order": 20,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "required": true
+                      },
+                      "text": {
+                        "type": "string",
+                        "required": true,
+                        "max": 4000
+                      },
+                      "checks": {
+                        "type": "array",
+                        "items": {
+                          "type": "enum",
+                          "enum": [
+                            {
+                              "value": "invite-link",
+                              "label": "invite-link"
+                            },
+                            {
+                              "value": "link",
+                              "label": "link"
+                            },
+                            {
+                              "value": "phrase",
+                              "label": "phrase"
+                            },
+                            {
+                              "value": "flood",
+                              "label": "flood"
+                            },
+                            {
+                              "value": "sticker-burst",
+                              "label": "sticker-burst"
+                            },
+                            {
+                              "value": "forwarded",
+                              "label": "forwarded"
+                            },
+                            {
+                              "value": "media",
+                              "label": "media"
+                            },
+                            {
+                              "value": "quiet-hours",
+                              "label": "quiet-hours"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "ui": {
+                  "widget": "json",
+                  "helpText": "Members see these rules in order. Use a stable ID for each rule. Moderators review rules without an automatic check."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.joinApproval.policy",
+                "path": "joinApproval.policy",
+                "label": "Require approval to join",
+                "description": "Where admins must approve join requests: nowhere new, only in new subgroups, or in every existing and new group and subgroup that members can join directly. In a community Community Governor governs, its policy decides instead (join approval is on in every group there); this applies elsewhere.",
+                "section": "Join approval",
+                "order": 30,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "leave",
+                      "label": "Keep existing settings"
+                    },
+                    {
+                      "value": "new-subgroups",
+                      "label": "New subgroups only"
+                    },
+                    {
+                      "value": "require",
+                      "label": "Every managed group"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "Where admins must approve join requests: nowhere new, only in new subgroups, or in every existing and new group and subgroup that members can join directly. In a community Community Governor governs, its policy decides instead (join approval is on in every group there); this applies elsewhere.",
+                  "options": [
+                    {
+                      "value": "leave",
+                      "label": "Keep existing settings"
+                    },
+                    {
+                      "value": "new-subgroups",
+                      "label": "New subgroups only"
+                    },
+                    {
+                      "value": "require",
+                      "label": "Every managed group"
+                    }
+                  ]
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.joinApproval.autoApprove",
+                "path": "joinApproval.autoApprove",
+                "label": "Approve join requests automatically",
+                "description": "Let in at once whoever asks to join, unless they are suspended or expelled, a raid lock is on, or another plugin’s gate decides there. In a community Community Governor governs, its policy decides instead (its settings “Admission to the community” and “Moving between groups”); this applies elsewhere.",
+                "section": "Join approval",
+                "order": 40,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Let in at once whoever asks to join, unless they are suspended or expelled, a raid lock is on, or another plugin’s gate decides there. In a community Community Governor governs, its policy decides instead (its settings “Admission to the community” and “Moving between groups”); this applies elsewhere."
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.requireConfirmForHighRisk",
+                "path": "requireConfirmForHighRisk",
+                "label": "Confirm high-risk actions",
+                "description": "Require confirmation before high-risk admin actions.",
+                "section": "Admin actions",
+                "order": 50,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Require confirmation before high-risk admin actions."
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.fanout.enabled",
+                "path": "fanout.enabled",
+                "label": "Community-wide actions",
+                "description": "Allow authorized actions in multiple managed groups.",
+                "section": "Admin actions",
+                "order": 60,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Allow authorized actions in multiple managed groups."
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.fanout.requireExplicitFlag",
+                "path": "fanout.requireExplicitFlag",
+                "label": "Several groups only with --fanout",
+                "description": "On: a group action runs in several groups only when the command adds --fanout children or --fanout all. Off: with community-wide actions on, every group action runs in all of the community’s groups.",
+                "section": "Admin actions",
+                "order": 70,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "On: a group action runs in several groups only when the command adds --fanout children or --fanout all. Off: with community-wide actions on, every group action runs in all of the community’s groups."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.fanout.maxTargets",
+                "path": "fanout.maxTargets",
+                "label": "Maximum groups per command",
+                "description": "Limit community-wide actions to this many groups.",
+                "section": "Admin actions",
+                "order": 80,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 250
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Limit community-wide actions to this many groups."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.fanout.includeParentByDefault",
+                "path": "fanout.includeParentByDefault",
+                "label": "Include the community itself",
+                "description": "Also act on the community itself with --fanout children. --fanout all always includes it.",
+                "section": "Admin actions",
+                "order": 90,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Also act on the community itself with --fanout children. --fanout all always includes it."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.maxParticipants",
+                "path": "maxParticipants",
+                "label": "Most people added to a new subgroup",
+                "description": "When a new subgroup is created with its people already chosen (for example everyone who voted to come to an event), at most this many are added; the rest are left out.",
+                "section": "Group creation",
+                "order": 30,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 256
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "When a new subgroup is created with its people already chosen (for example everyone who voted to come to an event), at most this many are added; the rest are left out."
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.creationPolicy.infoEditPermission",
+                "path": "creationPolicy.infoEditPermission",
+                "label": "Edit group info",
+                "description": "Choose who can edit the new subgroup name, icon, description, and settings.",
+                "section": "Group creation",
+                "order": 110,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "all_members",
+                      "label": "All members"
+                    },
+                    {
+                      "value": "admins_only",
+                      "label": "Only admins"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "all_members",
+                      "label": "All members"
+                    },
+                    {
+                      "value": "admins_only",
+                      "label": "Only admins"
+                    }
+                  ],
+                  "helpText": "Choose who can edit the new subgroup name, icon, description, and settings."
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.creationPolicy.sendMessagesPermission",
+                "path": "creationPolicy.sendMessagesPermission",
+                "label": "Send messages",
+                "description": "Choose whether all members or only admins can send messages in new subgroups.",
+                "section": "Group creation",
+                "order": 120,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "all_members",
+                      "label": "All members"
+                    },
+                    {
+                      "value": "admins_only",
+                      "label": "Only admins"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "all_members",
+                      "label": "All members"
+                    },
+                    {
+                      "value": "admins_only",
+                      "label": "Only admins"
+                    }
+                  ],
+                  "helpText": "Choose whether all members or only admins can send messages in new subgroups."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.creationPolicy.memberAddPermission",
+                "path": "creationPolicy.memberAddPermission",
+                "label": "Add members and share invite links in new subgroups",
+                "description": "Choose who can add members and create or share invite links in new subgroups. In a community Community Governor governs, its policy decides instead: join approval is on there, so people a member adds wait for approval, and with its welcome gate on only admins share links. This applies elsewhere.",
+                "section": "Group creation",
+                "order": 130,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "all_members",
+                      "label": "All members"
+                    },
+                    {
+                      "value": "admins_only",
+                      "label": "Only admins"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "all_members",
+                      "label": "All members"
+                    },
+                    {
+                      "value": "admins_only",
+                      "label": "Only admins"
+                    }
+                  ],
+                  "helpText": "Choose who can add members and create or share invite links in new subgroups. In a community Community Governor governs, its policy decides instead: join approval is on there, so people a member adds wait for approval, and with its welcome gate on only admins share links. This applies elsewhere."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.creationPolicy.disappearingMessages",
+                "path": "creationPolicy.disappearingMessages",
+                "label": "Disappearing messages",
+                "description": "Set the disappearing-message timer for new subgroups.",
+                "section": "Group creation",
+                "order": 150,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "off",
+                      "label": "Off"
+                    },
+                    {
+                      "value": "24h",
+                      "label": "24 hours"
+                    },
+                    {
+                      "value": "7d",
+                      "label": "7 days"
+                    },
+                    {
+                      "value": "90d",
+                      "label": "90 days"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "off",
+                      "label": "Off"
+                    },
+                    {
+                      "value": "24h",
+                      "label": "24 hours"
+                    },
+                    {
+                      "value": "7d",
+                      "label": "7 days"
+                    },
+                    {
+                      "value": "90d",
+                      "label": "90 days"
+                    }
+                  ],
+                  "helpText": "Set the disappearing-message timer for new subgroups."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.creationPolicy.historySharePermission",
+                "path": "creationPolicy.historySharePermission",
+                "label": "Who can share message history",
+                "description": "Choose who may share message history in new subgroups when WhatsApp offers that choice. This does not turn history sending on.",
+                "section": "Group creation",
+                "order": 160,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "all_members",
+                      "label": "All members"
+                    },
+                    {
+                      "value": "admins_only",
+                      "label": "Only admins"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "all_members",
+                      "label": "All members"
+                    },
+                    {
+                      "value": "admins_only",
+                      "label": "Only admins"
+                    }
+                  ],
+                  "helpText": "Choose who may share message history in new subgroups when WhatsApp offers that choice. This does not turn history sending on."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.creationPolicy.parentGroupCreatePermission",
+                "path": "creationPolicy.parentGroupCreatePermission",
+                "label": "Who can create groups in the community",
+                "description": "Set for the whole community each time a new subgroup is created. Some WhatsApp connections cannot change it. In a community Community Governor governs, its policy decides instead (only admins); this applies elsewhere.",
+                "section": "Group creation",
+                "order": 200,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "everyone",
+                      "label": "Everyone"
+                    },
+                    {
+                      "value": "community_admins",
+                      "label": "Only community admins"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "everyone",
+                      "label": "Everyone"
+                    },
+                    {
+                      "value": "community_admins",
+                      "label": "Only community admins"
+                    }
+                  ],
+                  "helpText": "Set for the whole community each time a new subgroup is created. Some WhatsApp connections cannot change it. In a community Community Governor governs, its policy decides instead (only admins); this applies elsewhere."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.creationPolicy.parentMemberAddPermission",
+                "path": "creationPolicy.parentMemberAddPermission",
+                "label": "Who can add members to the community",
+                "description": "Set for the whole community each time a new subgroup is created. People added to the community itself skip join approval. Some WhatsApp connections cannot change it. In a community Community Governor governs, its policy decides instead (only admins); this applies elsewhere.",
+                "section": "Group creation",
+                "order": 210,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "everyone",
+                      "label": "Everyone"
+                    },
+                    {
+                      "value": "community_admins",
+                      "label": "Only community admins"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "everyone",
+                      "label": "Everyone"
+                    },
+                    {
+                      "value": "community_admins",
+                      "label": "Only community admins"
+                    }
+                  ],
+                  "helpText": "Set for the whole community each time a new subgroup is created. People added to the community itself skip join approval. Some WhatsApp connections cannot change it. In a community Community Governor governs, its policy decides instead (only admins); this applies elsewhere."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.dryRun",
+                "path": "dryRun",
+                "label": "Dry run",
+                "description": "Only record what would happen in the audit log; nothing is deleted, removed or sent.",
+                "section": "General",
+                "order": 100,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Only record what would happen in the audit log; nothing is deleted, removed or sent."
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.exemptGroupChatIds",
+                "path": "exemptGroupChatIds",
+                "label": "Groups moderation leaves alone",
+                "description": "Admin Assistant’s moderation never acts in these groups: no spam, raid or etiquette checks, and suspensions and expulsions neither remove anyone from them nor keep anyone out. Join requests there are answered only where Community Governor’s policy decides who gets in; elsewhere they stay with the group’s admins. Members can still use /report there.",
+                "section": "General",
+                "order": 110,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Group",
+                  "helpText": "Admin Assistant’s moderation never acts in these groups: no spam, raid or etiquette checks, and suspensions and expulsions neither remove anyone from them nor keep anyone out. Join requests there are answered only where Community Governor’s policy decides who gets in; elsewhere they stay with the group’s admins. Members can still use /report there."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.reports.enabled",
+                "path": "reports.enabled",
+                "label": "Member reports",
+                "description": "Let members report a message to the admins with /report.",
+                "section": "Reports and warnings",
+                "order": 120,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Let members report a message to the admins with /report."
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.warnings.ttlDays",
+                "path": "warnings.ttlDays",
+                "label": "Warnings last",
+                "description": "Days a warning stays active.",
+                "section": "Reports and warnings",
+                "order": 130,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 365,
+                  "unit": "days"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Days a warning stays active."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.warnings.alertAt",
+                "path": "warnings.alertAt",
+                "label": "Alert admins at",
+                "description": "Tell the admins when a member reaches this many active warnings.",
+                "section": "Reports and warnings",
+                "order": 140,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 50
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Tell the admins when a member reaches this many active warnings."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.suspension.defaultDays",
+                "path": "suspension.defaultDays",
+                "label": "Default suspension",
+                "description": "Length of a suspension when the command gives none.",
+                "section": "Suspensions and expulsions",
+                "order": 150,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 365,
+                  "unit": "days"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Length of a suspension when the command gives none."
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.suspension.maxDays",
+                "path": "suspension.maxDays",
+                "label": "Longest suspension",
+                "description": "Longest suspension an admin may give.",
+                "section": "Suspensions and expulsions",
+                "order": 160,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 3650,
+                  "unit": "days"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Longest suspension an admin may give."
+                },
+                "machineRead": true
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.suspension.noticeExtra",
+                "path": "suspension.noticeExtra",
+                "label": "Suspension notice extra",
+                "description": "Extra text added to the private message a suspended member receives, for example where to keep reading the group history.",
+                "section": "Suspensions and expulsions",
+                "order": 170,
+                "schema": {
+                  "type": "string",
+                  "max": 1000
+                },
+                "ui": {
+                  "widget": "text",
+                  "multiline": true,
+                  "helpText": "Extra text added to the private message a suspended member receives, for example where to keep reading the group history."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.expulsion.noticeExtra",
+                "path": "expulsion.noticeExtra",
+                "label": "Expulsion notice extra",
+                "description": "Extra text added to the private message an expelled member receives.",
+                "section": "Suspensions and expulsions",
+                "order": 180,
+                "schema": {
+                  "type": "string",
+                  "max": 1000
+                },
+                "ui": {
+                  "widget": "text",
+                  "multiline": true,
+                  "helpText": "Extra text added to the private message an expelled member receives."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.newMemberHours",
+                "path": "shield.newMemberHours",
+                "label": "New member period (hours)",
+                "description": "Hours after joining during which spam can lead to automatic expulsion.",
+                "section": "Spam and raid shield",
+                "order": 190,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 720
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Hours after joining during which spam can lead to automatic expulsion."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.inviteLinkPolicy",
+                "path": "shield.inviteLinkPolicy",
+                "label": "Group invite links",
+                "description": "What to do with WhatsApp group or channel invite links.",
+                "section": "Spam and raid shield",
+                "order": 200,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "off",
+                      "label": "Off"
+                    },
+                    {
+                      "value": "audit",
+                      "label": "Record only"
+                    },
+                    {
+                      "value": "warn",
+                      "label": "Warn"
+                    },
+                    {
+                      "value": "delete",
+                      "label": "Delete"
+                    },
+                    {
+                      "value": "delete-and-warn",
+                      "label": "Delete and warn"
+                    },
+                    {
+                      "value": "expel-new-members",
+                      "label": "Expel new members"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "What to do with WhatsApp group or channel invite links."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.linkPolicy",
+                "path": "shield.linkPolicy",
+                "label": "Other links",
+                "description": "What to do with links outside the allowed sites (or to the blocked sites, when listed).",
+                "section": "Spam and raid shield",
+                "order": 210,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "off",
+                      "label": "Off"
+                    },
+                    {
+                      "value": "audit",
+                      "label": "Record only"
+                    },
+                    {
+                      "value": "warn",
+                      "label": "Warn"
+                    },
+                    {
+                      "value": "delete",
+                      "label": "Delete"
+                    },
+                    {
+                      "value": "delete-and-warn",
+                      "label": "Delete and warn"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "What to do with links outside the allowed sites (or to the blocked sites, when listed)."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.allowedDomains",
+                "path": "shield.allowedDomains",
+                "label": "Allowed sites",
+                "description": "Sites whose links are always fine.",
+                "section": "Spam and raid shield",
+                "order": 220,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "tags",
+                  "helpText": "Sites whose links are always fine."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.blockedDomains",
+                "path": "shield.blockedDomains",
+                "label": "Blocked sites",
+                "description": "When set, only links to these sites count as violations.",
+                "section": "Spam and raid shield",
+                "order": 230,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "tags",
+                  "helpText": "When set, only links to these sites count as violations."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.bannedPhrases",
+                "path": "shield.bannedPhrases",
+                "label": "Banned phrases",
+                "description": "Words or phrases that are not allowed.",
+                "section": "Spam and raid shield",
+                "order": 240,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "tags",
+                  "helpText": "Words or phrases that are not allowed."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.bannedPhrasePolicy",
+                "path": "shield.bannedPhrasePolicy",
+                "label": "Banned phrase action",
+                "description": "What to do when a banned phrase appears.",
+                "section": "Spam and raid shield",
+                "order": 250,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "off",
+                      "label": "Off"
+                    },
+                    {
+                      "value": "audit",
+                      "label": "Record only"
+                    },
+                    {
+                      "value": "warn",
+                      "label": "Warn"
+                    },
+                    {
+                      "value": "delete",
+                      "label": "Delete"
+                    },
+                    {
+                      "value": "delete-and-warn",
+                      "label": "Delete and warn"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "What to do when a banned phrase appears."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.flood.enabled",
+                "path": "shield.flood.enabled",
+                "label": "Flood protection",
+                "description": "Act when someone sends too many messages at once.",
+                "section": "Spam and raid shield",
+                "order": 260,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Act when someone sends too many messages at once."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.flood.maxMessages",
+                "path": "shield.flood.maxMessages",
+                "label": "Flood messages",
+                "description": "Messages allowed within the flood window.",
+                "section": "Spam and raid shield",
+                "order": 270,
+                "schema": {
+                  "type": "number",
+                  "min": 2,
+                  "max": 500
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Messages allowed within the flood window."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.flood.windowSeconds",
+                "path": "shield.flood.windowSeconds",
+                "label": "Flood window",
+                "description": "Length of the flood window.",
+                "section": "Spam and raid shield",
+                "order": 280,
+                "schema": {
+                  "type": "number",
+                  "min": 5,
+                  "max": 3600,
+                  "unit": "seconds"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Length of the flood window."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.flood.policy",
+                "path": "shield.flood.policy",
+                "label": "Flood action",
+                "description": "What to do with a flood.",
+                "section": "Spam and raid shield",
+                "order": 290,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "off",
+                      "label": "Off"
+                    },
+                    {
+                      "value": "audit",
+                      "label": "Record only"
+                    },
+                    {
+                      "value": "warn",
+                      "label": "Warn"
+                    },
+                    {
+                      "value": "delete",
+                      "label": "Delete"
+                    },
+                    {
+                      "value": "delete-and-warn",
+                      "label": "Delete and warn"
+                    },
+                    {
+                      "value": "expel-new-members",
+                      "label": "Expel new members"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "What to do with a flood."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.raid.enabled",
+                "path": "shield.raid.enabled",
+                "label": "Raid protection",
+                "description": "Lock a group briefly when many people join at once.",
+                "section": "Spam and raid shield",
+                "order": 300,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Lock a group briefly when many people join at once."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.raid.maxJoins",
+                "path": "shield.raid.maxJoins",
+                "label": "Raid joins",
+                "description": "Joins within the raid window that count as a raid.",
+                "section": "Spam and raid shield",
+                "order": 310,
+                "schema": {
+                  "type": "number",
+                  "min": 2,
+                  "max": 1000
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Joins within the raid window that count as a raid."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.raid.windowSeconds",
+                "path": "shield.raid.windowSeconds",
+                "label": "Raid window",
+                "description": "Length of the raid window.",
+                "section": "Spam and raid shield",
+                "order": 320,
+                "schema": {
+                  "type": "number",
+                  "min": 10,
+                  "max": 86400,
+                  "unit": "seconds"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Length of the raid window."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.raid.lockMinutes",
+                "path": "shield.raid.lockMinutes",
+                "label": "Raid lock",
+                "description": "How long the group stays admin-only after a raid.",
+                "section": "Spam and raid shield",
+                "order": 330,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 1440,
+                  "unit": "minutes"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "How long the group stays admin-only after a raid."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.shield.raid.revokeInvite",
+                "path": "shield.raid.revokeInvite",
+                "label": "Reset invite link on raid",
+                "description": "Also reset the group invite link when a raid is detected.",
+                "section": "Spam and raid shield",
+                "order": 340,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Also reset the group invite link when a raid is detected."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.stickerBurst.enabled",
+                "path": "etiquette.stickerBurst.enabled",
+                "label": "Sticker bursts",
+                "description": "Act when someone sends many stickers in a row.",
+                "section": "Group etiquette",
+                "order": 350,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Act when someone sends many stickers in a row."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.stickerBurst.maxStickers",
+                "path": "etiquette.stickerBurst.maxStickers",
+                "label": "Stickers allowed",
+                "description": "Stickers allowed within the window.",
+                "section": "Group etiquette",
+                "order": 360,
+                "schema": {
+                  "type": "number",
+                  "min": 1,
+                  "max": 100
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Stickers allowed within the window."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.stickerBurst.windowSeconds",
+                "path": "etiquette.stickerBurst.windowSeconds",
+                "label": "Sticker window",
+                "description": "Length of the sticker window.",
+                "section": "Group etiquette",
+                "order": 370,
+                "schema": {
+                  "type": "number",
+                  "min": 5,
+                  "max": 3600,
+                  "unit": "seconds"
+                },
+                "ui": {
+                  "widget": "number",
+                  "helpText": "Length of the sticker window."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.stickerBurst.policy",
+                "path": "etiquette.stickerBurst.policy",
+                "label": "Sticker burst action",
+                "description": "What to do with a sticker burst.",
+                "section": "Group etiquette",
+                "order": 380,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "off",
+                      "label": "Off"
+                    },
+                    {
+                      "value": "audit",
+                      "label": "Record only"
+                    },
+                    {
+                      "value": "warn",
+                      "label": "Warn"
+                    },
+                    {
+                      "value": "delete",
+                      "label": "Delete"
+                    },
+                    {
+                      "value": "delete-and-warn",
+                      "label": "Delete and warn"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "What to do with a sticker burst."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.forwardedChains.enabled",
+                "path": "etiquette.forwardedChains.enabled",
+                "label": "Forwarded messages",
+                "description": "Act on forwarded messages.",
+                "section": "Group etiquette",
+                "order": 390,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Act on forwarded messages."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.forwardedChains.policy",
+                "path": "etiquette.forwardedChains.policy",
+                "label": "Forwarded action",
+                "description": "What to do with a forwarded message.",
+                "section": "Group etiquette",
+                "order": 400,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "off",
+                      "label": "Off"
+                    },
+                    {
+                      "value": "audit",
+                      "label": "Record only"
+                    },
+                    {
+                      "value": "warn",
+                      "label": "Warn"
+                    },
+                    {
+                      "value": "delete",
+                      "label": "Delete"
+                    },
+                    {
+                      "value": "delete-and-warn",
+                      "label": "Delete and warn"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "What to do with a forwarded message."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.mediaBlockedGroupChatIds",
+                "path": "etiquette.mediaBlockedGroupChatIds",
+                "label": "No-media groups",
+                "description": "Groups where photos, videos, audio and documents are not allowed. Stickers are.",
+                "section": "Group etiquette",
+                "order": 410,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Group",
+                  "helpText": "Groups where photos, videos, audio and documents are not allowed. Stickers are."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.mediaPolicy",
+                "path": "etiquette.mediaPolicy",
+                "label": "Media action",
+                "description": "What to do with media in a no-media group.",
+                "section": "Group etiquette",
+                "order": 420,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "off",
+                      "label": "Off"
+                    },
+                    {
+                      "value": "audit",
+                      "label": "Record only"
+                    },
+                    {
+                      "value": "warn",
+                      "label": "Warn"
+                    },
+                    {
+                      "value": "delete",
+                      "label": "Delete"
+                    },
+                    {
+                      "value": "delete-and-warn",
+                      "label": "Delete and warn"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "What to do with media in a no-media group."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.quietHours.enabled",
+                "path": "etiquette.quietHours.enabled",
+                "label": "Quiet hours",
+                "description": "Act on messages sent during quiet hours, in the Shared Settings time zone.",
+                "section": "Group etiquette",
+                "order": 430,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "widget": "toggle",
+                  "helpText": "Act on messages sent during quiet hours, in the Shared Settings time zone."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.quietHours.start",
+                "path": "etiquette.quietHours.start",
+                "label": "Quiet from",
+                "description": "Start of quiet hours (HH:MM), in the Shared Settings time zone.",
+                "section": "Group etiquette",
+                "order": 440,
+                "schema": {
+                  "type": "string",
+                  "max": 5
+                },
+                "ui": {
+                  "widget": "text",
+                  "helpText": "Start of quiet hours (HH:MM), in the Shared Settings time zone."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.quietHours.end",
+                "path": "etiquette.quietHours.end",
+                "label": "Quiet until",
+                "description": "End of quiet hours (HH:MM), in the Shared Settings time zone.",
+                "section": "Group etiquette",
+                "order": 450,
+                "schema": {
+                  "type": "string",
+                  "max": 5
+                },
+                "ui": {
+                  "widget": "text",
+                  "helpText": "End of quiet hours (HH:MM), in the Shared Settings time zone."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.quietHours.groupChatIds",
+                "path": "etiquette.quietHours.groupChatIds",
+                "label": "Quiet hours groups",
+                "description": "Groups with quiet hours; empty means every group here.",
+                "section": "Group etiquette",
+                "order": 460,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "widget": "entity-picker",
+                  "label": "Group",
+                  "helpText": "Groups with quiet hours; empty means every group here."
+                }
+              },
+              {
+                "pluginId": "official.admin-assistant",
+                "id": "plugin.official.admin-assistant.etiquette.quietHours.policy",
+                "path": "etiquette.quietHours.policy",
+                "label": "Quiet hours action",
+                "description": "What to do with messages during quiet hours.",
+                "section": "Group etiquette",
+                "order": 470,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "off",
+                      "label": "Off"
+                    },
+                    {
+                      "value": "audit",
+                      "label": "Record only"
+                    },
+                    {
+                      "value": "warn",
+                      "label": "Warn"
+                    },
+                    {
+                      "value": "delete",
+                      "label": "Delete"
+                    },
+                    {
+                      "value": "delete-and-warn",
+                      "label": "Delete and warn"
+                    }
+                  ]
+                },
+                "ui": {
+                  "widget": "select",
+                  "helpText": "What to do with messages during quiet hours."
+                }
+              }
+            ],
+            "internalConfigPaths": [
+              {
+                "path": "legacyRulesForReview",
+                "reason": "Wording set aside when the group rules moved here; nothing reads it. Kept so saved settings stay valid."
+              },
+              {
+                "path": "withheldCommands",
+                "reason": "Saved by this plugin: commands that Community Governor leaves nothing to do for."
+              },
+              {
+                "path": "offered.promote",
+                "reason": "Worked out from withheldCommands, for /help."
+              },
+              {
+                "path": "offered.joinApproval",
+                "reason": "Worked out from withheldCommands, for /help."
+              },
+              {
+                "path": "offered.communityGroupCreate",
+                "reason": "Worked out from withheldCommands, for /help."
+              },
+              {
+                "path": "offered.communityMemberAdd",
+                "reason": "Worked out from withheldCommands, for /help."
+              },
+              {
+                "path": "offered.reportToAdmin",
+                "reason": "Worked out from withheldCommands, for /help."
+              },
+              {
+                "path": "offered.groupCreate",
+                "reason": "Worked out from withheldCommands, for /help."
+              },
+              {
+                "path": "creationPolicy.joinApproval",
+                "reason": "Set by joinApproval.policy. Kept so saved settings stay valid."
+              },
+              {
+                "path": "etiquette.quietHours.timezone",
+                "reason": "Quiet hours keep the Shared Settings time zone: the manifest declares this path in scopeClock.timezoneConfigPaths, so WABP fills it in from the scope’s clock. A saved value is kept, and no longer used."
+              }
+            ]
+          },
+          "humanOnlyRoles": [
+            "group-admin"
+          ],
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabp-plugin-admin-assistant/releases/download/v1.20.1/official.admin-assistant-1.20.1.tgz"
+          },
+          "checksumSha256": "c12676150a8fbd551100b476655ffe658643fc52419e6dc3063db879d3d77343"
+        },
+        {
+          "commands": [
+            "/admin status",
+            "/admin suspend",
+            "/admin expel",
+            "/admin lift",
+            "/admin extend",
+            "/admin cases",
+            "/admin warn",
+            "/admin pardon",
+            "/admin warnings",
+            "/admin lock",
+            "/admin unlock",
+            "/admin test",
+            "/admin resolve",
+            "/report",
+            "/rules",
+            "/admin delete",
+            "/admin pin",
+            "/admin unpin",
+            "/admin send",
+            "/admin send-media",
+            "/admin send-document",
+            "/admin approve",
+            "/admin reject",
+            "/admin add",
+            "/admin add-history",
+            "/admin send-history",
+            "/admin remove",
+            "/admin promote",
+            "/admin demote",
+            "/admin title",
+            "/admin description",
+            "/admin picture",
+            "/admin picture-clear",
+            "/admin info-lock",
+            "/admin info-unlock",
+            "/admin member-add",
+            "/admin join-approval",
+            "/admin disappearing",
+            "/admin report-to-admin",
+            "/admin history-share",
+            "/admin invite-link",
+            "/admin revoke-invite",
+            "/admin unlink-community",
+            "/admin leave",
+            "/admin create-group",
+            "/admin delete-chat",
+            "/admin create-community",
+            "/admin subgroup",
+            "/admin community-group-create",
+            "/admin community-member-add",
+            "/admin dismantle-group",
+            "/admin dismantle-community",
+            "/group create",
+            "/admin native-reports",
+            "/admin past-members",
+            "/admin advanced-chat-privacy",
+            "/admin attach-group",
+            "/admin subgroup-suggestions",
+            "/admin subgroup-suggestion",
+            "/report-native"
+          ],
+          "eventSubscriptions": [
+            "message",
+            "participant.change",
+            "group.scope.covered",
+            "participant.promotion.authorize",
+            "plugin.job"
+          ],
+          "requiredPermissions": [
+            "plugin.admin-assistant.moderate",
+            "plugin.admin-assistant.group-info",
+            "plugin.admin-assistant.group-settings",
+            "plugin.admin-assistant.structure",
+            "plugin.admin-assistant.send"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "message.delete",
+            "group.removeParticipant",
+            "group.addParticipant",
+            "group.rejectMembershipRequest",
+            "group.lockMessages",
+            "group.unlockMessages",
+            "group.revokeInvite",
+            "message.pin",
+            "message.unpin",
+            "group.addParticipantsWithHistory",
+            "group.promoteParticipant",
+            "group.demoteParticipant",
+            "group.lockInfo",
+            "group.unlockInfo",
+            "group.setSubject",
+            "group.setDescription",
+            "group.setAddMembersAdminsOnly",
+            "group.setInviteLinkAdminsOnly",
+            "group.setMembershipApprovalMode",
+            "group.setDisappearingMessages",
+            "group.setReportToAdminMode",
+            "group.setHistoryShareMode",
+            "group.sendHistoryBundle",
+            "group.setPicture",
+            "group.deletePicture",
+            "group.approveMembershipRequest",
+            "community.unlinkGroup",
+            "group.leave",
+            "group.create",
+            "community.create",
+            "community.createChildGroup",
+            "community.setGroupCreateEveryoneAllowed",
+            "community.setMemberAddEveryoneAllowed",
+            "group.dismantle",
+            "community.dismantle",
+            "chat.delete"
+          ],
+          "backgroundJobs": [
+            "suspension.end",
+            "lock.expire",
+            "join-requests.recheck",
+            "join-requests.refer",
+            "group-policy.run",
+            "door.run",
+            "subgroup-suggestions.run",
+            "scope.configuration.changed",
+            "scope.help.changed"
+          ],
+          "dependencies": [],
+          "memberSubscriptions": [],
           "version": "1.20.0",
           "coreApiRange": "^0.3.66",
           "help": {
@@ -45228,6 +47528,634 @@
         "Per-scope member preferences for automatic files and temporary duplicate-delivery markers."
       ],
       "versions": [
+        {
+          "commands": [],
+          "eventSubscriptions": [
+            "participant.change",
+            "delivery.authorize"
+          ],
+          "requiredPermissions": [
+            "plugin.configure",
+            "plugin.archive-courier.get",
+            "plugin.archive-courier.send"
+          ],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [
+            "group.sendHistoryBundle"
+          ],
+          "backgroundJobs": [],
+          "dependencies": [],
+          "version": "0.16.2",
+          "coreApiRange": "^0.3.62",
+          "help": {
+            "featureId": "group-history",
+            "titleKey": "official.archive-courier.help.feature.title",
+            "summaryKey": "official.archive-courier.help.feature.summary",
+            "order": 110,
+            "aliases": [
+              "Histórico de boas-vindas",
+              "Send Group History",
+              "welcome history",
+              "archive delivery"
+            ],
+            "topics": [
+              {
+                "topicId": "welcome-history",
+                "titleKey": "official.archive-courier.help.delivery.title",
+                "summaryKey": "official.archive-courier.help.delivery.summary",
+                "instructionKeys": [
+                  "official.archive-courier.help.delivery.instruction"
+                ],
+                "keywords": [
+                  "history",
+                  "archive",
+                  "new member",
+                  "welcome"
+                ],
+                "availability": {
+                  "invocation": "either",
+                  "permission": "plugin.configure"
+                }
+              }
+            ]
+          },
+          "cancellation": {
+            "workflows": []
+          },
+          "integrations": [
+            {
+              "pluginId": "official.chat-archive",
+              "versionRange": "^1.0.0",
+              "description": "Adds a verified link to read the delivered chat online when browser links are enabled."
+            },
+            {
+              "pluginId": "official.integration-manager",
+              "versionRange": ">=1.2.0",
+              "description": "Verifies that an online archive link belongs to the connected workspace."
+            },
+            {
+              "pluginId": "official.community-governor",
+              "versionRange": ">=0.1.0",
+              "description": "Says which groups of the community a bot created, so whose archive can be complete. From 0.5.0 it also says whether the plugin that made a group (welcome, updates, event groups) wants people added there to get its history."
+            }
+          ],
+          "assistant": {
+            "summary": "Automatically sends at most one up-to-100-MiB archive document per format to new members, omitting the oldest messages when needed so the newest history fits.",
+            "useCases": [
+              "Explain whether new members will receive archived group history.",
+              "Describe which participant arrival events trigger archive delivery.",
+              "Summarize archive delivery readiness and duplicate suppression."
+            ],
+            "prerequisites": [
+              "The plugin must be enabled in the target managed scope.",
+              "Archive policy should include the target managed scope before members arrive.",
+              "Chat archiving must already have captured retained messages for the group.",
+              "The runtime must provide the scoped chat archive export helper."
+            ],
+            "limitations": [
+              "The plugin does not replay or backfill archive data on join events.",
+              "Membership requests are ignored until WhatsApp reports that the user joined or was approved."
+            ]
+          },
+          "operatorConsole": {
+            "configPaths": [
+              "enabled",
+              "sendOnJoin",
+              "sendOnAdd",
+              "sendOnApproval",
+              "sendNativeHistoryBundle",
+              "documents",
+              "ensureArchivePolicy",
+              "formats",
+              "exemptGroupChatIds",
+              "historyDays",
+              "onboardingGroups.welcomeGroupHistory",
+              "onboardingGroups.updatesGroupHistory",
+              "introText",
+              "dedupeTtlSeconds",
+              "automaticHistory"
+            ],
+            "controls": [
+              {
+                "pluginId": "official.archive-courier",
+                "path": "enabled",
+                "id": "plugin.official.archive-courier.enabled",
+                "label": "Send history to new members",
+                "description": "Archive Courier’s on/off switch for this scope. When on, people who arrive in one of its groups are privately sent that group’s archived messages, as set below.",
+                "section": "Archive Courier",
+                "order": 10,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Archive Courier’s on/off switch for this scope. When on, people who arrive in one of its groups are privately sent that group’s archived messages, as set below.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "sendOnJoin",
+                "id": "plugin.official.archive-courier.sendOnJoin",
+                "label": "People who join",
+                "description": "Send the history to people who join on their own, with an invite link or from the community.",
+                "section": "Archive Courier",
+                "order": 20,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send the history to people who join on their own, with an invite link or from the community.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "sendOnAdd",
+                "id": "plugin.official.archive-courier.sendOnAdd",
+                "label": "People an admin adds",
+                "description": "Send the history to people an admin or one of the bots adds. Admin Assistant’s /admin add-history also checks this, so the history isn’t shared twice.",
+                "section": "Archive Courier",
+                "order": 30,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send the history to people an admin or one of the bots adds. Admin Assistant’s /admin add-history also checks this, so the history isn’t shared twice.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "sendOnApproval",
+                "id": "plugin.official.archive-courier.sendOnApproval",
+                "label": "People whose join request is approved",
+                "description": "Send the history to people let in after asking to join, by an admin or by one of the bots.",
+                "section": "Archive Courier",
+                "order": 40,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Send the history to people let in after asking to join, by an admin or by one of the bots.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "sendNativeHistoryBundle",
+                "id": "plugin.official.archive-courier.sendNativeHistoryBundle",
+                "label": "Share recent messages through WhatsApp",
+                "description": "Also ask WhatsApp to share up to 100 of the group’s recent messages with each new member, even with members who turned automatic archive files off. “When to send the archive files” decides whether the files go too.",
+                "section": "Archive Courier",
+                "order": 45,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "Also ask WhatsApp to share up to 100 of the group’s recent messages with each new member, even with members who turned automatic archive files off. “When to send the archive files” decides whether the files go too.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "documents",
+                "id": "plugin.official.archive-courier.documents",
+                "label": "When to send the archive files",
+                "description": "With “Share recent messages through WhatsApp” on, choose “Only when…” to leave the files out when WhatsApp’s messages already hold the whole history: at most 100 messages, all from the last 14 days, and WhatsApp confirmed it shared them. Longer or older histories still get the files. With it off, the files are always sent.",
+                "section": "Archive Courier",
+                "order": 46,
+                "schema": {
+                  "type": "enum",
+                  "enum": [
+                    {
+                      "value": "always",
+                      "label": "Always"
+                    },
+                    {
+                      "value": "whenLonger",
+                      "label": "Only when WhatsApp’s messages don’t hold the whole history"
+                    }
+                  ]
+                },
+                "ui": {
+                  "helpText": "With “Share recent messages through WhatsApp” on, choose “Only when…” to leave the files out when WhatsApp’s messages already hold the whole history: at most 100 messages, all from the last 14 days, and WhatsApp confirmed it shared them. Longer or older histories still get the files. With it off, the files are always sent.",
+                  "widget": "select",
+                  "options": [
+                    {
+                      "value": "always",
+                      "label": "Always"
+                    },
+                    {
+                      "value": "whenLonger",
+                      "label": "Only when WhatsApp’s messages don’t hold the whole history"
+                    }
+                  ]
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "ensureArchivePolicy",
+                "id": "plugin.official.archive-courier.ensureArchivePolicy",
+                "label": "Start archiving this scope’s groups",
+                "description": "When Archive Courier is turned on for this scope, the chat archive also starts recording this scope’s groups, if it doesn’t already. Only archived messages can be sent as history, and recording starts then: to add earlier messages, use Fetch history under Prepare history. Turning this off never stops archiving.",
+                "section": "Archive Courier",
+                "order": 50,
+                "schema": {
+                  "type": "boolean"
+                },
+                "ui": {
+                  "helpText": "When Archive Courier is turned on for this scope, the chat archive also starts recording this scope’s groups, if it doesn’t already. Only archived messages can be sent as history, and recording starts then: to add earlier messages, use Fetch history under Prepare history. Turning this off never stops archiving.",
+                  "widget": "toggle"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "exemptGroupChatIds",
+                "id": "plugin.official.archive-courier.exemptGroupChatIds",
+                "label": "Groups without automatic history",
+                "description": "New members of these groups get no history from Archive Courier: no archive files and no recent messages through WhatsApp. Sending by hand under Prepare history still works. Where Community Governor runs, groups another plugin made also follow that plugin’s choice: Onboarding’s welcome group gets none by default, while Bot News’s updates group and Event Manager’s event groups do. Listing one here stops it either way.",
+                "section": "Archive Courier",
+                "order": 56,
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ui": {
+                  "helpText": "New members of these groups get no history from Archive Courier: no archive files and no recent messages through WhatsApp. Sending by hand under Prepare history still works. Where Community Governor runs, groups another plugin made also follow that plugin’s choice: Onboarding’s welcome group gets none by default, while Bot News’s updates group and Event Manager’s event groups do. Listing one here stops it either way.",
+                  "widget": "entity-picker",
+                  "label": "Group"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "historyDays",
+                "id": "plugin.official.archive-courier.historyDays",
+                "label": "How far back",
+                "description": "Days of history to send, counted back from when the member arrived, or from now when you send by hand. Leave blank to send everything archived.",
+                "section": "Archive Courier",
+                "order": 57,
+                "schema": {
+                  "type": "number",
+                  "unit": "days",
+                  "min": 1,
+                  "max": 3650
+                },
+                "ui": {
+                  "helpText": "Days of history to send, counted back from when the member arrived, or from now when you send by hand. Leave blank to send everything archived.",
+                  "widget": "number"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "introText",
+                "id": "plugin.official.archive-courier.introText",
+                "label": "Message with the files",
+                "description": "Sent with the first archive file. Leave blank for no message of your own. Left unchanged, the default text is shown in each member’s language. Automatic deliveries also add a line on how to turn the files off, and a note is added when a format had to be left out.",
+                "section": "Archive Courier",
+                "order": 60,
+                "schema": {
+                  "type": "string"
+                },
+                "ui": {
+                  "helpText": "Sent with the first archive file. Leave blank for no message of your own. Left unchanged, the default text is shown in each member’s language. Automatic deliveries also add a line on how to turn the files off, and a note is added when a format had to be left out.",
+                  "widget": "text",
+                  "multiline": true,
+                  "templateDialect": "conditional-values-v2",
+                  "templateMentions": {
+                    "people": true,
+                    "groups": true,
+                    "targets": [
+                      {
+                        "id": "recipient",
+                        "label": "Recipient"
+                      },
+                      {
+                        "id": "currentGroup",
+                        "label": "Source group"
+                      }
+                    ]
+                  },
+                  "templateActivation": "when-condition-used",
+                  "templateVariables": [
+                    {
+                      "token": "groupDisplayName",
+                      "label": "Group display name",
+                      "valueType": "text"
+                    },
+                    {
+                      "token": "archiveUrl",
+                      "label": "Group chat archive URL",
+                      "valueType": "text",
+                      "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                    }
+                  ],
+                  "templateConditionVariables": [
+                    {
+                      "token": "groupDisplayName",
+                      "label": "Group display name",
+                      "valueType": "text"
+                    },
+                    {
+                      "token": "archiveUrl",
+                      "label": "Group chat archive URL",
+                      "valueType": "text",
+                      "sampleValue": "https://chatarchive.topomare.de/?chatId=example-chat&workspace=scope%3Aexample-scope"
+                    },
+                    {
+                      "token": "hasGroupDisplayName",
+                      "label": "Readable group name",
+                      "valueType": "boolean"
+                    }
+                  ],
+                  "templateEmptyResult": "suppress"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              },
+              {
+                "pluginId": "official.archive-courier",
+                "path": "dedupeTtlSeconds",
+                "id": "plugin.official.archive-courier.dedupeTtlSeconds",
+                "label": "Don’t send again within",
+                "description": "In seconds: 3600 is an hour, 86400 a day. Someone who arrives in the same group again within this time, for example after leaving and rejoining, isn’t sent the history again.",
+                "section": "Archive Courier",
+                "order": 70,
+                "schema": {
+                  "type": "number",
+                  "unit": "seconds",
+                  "min": 1,
+                  "max": 2592000
+                },
+                "ui": {
+                  "helpText": "In seconds: 3600 is an hour, 86400 a day. Someone who arrives in the same group again within this time, for example after leaving and rejoining, isn’t sent the history again.",
+                  "widget": "duration"
+                },
+                "dangerous": false,
+                "sensitivity": {
+                  "sensitive": false,
+                  "redact": "none"
+                },
+                "relatedCommandIds": [],
+                "relatedActionIds": []
+              }
+            ],
+            "internalConfigPaths": [
+              {
+                "path": "automaticHistory",
+                "reason": "Members manage automatic newcomer files with /subscriptions for their community."
+              },
+              {
+                "path": "formats",
+                "reason": "Edited through the Prepare history panel (console operation saveHistoryFormats)."
+              },
+              {
+                "path": "onboardingGroups.welcomeGroupHistory",
+                "reason": "The welcome group’s history until 0.15.0. Since 0.16.0 Onboarding says whether newcomers get it (Community Governor’s categories); kept so saved settings stay valid."
+              },
+              {
+                "path": "onboardingGroups.updatesGroupHistory",
+                "reason": "The updates group’s history until 0.15.0. Since 0.16.0 Bot News says whether members who join get it (Community Governor’s categories); kept so saved settings stay valid."
+              }
+            ],
+            "panels": [
+              {
+                "id": "prepareHistory",
+                "label": "Prepare history",
+                "description": "Archive delivery readiness, archive formats, managed groups with size checks, history fetch and manual sends.",
+                "section": "Archive Courier",
+                "order": 58,
+                "builderId": "generic.console-view.v1",
+                "stateOperation": "historyPanelView",
+                "builderEndpoints": {
+                  "state": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historyPanelView",
+                  "sizes": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySizes?chatId=:chatId",
+                  "send": "/api/v1/plugins/official.archive-courier/:scopeId/operations/historySend",
+                  "formats": "/api/v1/plugins/official.archive-courier/:scopeId/operations/saveHistoryFormats",
+                  "ensurePolicy": "/api/v1/plugins/official.archive-courier/:scopeId/operations/ensureSendGroupHistoryPolicy",
+                  "replay": "/api/v1/operator-console/actions/chatArchive.replayNow"
+                },
+                "relatedCommandIds": []
+              }
+            ]
+          },
+          "externalActions": [
+            {
+              "actionId": "official.archive-courier.manualSend",
+              "access": "mutation",
+              "scope": "account",
+              "timeoutMs": 120000
+            },
+            {
+              "actionId": "official.archive-courier.governance",
+              "access": "read",
+              "scope": "scope",
+              "timeoutMs": 15000
+            }
+          ],
+          "configuration": {
+            "scopeEnabledOperationId": "official.archive-courier.scopeEnabled",
+            "permissionDeclarations": []
+          },
+          "consoleOperations": [
+            {
+              "operationId": "official.archive-courier.sendGroupHistoryPreparationState",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Inspect archive delivery readiness"
+            },
+            {
+              "operationId": "official.archive-courier.sendGroupHistoryExportPreflight",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Check archive document sizes and coverage"
+            },
+            {
+              "operationId": "official.archive-courier.ensureSendGroupHistoryPolicy",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Enable archive capture for this scope"
+            },
+            {
+              "operationId": "official.archive-courier.sendArchive",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Deliver the selected group archive to an eligible private recipient"
+            },
+            {
+              "operationId": "official.archive-courier.scopeEnabled",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Prepare archive capture when enabling the plugin"
+            },
+            {
+              "operationId": "official.archive-courier.historyPanelView",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Show archive delivery readiness and history tools"
+            },
+            {
+              "operationId": "official.archive-courier.historySizes",
+              "access": "read",
+              "authorization": "operator",
+              "description": "Check one group's archive document sizes"
+            },
+            {
+              "operationId": "official.archive-courier.historySend",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Deliver one group archive to one private recipient"
+            },
+            {
+              "operationId": "official.archive-courier.saveHistoryFormats",
+              "access": "mutation",
+              "authorization": "operator",
+              "description": "Choose the archive document formats"
+            }
+          ],
+          "memberSubscriptions": [
+            {
+              "id": "history",
+              "kind": "internal",
+              "scope": "community",
+              "serviceId": "official.archive-courier.subscriptions.v1",
+              "labelKey": "official.archive-courier.subscription.title",
+              "booleanSetting": "automaticHistory",
+              "choices": [
+                {
+                  "id": "off",
+                  "labelKey": "official.archive-courier.subscription.off"
+                },
+                {
+                  "id": "on",
+                  "labelKey": "official.archive-courier.subscription.on"
+                }
+              ]
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.archive-courier.subscriptions.v1",
+              "methods": [
+                {
+                  "name": "read",
+                  "access": "read"
+                },
+                {
+                  "name": "set",
+                  "access": "mutation"
+                }
+              ]
+            },
+            {
+              "serviceId": "official.archive-courier.history.v1",
+              "description": "Whether Archive Courier sends a group’s history to the people added there.",
+              "methods": [
+                {
+                  "name": "onAdd",
+                  "access": "read",
+                  "description": "sends: true when someone added to this group gets its history from Archive Courier."
+                }
+              ]
+            }
+          ],
+          "hostContracts": [
+            {
+              "contract": "host.history-courier.v1"
+            }
+          ],
+          "operationPermissions": [
+            {
+              "id": "official.archive-courier.get",
+              "action": "plugin.archive-courier.get",
+              "title": "Get my own readable archive",
+              "description": "Allows private delivery of PDF, HTML, or a Chatarchive link when the requester may read the archive.",
+              "defaultAccess": "resource-visibility"
+            },
+            {
+              "id": "official.archive-courier.send",
+              "action": "plugin.archive-courier.send",
+              "title": "Send another person a group archive",
+              "description": "Default access is for the bound bot owner, active subowners, and people with a bot-administrator access record. The recipient must also be eligible to read the archive.",
+              "defaultAccess": "bot-admin"
+            }
+          ],
+          "operationCatalogVersion": 1,
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabp-plugin-archive-courier/releases/download/v0.16.2/official.archive-courier-0.16.2.tgz"
+          },
+          "checksumSha256": "4d7883bb3db571b1ca7d285313d217a13142e7c92e494f485f3a7d01492ccf9e"
+        },
         {
           "commands": [],
           "eventSubscriptions": [
