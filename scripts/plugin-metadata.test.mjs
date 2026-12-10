@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdir, readFile } from 'node:fs/promises';
-import { validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
+import { projectIndexVersion, validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
 import { checkLanguageSource } from './check-language-source.mjs';
 import { validateEntrySchema } from './entry-schema.mjs';
+import { assertPublishedVersionsUnchanged } from './immutable-versions.mjs';
 
 test('member subscriptions require explicit declarations on new releases and owned matching handlers', () => {
   const plugin = 'example.garden';
@@ -125,6 +126,30 @@ test('preserves generic crew collection and validates operator tools with their 
     edit(invalid.versions[0]);
     assert.throws(() => { validateEntrySchema(invalid); validateVersionMetadata(pluginId, invalid.versions[0]); });
   }
+});
+
+test('projects contextual console metadata without changing prior versions or losing the immutable declarations', () => {
+  const previous = { version: '0.1.0', coreApiRange: '^0.3.83', operatorConsole: { panels: [{ id: 'plants' }] },
+    source: { kind: 'archive', uri: 'https://example.test/garden-0.1.0.tgz' }, checksumSha256: 'a'.repeat(64) };
+  const contributions = {
+    tools: [{ id: 'garden', label: 'Garden', targets: ['account'], panelIds: ['plants'] }],
+    workQueues: [{ id: 'watering', label: 'Watering', stateOperation: 'readWork', toolId: 'garden' }],
+    historicalRelationships: [{ id: 'previousBed', label: 'Previous bed', stateOperation: 'readWork' }]
+  };
+  const canonical = { ...previous, version: '0.1.1', coreApiRange: '^0.3.84', crewCollection: true,
+    operatorConsole: { ...previous.operatorConsole, ...contributions } };
+  const before = structuredClone(canonical);
+  assert.equal(projectIndexVersion(previous), previous);
+  const projected = projectIndexVersion(canonical);
+  assert.deepEqual(projected, { ...canonical, operatorConsole: previous.operatorConsole, operatorConsoleContributions: contributions });
+  assert.deepEqual(canonical, before);
+  const plugin = { pluginId: 'example.garden', name: 'Garden', author: { name: 'Garden maintainers' }, description: 'Manage a garden.', trust: 'local-dev' };
+  const index = version => ({ schemaVersion: 1, plugins: [{ ...plugin, versions: [previous, version] }] });
+  validateEntrySchema(index(projected).plugins[0]);
+  assert.doesNotThrow(() => assertPublishedVersionsUnchanged(index(projected), index(projectIndexVersion(canonical))));
+  const modified = structuredClone(canonical);
+  modified.operatorConsole.tools[0].targets.push('group');
+  assert.throws(() => assertPublishedVersionsUnchanged(index(projected), index(projectIndexVersion(modified))), /Published version was removed or changed/);
 });
 
 test('rejects invalid derived defaults', () => {

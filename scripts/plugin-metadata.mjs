@@ -9,6 +9,21 @@ const versionRangePattern = /^(?:\*|(?:\^|~|>=)?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)
 const nonempty = value => typeof value === 'string' && value.trim().length > 0;
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
+export function projectIndexVersion(version) {
+  if (!version.operatorConsole) return version;
+  const { tools, workQueues, historicalRelationships, ...operatorConsole } = version.operatorConsole;
+  if (tools === undefined && workQueues === undefined && historicalRelationships === undefined) return version;
+  return {
+    ...version,
+    operatorConsole,
+    operatorConsoleContributions: {
+      ...(tools !== undefined && { tools }),
+      ...(workQueues !== undefined && { workQueues }),
+      ...(historicalRelationships !== undefined && { historicalRelationships })
+    }
+  };
+}
+
 export function validatePluginRelationships(pluginId, version, { required = false } = {}) {
   if (!required && version.integrations === undefined) return;
   const label = `${pluginId}@${version.version}`;

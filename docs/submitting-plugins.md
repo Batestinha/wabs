@@ -19,6 +19,8 @@ WABS accepts metadata by pull request. A WABS entry is advisory metadata only; e
 
 When a package declares a role with `humanOnly: true`, publish the role key in the version's `humanOnlyRoles` list. The registry `roles` entries keep their existing shape so older hosts can still read the entire index. New hosts reconstruct the full role declaration at the registry boundary.
 
+Declare contextual tools, work queues, and historical relationships under `operatorConsole` in package manifests and WABS entries. The generated v1 index places those declarations in the version's `operatorConsoleContributions` field so older WABP hosts can read the index. WABP reads the full declarations from each installed archive.
+
 ## Entry Example
 
 ```json

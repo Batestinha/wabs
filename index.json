@@ -300,20 +300,6 @@
                 },
                 "relatedCommandIds": []
               }
-            ],
-            "tools": [
-              {
-                "id": "contactRepair",
-                "label": "Repair contacts",
-                "targets": [
-                  "account",
-                  "group",
-                  "community"
-                ],
-                "panelIds": [
-                  "repairContacts"
-                ]
-              }
             ]
           },
           "externalActions": [
@@ -351,7 +337,23 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-address-book-sync/releases/download/v0.3.13/official.address-book-sync-0.3.13.tgz"
           },
-          "checksumSha256": "57a9e56b2c983498404b2364d7022d8219d076f5940353f10102bfadfa387d04"
+          "checksumSha256": "57a9e56b2c983498404b2364d7022d8219d076f5940353f10102bfadfa387d04",
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "contactRepair",
+                "label": "Repair contacts",
+                "targets": [
+                  "account",
+                  "group",
+                  "community"
+                ],
+                "panelIds": [
+                  "repairContacts"
+                ]
+              }
+            ]
+          }
         },
         {
           "commands": [],
@@ -3969,45 +3971,6 @@
             }
           ],
           "operatorConsole": {
-            "tools": [
-              {
-                "id": "joinRequests",
-                "label": "Join requests",
-                "targets": [
-                  "community",
-                  "group"
-                ],
-                "panelIds": [
-                  "requests"
-                ]
-              },
-              {
-                "id": "moderationCases",
-                "label": "Moderation cases",
-                "targets": [
-                  "community",
-                  "group",
-                  "profile"
-                ],
-                "panelIds": [
-                  "activeCases"
-                ]
-              }
-            ],
-            "workQueues": [
-              {
-                "id": "joinRequests",
-                "label": "Join requests",
-                "stateOperation": "joinRequestsQueue",
-                "toolId": "joinRequests"
-              },
-              {
-                "id": "moderationCases",
-                "label": "Moderation cases",
-                "stateOperation": "moderationCasesQueue",
-                "toolId": "moderationCases"
-              }
-            ],
             "panels": [
               {
                 "id": "requests",
@@ -5769,7 +5732,48 @@
           "checksumSha256": "80fc83ae478fa8481af15e32e38cd05a7f89a8b0723465888f230d405836b74b",
           "humanOnlyRoles": [
             "group-admin"
-          ]
+          ],
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "joinRequests",
+                "label": "Join requests",
+                "targets": [
+                  "community",
+                  "group"
+                ],
+                "panelIds": [
+                  "requests"
+                ]
+              },
+              {
+                "id": "moderationCases",
+                "label": "Moderation cases",
+                "targets": [
+                  "community",
+                  "group",
+                  "profile"
+                ],
+                "panelIds": [
+                  "activeCases"
+                ]
+              }
+            ],
+            "workQueues": [
+              {
+                "id": "joinRequests",
+                "label": "Join requests",
+                "stateOperation": "joinRequestsQueue",
+                "toolId": "joinRequests"
+              },
+              {
+                "id": "moderationCases",
+                "label": "Moderation cases",
+                "stateOperation": "moderationCasesQueue",
+                "toolId": "moderationCases"
+              }
+            ]
+          }
         },
         {
           "commands": [
@@ -61192,20 +61196,7 @@
                   ]
                 }
               ]
-            },
-            "tools": [
-              {
-                "id": "history",
-                "label": "Prepare and send history",
-                "targets": [
-                  "group",
-                  "person"
-                ],
-                "panelIds": [
-                  "prepareHistory"
-                ]
-              }
-            ]
+            }
           },
           "externalActions": [
             {
@@ -61353,7 +61344,22 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-archive-courier/releases/download/v0.18.2/official.archive-courier-0.18.2.tgz"
           },
-          "checksumSha256": "c61f04704457ca75c35298ea8aebf6f9e78636c9eedfca1751b7bff16ea7cb4d"
+          "checksumSha256": "c61f04704457ca75c35298ea8aebf6f9e78636c9eedfca1751b7bff16ea7cb4d",
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "history",
+                "label": "Prepare and send history",
+                "targets": [
+                  "group",
+                  "person"
+                ],
+                "panelIds": [
+                  "prepareHistory"
+                ]
+              }
+            ]
+          }
         },
         {
           "commands": [],
@@ -71906,7 +71912,14 @@
                 "path": "announcements.groupWid",
                 "reason": "Since 0.6.1 editions go to the community’s own announcement group, where Community Governor decides who posts; kept so saved settings stay valid."
               }
-            ],
+            ]
+          },
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabp-plugin-bot-news/releases/download/v0.11.2/official.bot-news-0.11.2.tgz"
+          },
+          "checksumSha256": "c2605b82b85303645c89c6983366c1e1566db0e48b6554e8e5b5dd92d731af8f",
+          "operatorConsoleContributions": {
             "tools": [
               {
                 "id": "news",
@@ -71924,12 +71937,7 @@
                 ]
               }
             ]
-          },
-          "source": {
-            "kind": "archive",
-            "uri": "https://github.com/Batestinha/wabp-plugin-bot-news/releases/download/v0.11.2/official.bot-news-0.11.2.tgz"
-          },
-          "checksumSha256": "c2605b82b85303645c89c6983366c1e1566db0e48b6554e8e5b5dd92d731af8f"
+          }
         },
         {
           "commands": [
@@ -96098,20 +96106,6 @@
                 },
                 "relatedCommandIds": []
               }
-            ],
-            "tools": [
-              {
-                "id": "archiveAccess",
-                "label": "Archive access",
-                "targets": [
-                  "community",
-                  "group",
-                  "profile"
-                ],
-                "panelIds": [
-                  "accessCheck"
-                ]
-              }
             ]
           },
           "help": {
@@ -96145,7 +96139,23 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-chat-archive/releases/download/v1.2.1/official.chat-archive-1.2.1.tgz"
           },
-          "checksumSha256": "b2c8edd05ba4777305f3754aab38928ba30a945cd285fa66be8cd1e4c28773e7"
+          "checksumSha256": "b2c8edd05ba4777305f3754aab38928ba30a945cd285fa66be8cd1e4c28773e7",
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "archiveAccess",
+                "label": "Archive access",
+                "targets": [
+                  "community",
+                  "group",
+                  "profile"
+                ],
+                "panelIds": [
+                  "accessCheck"
+                ]
+              }
+            ]
+          }
         },
         {
           "commands": [],
@@ -332602,28 +332612,6 @@
           "operationCatalogVersion": 1,
           "operationPermissions": [],
           "operatorConsole": {
-            "tools": [
-              {
-                "id": "governance",
-                "label": "Community governance",
-                "targets": [
-                  "community",
-                  "group"
-                ],
-                "panelIds": [
-                  "communityGovernor",
-                  "mainGroups",
-                  "policy"
-                ]
-              }
-            ],
-            "historicalRelationships": [
-              {
-                "id": "retiredSubgroups",
-                "label": "Retired subgroups",
-                "stateOperation": "retiredSubgroups"
-              }
-            ],
             "settings": {
               "sections": [
                 {
@@ -333164,7 +333152,31 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-community-governor/releases/download/v0.9.4/official.community-governor-0.9.4.tgz"
           },
-          "checksumSha256": "bf82343720d068b0156aa4b2e5d5e3c94c9ea31ba9fc02765fc1c9fc75b1b952"
+          "checksumSha256": "bf82343720d068b0156aa4b2e5d5e3c94c9ea31ba9fc02765fc1c9fc75b1b952",
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "governance",
+                "label": "Community governance",
+                "targets": [
+                  "community",
+                  "group"
+                ],
+                "panelIds": [
+                  "communityGovernor",
+                  "mainGroups",
+                  "policy"
+                ]
+              }
+            ],
+            "historicalRelationships": [
+              {
+                "id": "retiredSubgroups",
+                "label": "Retired subgroups",
+                "stateOperation": "retiredSubgroups"
+              }
+            ]
+          }
         },
         {
           "commands": [],
@@ -347611,19 +347623,6 @@
                   "/event cancel"
                 ]
               }
-            ],
-            "tools": [
-              {
-                "id": "events",
-                "label": "Events",
-                "targets": [
-                  "community",
-                  "group"
-                ],
-                "panelIds": [
-                  "eventsPanel"
-                ]
-              }
             ]
           },
           "workflowActions": [
@@ -348131,7 +348130,22 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-event-manager/releases/download/v0.55.3/official.event-manager-0.55.3.tgz"
           },
-          "checksumSha256": "155b24b8f6b9d9f2de81d5836c4266b480d23d5263368ac756e2a9eb833e23e2"
+          "checksumSha256": "155b24b8f6b9d9f2de81d5836c4266b480d23d5263368ac756e2a9eb833e23e2",
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "events",
+                "label": "Events",
+                "targets": [
+                  "community",
+                  "group"
+                ],
+                "panelIds": [
+                  "eventsPanel"
+                ]
+              }
+            ]
+          }
         },
         {
           "commands": [
@@ -554893,21 +554907,6 @@
                 },
                 "relatedCommandIds": []
               }
-            ],
-            "tools": [
-              {
-                "id": "connection",
-                "label": "Workspace connection",
-                "targets": [
-                  "account",
-                  "profile",
-                  "community",
-                  "group"
-                ],
-                "panelIds": [
-                  "connectionDiagnostics"
-                ]
-              }
             ]
           },
           "workspaceCapabilities": [
@@ -554998,7 +554997,24 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-integration-manager/releases/download/v1.9.1/official.integration-manager-1.9.1.tgz"
           },
-          "checksumSha256": "08a730fce81ee35ab2a8d6905f54cf254d3ec40f65339978a7e869341c2e6307"
+          "checksumSha256": "08a730fce81ee35ab2a8d6905f54cf254d3ec40f65339978a7e869341c2e6307",
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "connection",
+                "label": "Workspace connection",
+                "targets": [
+                  "account",
+                  "profile",
+                  "community",
+                  "group"
+                ],
+                "panelIds": [
+                  "connectionDiagnostics"
+                ]
+              }
+            ]
+          }
         },
         {
           "commands": [
@@ -570334,7 +570350,14 @@
                 "path": "updatesGroup.icon",
                 "reason": "The updates group is Bot News’s since 0.8.0, with its own picture setting; kept so saved settings stay valid, and handed over to Bot News."
               }
-            ],
+            ]
+          },
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabp-plugin-onboarding/releases/download/v0.24.5/official.onboarding-0.24.5.tgz"
+          },
+          "checksumSha256": "f5f4d88153297af3bbe24e5a5cb0c7c5b1531a246aa026b6970aa1ac66739f66",
+          "operatorConsoleContributions": {
             "tools": [
               {
                 "id": "welcomes",
@@ -570352,12 +570375,7 @@
                 ]
               }
             ]
-          },
-          "source": {
-            "kind": "archive",
-            "uri": "https://github.com/Batestinha/wabp-plugin-onboarding/releases/download/v0.24.5/official.onboarding-0.24.5.tgz"
-          },
-          "checksumSha256": "f5f4d88153297af3bbe24e5a5cb0c7c5b1531a246aa026b6970aa1ac66739f66"
+          }
         },
         {
           "commands": [
@@ -644978,28 +644996,6 @@
                 },
                 "relatedCommandIds": []
               }
-            ],
-            "tools": [
-              {
-                "id": "uploads",
-                "label": "Troubled uploads",
-                "targets": [
-                  "group",
-                  "profile",
-                  "community"
-                ],
-                "panelIds": [
-                  "uploadRetries"
-                ]
-              }
-            ],
-            "workQueues": [
-              {
-                "id": "uploads",
-                "label": "Troubled uploads",
-                "stateOperation": "uploadQueue",
-                "toolId": "uploads"
-              }
             ]
           },
           "help": {
@@ -645065,7 +645061,31 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-piwigo-gallery/releases/download/v1.2.1/official.piwigo-gallery-1.2.1.tgz"
           },
-          "checksumSha256": "879aec85d306b03838a0d0bf991bdf1a8b8975fe935e5607cf95e10580b8cf25"
+          "checksumSha256": "879aec85d306b03838a0d0bf991bdf1a8b8975fe935e5607cf95e10580b8cf25",
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "uploads",
+                "label": "Troubled uploads",
+                "targets": [
+                  "group",
+                  "profile",
+                  "community"
+                ],
+                "panelIds": [
+                  "uploadRetries"
+                ]
+              }
+            ],
+            "workQueues": [
+              {
+                "id": "uploads",
+                "label": "Troubled uploads",
+                "stateOperation": "uploadQueue",
+                "toolId": "uploads"
+              }
+            ]
+          }
         },
         {
           "commands": [
@@ -655435,18 +655455,6 @@
                 },
                 "relatedCommandIds": []
               }
-            ],
-            "tools": [
-              {
-                "id": "polls",
-                "label": "Polls",
-                "targets": [
-                  "group"
-                ],
-                "panelIds": [
-                  "groupPolls"
-                ]
-              }
             ]
           },
           "workflowActions": [
@@ -655760,7 +655768,21 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-poll-assistant/releases/download/v0.12.1/official.poll-assistant-0.12.1.tgz"
           },
-          "checksumSha256": "4bd7f01ba23f1bde0ca79a6471ef1df36e5600d58410593806410115d5763f13"
+          "checksumSha256": "4bd7f01ba23f1bde0ca79a6471ef1df36e5600d58410593806410115d5763f13",
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "polls",
+                "label": "Polls",
+                "targets": [
+                  "group"
+                ],
+                "panelIds": [
+                  "groupPolls"
+                ]
+              }
+            ]
+          }
         },
         {
           "commands": [
@@ -869614,21 +869636,6 @@
                 },
                 "relatedCommandIds": []
               }
-            ],
-            "tools": [
-              {
-                "id": "stickers",
-                "label": "Sticker collection",
-                "targets": [
-                  "account",
-                  "profile",
-                  "group",
-                  "community"
-                ],
-                "panelIds": [
-                  "collection"
-                ]
-              }
             ]
           },
           "operationCatalogVersion": 1,
@@ -869655,7 +869662,24 @@
             "kind": "archive",
             "uri": "https://github.com/Batestinha/wabp-plugin-sticker-thief/releases/download/v0.14.1/official.sticker-thief-0.14.1.tgz"
           },
-          "checksumSha256": "ec1a4f0321f45f4afbe25dab95183370f0e866bd3df11e97c0c5eda0cf6f196b"
+          "checksumSha256": "ec1a4f0321f45f4afbe25dab95183370f0e866bd3df11e97c0c5eda0cf6f196b",
+          "operatorConsoleContributions": {
+            "tools": [
+              {
+                "id": "stickers",
+                "label": "Sticker collection",
+                "targets": [
+                  "account",
+                  "profile",
+                  "group",
+                  "community"
+                ],
+                "panelIds": [
+                  "collection"
+                ]
+              }
+            ]
+          }
         },
         {
           "commands": [

@@ -863,6 +863,18 @@
             "required": [],
             "additionalProperties": true
           },
+          "operatorConsoleContributions": {
+            "description": "Contextual console metadata projected from an entry for the WABS v1 index.",
+            "readOnly": true,
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "tools": { "type": "array", "items": { "$ref": "#/$defs/consoleTool" } },
+              "workQueues": { "type": "array", "items": { "$ref": "#/$defs/consoleWorkQueue" } },
+              "historicalRelationships": { "type": "array", "items": { "$ref": "#/$defs/consoleRelationship" } }
+            }
+          },
           "assistant": {
             "type": "object"
           },
