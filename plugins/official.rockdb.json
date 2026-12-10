@@ -181,6 +181,166 @@
         "uri": "https://github.com/Batestinha/wabp-plugin-rockdb/releases/download/v0.1.0/official.rockdb-0.1.0.tgz"
       },
       "checksumSha256": "5f20459e89fdcfcf199a9ff3f33d7008d3c118d6dc05f7a9b5d53855de6cacf7"
+    },
+    {
+      "version": "0.1.1",
+      "coreApiRange": "^0.3.83",
+      "databases": [
+        {
+          "name": "ascents",
+          "engine": "sqlite",
+          "scope": "account",
+          "migrations": "migrations/ascents"
+        }
+      ],
+      "commands": [],
+      "eventSubscriptions": [],
+      "services": [
+        {
+          "serviceId": "official.rockdb.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read",
+              "timeoutMs": 30000,
+              "assistantRead": {
+                "name": "official.rockdb.read",
+                "descriptionKey": "official.rockdb.assistant.read",
+                "allowScopeMembers": true
+              }
+            },
+            {
+              "name": "searchVenues",
+              "access": "read",
+              "timeoutMs": 30000
+            },
+            {
+              "name": "venue",
+              "access": "read",
+              "timeoutMs": 30000
+            },
+            {
+              "name": "textValues",
+              "access": "read",
+              "timeoutMs": 30000
+            },
+            {
+              "name": "subdivisions",
+              "access": "read",
+              "description": "The first-level statistical regions shown by the RockDB map for a country."
+            }
+          ],
+          "textVariableSets": [
+            {
+              "id": "official.rockdb.parking",
+              "context": "record-ref",
+              "label": "RockDB parking",
+              "method": "textValues",
+              "variables": [
+                {
+                  "token": "parkingSummary",
+                  "label": "Parking instructions",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "parkingLinks",
+                  "label": "Parking links",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "climbLink",
+                  "label": "Climbing venue",
+                  "valueType": "text",
+                  "optional": true
+                },
+                {
+                  "token": "climbGrade",
+                  "label": "Climb grade",
+                  "valueType": "text",
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "serviceId": "official.rockdb.notifications.v1",
+          "methods": [
+            {
+              "name": "receive",
+              "access": "mutation",
+              "timeoutMs": 30000
+            }
+          ]
+        },
+        {
+          "serviceId": "official.rockdb.subscriptions.v1",
+          "methods": [
+            {
+              "name": "read",
+              "access": "read"
+            },
+            {
+              "name": "set",
+              "access": "mutation"
+            }
+          ]
+        }
+      ],
+      "memberSubscriptions": [
+        {
+          "id": "ascent-sharing",
+          "labelKey": "official.rockdb.sharing",
+          "serviceId": "official.rockdb.subscriptions.v1",
+          "scope": "current",
+          "kind": "internal",
+          "choices": [
+            {
+              "id": "on",
+              "labelKey": "official.rockdb.on"
+            },
+            {
+              "id": "off",
+              "labelKey": "official.rockdb.off"
+            }
+          ]
+        }
+      ],
+      "workspaceCapabilities": [
+        {
+          "capabilityId": "rockdb.read.v1"
+        },
+        {
+          "capabilityId": "rockdb.ascents.v1"
+        }
+      ],
+      "dependencies": [
+        {
+          "pluginId": "official.integration-manager",
+          "versionRange": ">=1.9.0"
+        }
+      ],
+      "integrations": [
+        {
+          "pluginId": "official.event-manager",
+          "versionRange": "*",
+          "description": "Supplies climbing venues and their parking records."
+        }
+      ],
+      "requiredPermissions": [],
+      "requiredBotCapabilities": [],
+      "dangerousActions": [],
+      "backgroundJobs": [],
+      "cancellation": {
+        "workflows": []
+      },
+      "source": {
+        "kind": "archive",
+        "uri": "https://github.com/Batestinha/wabp-plugin-rockdb/releases/download/v0.1.1/official.rockdb-0.1.1.tgz"
+      },
+      "checksumSha256": "0abbf56db2764732c32e7bd92c638925f6357a74356d10694acdca4aaaff6da9"
     }
   ]
 }
