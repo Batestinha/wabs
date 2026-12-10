@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdir, readFile } from 'node:fs/promises';
-import { validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
+import { projectIndexVersion, validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
 import { checkLanguageSource } from './check-language-source.mjs';
 import { validateEntrySchema } from './entry-schema.mjs';
+import { assertPublishedVersionsUnchanged } from './immutable-versions.mjs';
 
 test('member subscriptions require explicit declarations on new releases and owned matching handlers', () => {
   const plugin = 'example.garden';
@@ -94,6 +95,63 @@ test('requires owned, declared operator mutations for configuration and scope en
   }
 });
 
+test('preserves generic crew collection and validates operator tools with their owned reads', () => {
+  const pluginId = 'example.garden';
+  const version = {
+    version: '1.0.0', coreApiRange: '^0.3.84', source: { kind: 'archive', uri: 'https://example.test/garden.tgz' },
+    checksumSha256: 'a'.repeat(64), crewCollection: true,
+    consoleOperations: [{ operationId: `${pluginId}.readWork`, access: 'read', authorization: 'operator', description: 'Read garden work' }],
+    operatorConsole: {
+      panels: [{ id: 'plants' }],
+      tools: [{ id: 'garden', label: 'Garden', targets: ['account', 'group'], panelIds: ['plants'] }],
+      workQueues: [{ id: 'watering', label: 'Watering', stateOperation: 'readWork', toolId: 'garden' }],
+      historicalRelationships: [{ id: 'previousBed', label: 'Previous bed', stateOperation: 'readWork' }]
+    }
+  };
+  const entry = { pluginId, name: 'Garden', author: { name: 'Garden maintainers' }, description: 'Manage a garden.', trust: 'local-dev', versions: [version] };
+  const before = structuredClone(entry);
+  validateEntrySchema(entry);
+  validateVersionMetadata(pluginId, version);
+  assert.deepEqual(entry, before);
+  for (const edit of [
+    row => { row.crewCollection = 'true'; },
+    row => { row.operatorConsole.tools[0].targets.push('group'); },
+    row => { row.operatorConsole.tools[0].targets = ['unknown']; },
+    row => { row.operatorConsole.tools[0].panelIds = ['missing']; },
+    row => { row.operatorConsole.workQueues[0].toolId = 'missing'; },
+    row => { row.operatorConsole.historicalRelationships[0].stateOperation = 'other'; },
+    row => { row.consoleOperations[0].access = 'mutation'; }
+  ]) {
+    const invalid = structuredClone(entry);
+    edit(invalid.versions[0]);
+    assert.throws(() => { validateEntrySchema(invalid); validateVersionMetadata(pluginId, invalid.versions[0]); });
+  }
+});
+
+test('projects contextual console metadata without changing prior versions or losing the immutable declarations', () => {
+  const previous = { version: '0.1.0', coreApiRange: '^0.3.83', operatorConsole: { panels: [{ id: 'plants' }] },
+    source: { kind: 'archive', uri: 'https://example.test/garden-0.1.0.tgz' }, checksumSha256: 'a'.repeat(64) };
+  const contributions = {
+    tools: [{ id: 'garden', label: 'Garden', targets: ['account'], panelIds: ['plants'] }],
+    workQueues: [{ id: 'watering', label: 'Watering', stateOperation: 'readWork', toolId: 'garden' }],
+    historicalRelationships: [{ id: 'previousBed', label: 'Previous bed', stateOperation: 'readWork' }]
+  };
+  const canonical = { ...previous, version: '0.1.1', coreApiRange: '^0.3.84', crewCollection: true,
+    operatorConsole: { ...previous.operatorConsole, ...contributions } };
+  const before = structuredClone(canonical);
+  assert.equal(projectIndexVersion(previous), previous);
+  const projected = projectIndexVersion(canonical);
+  assert.deepEqual(projected, { ...canonical, operatorConsole: previous.operatorConsole, operatorConsoleContributions: contributions });
+  assert.deepEqual(canonical, before);
+  const plugin = { pluginId: 'example.garden', name: 'Garden', author: { name: 'Garden maintainers' }, description: 'Manage a garden.', trust: 'local-dev' };
+  const index = version => ({ schemaVersion: 1, plugins: [{ ...plugin, versions: [previous, version] }] });
+  validateEntrySchema(index(projected).plugins[0]);
+  assert.doesNotThrow(() => assertPublishedVersionsUnchanged(index(projected), index(projectIndexVersion(canonical))));
+  const modified = structuredClone(canonical);
+  modified.operatorConsole.tools[0].targets.push('group');
+  assert.throws(() => assertPublishedVersionsUnchanged(index(projected), index(projectIndexVersion(modified))), /Published version was removed or changed/);
+});
+
 test('rejects invalid derived defaults', () => {
   for (const path of ['../timezone', 'clock..timezone', '', 1]) {
     const value = fixture(); value.scopeClock.timezoneConfigPaths = [path];
@@ -104,7 +162,8 @@ test('rejects invalid derived defaults', () => {
 test('accepts scoped roles and requires unique keys and declared, plugin-owned permissions', async () => {
   const entry = JSON.parse(await readFile(new URL('../plugins/official.weather.json', import.meta.url), 'utf8'));
   const role = { key: 'forecaster', labelKey: 'role.title', descriptionKey: 'role.description', permissions: ['plugin.weather.publish'] };
-  const version = { ...entry.versions[0], requiredPermissions: [...role.permissions], roles: [role] };
+  const { version: release, coreApiRange, source, checksumSha256 } = entry.versions[0];
+  const version = { version: release, coreApiRange, source, checksumSha256, requiredPermissions: [...role.permissions], roles: [role] };
   const validateShape = roles => validateEntrySchema({ ...entry, versions: [{ ...version, roles }] });
   assert.doesNotThrow(() => validateShape([role]));
   assert.throws(() => validateShape([{ ...role, permissions: [...role.permissions, ...role.permissions] }]));

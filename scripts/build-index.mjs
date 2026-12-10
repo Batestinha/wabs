@@ -3,7 +3,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { assertPublishedVersionsUnchanged } from './immutable-versions.mjs';
-import { validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
+import { projectIndexVersion, validateMemberSubscriptions, validatePluginRelationships, validateVersionMetadata } from './plugin-metadata.mjs';
 import { validateEntrySchema } from './entry-schema.mjs';
 import { assertNoWithdrawnVersionListed, assertWithdrawalsAppendOnly, validateWithdrawals } from './withdrawals.mjs';
 
@@ -114,6 +114,9 @@ function validatePluginEntry(entry, file) {
   }
   const versions = new Set();
   for (const version of entry.versions) {
+    if (version.operatorConsoleContributions !== undefined) {
+      throw new Error(`${file}: declare contextual console metadata under operatorConsole`);
+    }
     validateVersion(version, prefix, versions);
     validatePluginRelationships(entry.pluginId, version, { required: !publishedVersions.get(entry.pluginId)?.has(version.version) });
     validateMemberSubscriptions(entry.pluginId, version, { required: !publishedVersions.get(entry.pluginId)?.has(version.version) });
@@ -161,7 +164,7 @@ function normalizePluginEntry(entry) {
         dangerousActions: [],
         backgroundJobs: [],
         dependencies: [],
-        ...version
+        ...projectIndexVersion(version)
       }))
       .sort((left, right) => compareVersions(right.version, left.version))
   };

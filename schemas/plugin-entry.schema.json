@@ -338,6 +338,9 @@
             "type": "string",
             "minLength": 1
           },
+          "crewCollection": {
+            "type": "boolean"
+          },
           "backgroundJobAvailability": {
             "enum": [
               "enabled",
@@ -790,6 +793,18 @@
                   "type": "object"
                 }
               },
+              "tools": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/consoleTool" }
+              },
+              "workQueues": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/consoleWorkQueue" }
+              },
+              "historicalRelationships": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/consoleRelationship" }
+              },
               "settings": {
                 "type": "object",
                 "properties": {
@@ -847,6 +862,18 @@
             },
             "required": [],
             "additionalProperties": true
+          },
+          "operatorConsoleContributions": {
+            "description": "Contextual console metadata projected from an entry for the WABS v1 index.",
+            "readOnly": true,
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "tools": { "type": "array", "items": { "$ref": "#/$defs/consoleTool" } },
+              "workQueues": { "type": "array", "items": { "$ref": "#/$defs/consoleWorkQueue" } },
+              "historicalRelationships": { "type": "array", "items": { "$ref": "#/$defs/consoleRelationship" } }
+            }
           },
           "assistant": {
             "type": "object"
@@ -1081,6 +1108,47 @@
     }
   },
   "$defs": {
+    "consoleContributionId": { "type": "string", "pattern": "^[a-z][A-Za-z0-9-]*$", "maxLength": 80 },
+    "consoleContributionLabel": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "\\S" },
+    "consoleContributionReadOperation": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$", "maxLength": 120 },
+    "consoleTool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "targets", "panelIds"],
+      "properties": {
+        "id": { "$ref": "#/$defs/consoleContributionId" },
+        "label": { "$ref": "#/$defs/consoleContributionLabel" },
+        "targets": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "enum": ["account", "person", "group", "community", "profile", "installation"] }
+        },
+        "panelIds": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": { "$ref": "#/$defs/consoleContributionId" }
+        }
+      }
+    },
+    "consoleWorkQueue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "stateOperation", "toolId"],
+      "properties": {
+        "id": { "$ref": "#/$defs/consoleContributionId" },
+        "label": { "$ref": "#/$defs/consoleContributionLabel" },
+        "stateOperation": { "$ref": "#/$defs/consoleContributionReadOperation" },
+        "toolId": { "$ref": "#/$defs/consoleContributionId" }
+      }
+    },
+    "consoleRelationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "stateOperation"],
+      "properties": {
+        "id": { "$ref": "#/$defs/consoleContributionId" },
+        "label": { "$ref": "#/$defs/consoleContributionLabel" },
+        "stateOperation": { "$ref": "#/$defs/consoleContributionReadOperation" }
+      }
+    },
     "featureSettings": {
       "type": "object",
       "additionalProperties": false,
