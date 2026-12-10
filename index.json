@@ -833270,6 +833270,192 @@
       "repository": "https://github.com/Batestinha/wabp-plugin-poll-assistant"
     },
     {
+      "pluginId": "official.rockdb",
+      "repository": "https://github.com/Batestinha/wabp-plugin-rockdb",
+      "name": "RockDB",
+      "description": "Read climbing records and deliver logbook ascent changes to enabled group plugins.",
+      "author": {
+        "name": "Batestinha",
+        "url": "https://github.com/Batestinha"
+      },
+      "trust": "official",
+      "category": "utility",
+      "tags": [
+        "climbing",
+        "logbook",
+        "events"
+      ],
+      "homepageUrl": "https://github.com/Batestinha/wabp-plugin-rockdb",
+      "docsUrl": "https://github.com/Batestinha/wabp-plugin-rockdb#readme",
+      "changelogUrl": "https://github.com/Batestinha/wabp-plugin-rockdb/releases",
+      "supportUrl": "https://github.com/Batestinha/wabp-plugin-rockdb/issues",
+      "license": "MIT",
+      "privacyNotes": "Group reads use the exact destination and its current member visibility. Personal logbooks and collections require a verified private conversation. Linked members can change ascent sharing per group.",
+      "dataStored": [
+        "Per-listener delivery progress for ascent changes, keyed by group and entry"
+      ],
+      "networkAccess": [
+        "The authenticated workspace connection provided by Integration Manager"
+      ],
+      "versions": [
+        {
+          "commands": [],
+          "eventSubscriptions": [],
+          "requiredPermissions": [],
+          "requiredBotCapabilities": [],
+          "dangerousActions": [],
+          "backgroundJobs": [],
+          "dependencies": [
+            {
+              "pluginId": "official.integration-manager",
+              "versionRange": ">=1.9.0"
+            }
+          ],
+          "version": "0.1.0",
+          "coreApiRange": "^0.3.83",
+          "integrations": [
+            {
+              "pluginId": "official.event-manager",
+              "versionRange": "*",
+              "description": "Supplies climbing venues and their parking records."
+            }
+          ],
+          "cancellation": {
+            "workflows": []
+          },
+          "databases": [
+            {
+              "name": "ascents",
+              "engine": "sqlite",
+              "scope": "account",
+              "migrations": "migrations/ascents"
+            }
+          ],
+          "services": [
+            {
+              "serviceId": "official.rockdb.v1",
+              "methods": [
+                {
+                  "name": "read",
+                  "access": "read",
+                  "timeoutMs": 30000,
+                  "assistantRead": {
+                    "name": "official.rockdb.read",
+                    "descriptionKey": "official.rockdb.assistant.read",
+                    "allowScopeMembers": true
+                  }
+                },
+                {
+                  "name": "searchVenues",
+                  "access": "read",
+                  "timeoutMs": 30000
+                },
+                {
+                  "name": "venue",
+                  "access": "read",
+                  "timeoutMs": 30000
+                },
+                {
+                  "name": "textValues",
+                  "access": "read",
+                  "timeoutMs": 30000
+                }
+              ],
+              "textVariableSets": [
+                {
+                  "id": "official.rockdb.parking",
+                  "context": "record-ref",
+                  "label": "RockDB parking",
+                  "method": "textValues",
+                  "variables": [
+                    {
+                      "token": "parkingSummary",
+                      "label": "Parking instructions",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "parkingLinks",
+                      "label": "Parking links",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "climbLink",
+                      "label": "Climbing venue",
+                      "valueType": "text",
+                      "optional": true
+                    },
+                    {
+                      "token": "climbGrade",
+                      "label": "Climb grade",
+                      "valueType": "text",
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "serviceId": "official.rockdb.notifications.v1",
+              "methods": [
+                {
+                  "name": "receive",
+                  "access": "mutation",
+                  "timeoutMs": 30000
+                }
+              ]
+            },
+            {
+              "serviceId": "official.rockdb.subscriptions.v1",
+              "methods": [
+                {
+                  "name": "read",
+                  "access": "read"
+                },
+                {
+                  "name": "set",
+                  "access": "mutation"
+                }
+              ]
+            }
+          ],
+          "workspaceCapabilities": [
+            {
+              "capabilityId": "rockdb.read.v1"
+            },
+            {
+              "capabilityId": "rockdb.ascents.v1"
+            }
+          ],
+          "memberSubscriptions": [
+            {
+              "id": "ascent-sharing",
+              "labelKey": "official.rockdb.sharing",
+              "serviceId": "official.rockdb.subscriptions.v1",
+              "scope": "current",
+              "kind": "internal",
+              "choices": [
+                {
+                  "id": "on",
+                  "labelKey": "official.rockdb.on"
+                },
+                {
+                  "id": "off",
+                  "labelKey": "official.rockdb.off"
+                }
+              ]
+            }
+          ],
+          "source": {
+            "kind": "archive",
+            "uri": "https://github.com/Batestinha/wabp-plugin-rockdb/releases/download/v0.1.0/official.rockdb-0.1.0.tgz"
+          },
+          "checksumSha256": "5f20459e89fdcfcf199a9ff3f33d7008d3c118d6dc05f7a9b5d53855de6cacf7"
+        }
+      ]
+    },
+    {
       "pluginId": "official.send-group-history",
       "name": "Archive Courier",
       "description": "Privately delivers readable group archives. Newcomers can receive files automatically, and an authorized requester can send an archive to an eligible recipient.",
