@@ -19,7 +19,7 @@
   ],
   "versions": [
     {
-      "version": "0.55.0",
+      "version": "0.55.1",
       "coreApiRange": "^0.3.83",
       "commands": [
         "/event",
@@ -5879,9 +5879,9 @@
       ],
       "source": {
         "kind": "archive",
-        "uri": "https://github.com/Batestinha/wabp-plugin-event-manager/releases/download/v0.55.0/official.event-manager-0.55.0.tgz"
+        "uri": "https://github.com/Batestinha/wabp-plugin-event-manager/releases/download/v0.55.1/official.event-manager-0.55.1.tgz"
       },
-      "checksumSha256": "9f8a1c3c2b213ac7a74ec167c58f424fdcfce056801a600e4d122c575c4ec7ad"
+      "checksumSha256": "fad6ef795d2c81867026b4e4566099f74d6ef299883f7fdafee73065a127e52e"
     },
     {
       "version": "0.38.0",
