@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { validatePluginAiTasks } from '@wabs/plugin-sdk/ai';
+import { operatorConsoleQueueSchema, operatorConsoleRelationshipSchema, operatorConsoleToolSchema } from '@wabs/plugin-sdk/operator-console-tools';
 
 const operationId = /^[a-z][a-z0-9-]*(?:\.[A-Za-z][A-Za-z0-9-]*)+$/u;
 const configPath = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*$/u;
@@ -167,6 +168,25 @@ export function validateVersionMetadata(pluginId, version) {
     }
   }
   const metadata = version.operatorConsole;
+  if (metadata) {
+    const tools = operatorConsoleToolSchema.array().parse(metadata.tools ?? []);
+    const queues = operatorConsoleQueueSchema.array().parse(metadata.workQueues ?? []);
+    const relationships = operatorConsoleRelationshipSchema.array().parse(metadata.historicalRelationships ?? []);
+    for (const contributions of [tools, queues, relationships]) {
+      assert.equal(new Set(contributions.map(item => item.id)).size, contributions.length, 'Duplicate console contribution');
+    }
+    const panelIds = new Set((metadata.panels ?? []).map(panel => panel.id));
+    for (const tool of tools) {
+      assert.ok(tool.panelIds.every(id => panelIds.has(id)), `Console tool ${tool.id} needs declared panels`);
+    }
+    for (const queue of queues) {
+      assert.ok(tools.some(tool => tool.id === queue.toolId), `Console queue ${queue.id} needs a declared tool`);
+    }
+    for (const contribution of [...queues, ...relationships]) {
+      assert.equal(declared.get(`${pluginId}.${contribution.stateOperation}`)?.access, 'read',
+        `Console contribution ${contribution.id} needs an owned read operation`);
+    }
+  }
   if (metadata?.settings) {
     const sections = metadata.settings.sections;
     assert.ok(Array.isArray(sections) && sections.length, 'Settings need ordered sections');
